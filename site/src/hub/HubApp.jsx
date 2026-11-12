@@ -20,6 +20,7 @@ const content = () => import("./screens/content");
 const consent = () => import("./screens/consent");
 const setup = () => import("./screens/setup");
 const people = () => import("./screens/people");
+const familyReadiness = () => import("./screens/familyReadiness");
 const system = () => import("./screens/system");
 const teaching = () => import("./screens/teaching");
 const student = () => import("./screens/student");
@@ -76,7 +77,7 @@ const SCREENS = {
   // School setup, people and assignments (Admin hub)
   setupWizard: lazyNamed(wizard, "SetupWizard"), academicYears: lazyNamed(setup, "AcademicYears"), terms: lazyNamed(setup, "Terms"), standards: lazyNamed(setup, "Standards"), classes: lazyNamed(setup, "Classes"), subjects: lazyNamed(setup, "Subjects"),
   teacherAssignments: lazyNamed(setup, "TeacherAssignments"), enrolments: lazyNamed(setup, "Enrolments"),
-  studentsAdmin: lazyNamed(people, "StudentsAdmin"), guardians: lazyNamed(people, "Guardians"), staffAdmin: lazyNamed(people, "StaffAdmin"), guardianLinks: lazyNamed(people, "GuardianLinks"), supportGroups: lazyNamed(people, "SupportGroups"), accounts: lazyNamed(people, "Accounts"),
+  studentsAdmin: lazyNamed(people, "StudentsAdmin"), guardians: lazyNamed(people, "Guardians"), staffAdmin: lazyNamed(people, "StaffAdmin"), guardianLinks: lazyNamed(people, "GuardianLinks"), familySignIn: lazyNamed(familyReadiness, "FamilySignIn"), teacherFamilySignIn: lazyNamed(familyReadiness, "TeacherFamilySignIn"), supportGroups: lazyNamed(people, "SupportGroups"), accounts: lazyNamed(people, "Accounts"),
   rolesMatrix: lazyNamed(system, "RolesMatrix"), settings: lazyNamed(system, "Settings"), announcementsAdmin: lazyNamed(connect, "AdminCommunications"), calendarAdmin: lazyNamed(system, "CalendarAdmin"),
   // Teacher hub
   myClasses: lazyNamed(teaching, "MyClasses"), classDashboard: lazyNamed(teaching, "ClassDashboard"), classRoster: lazyNamed(teaching, "ClassRoster"), teacherPortfolio: lazyNamed(teaching, "TeacherPortfolio"), teacherAnnouncements: lazyNamed(connect, "TeacherCommunications"), teacherEvents: lazyNamed(teaching, "TeacherEvents"),
