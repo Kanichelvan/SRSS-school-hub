@@ -52,15 +52,15 @@ function Field({ field, value, error, onChange, children: kids }) {
   if (field.type === "checkbox") {
     return <div className="hub-field hub-field-wide"><label className="hub-check"><input type="checkbox" {...common} checked={Boolean(value)} onChange={(event) => onChange(event.target.checked)} />{field.label}</label>{error && <small id={`${id}-error`} className="hub-field-error">{error}</small>}</div>;
   }
-  if (field.type === "textarea") control = <textarea {...common} rows={5} maxLength={4000} value={value || ""} onChange={(event) => onChange(event.target.value)} />;
+  if (field.type === "textarea") control = <textarea {...common} rows={5} maxLength={4000} placeholder={field.placeholder} value={value || ""} onChange={(event) => onChange(event.target.value)} />;
   else if (field.type === "select") control = <select {...common} value={value || ""} onChange={(event) => onChange(event.target.value)}><option value="">Choose…</option>{field.options.map((option) => <option key={option}>{option}</option>)}</select>;
   else if (field.type === "child") control = <select {...common} value={value || ""} onChange={(event) => onChange(event.target.value)}><option value="">{field.required ? "Choose…" : "Not about a particular child"}</option>{kids.map((child) => <option key={child.id} value={child.id}>{child.preferredName || child.name}</option>)}</select>;
   else control = <input {...common} type={{ email: "email", tel: "tel", url: "url", date: "date", time: "time", number: "number" }[field.type] || "text"} min={field.min} max={field.max} placeholder={field.placeholder} maxLength={field.type === "text" ? 300 : undefined} value={value ?? ""} onChange={(event) => onChange(event.target.value)} />;
   return <div className={`hub-field ${field.type === "textarea" ? "hub-field-wide" : ""}`}><label htmlFor={id}>{label}</label>{control}{error && <small id={`${id}-error`} className="hub-field-error">{error}</small>}</div>;
 }
 
-export function FormRunner({ form, childOptions = [], onSent, submitLabel = "Send" }) {
-  const [values, setValues] = useState(() => (childOptions.length === 1 ? { studentId: childOptions[0].id } : {}));
+export function FormRunner({ form, childOptions = [], onSent, submitLabel = "Send", initialValues = {} }) {
+  const [values, setValues] = useState(() => ({ ...initialValues, ...(childOptions.length === 1 ? { studentId: childOptions[0].id } : {}) }));
   const [errors, setErrors] = useState({});
   const [busy, setBusy] = useState(false);
   const [failure, setFailure] = useState("");

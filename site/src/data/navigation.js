@@ -29,9 +29,9 @@ export const siteNav = [
     href: "/student-life",
     intro: "What children experience at SRSS: friendship, talent, service and celebration.",
     groups: [
-      { title: "Experiences", links: [["Events", "/student-life/events"], ["Sports", "/student-life/sports"], ["Arts & Culture", "/student-life/arts-culture"]] },
-      { title: "Growth & Achievement", links: [["Student Leadership", "/student-life/leadership"], ["Achievements", "/student-life/achievements"], ["Service", "/student-life/service"]] },
-      { title: "Explore", links: [["Stories", "/student-life/stories"], ["Gallery", "/student-life/gallery"], ["Vegetarian Food", "/student-life/vegetarian-food"], ["School Uniform", "/student-life/uniform"]] },
+      { title: "The school day", links: [["Before the First Bell", "/student-life/before-the-first-bell"], ["What We Wear at SRSS", "/student-life/what-we-wear"], ["How We Dine at SRSS", "/student-life/how-we-dine"]] },
+      { title: "Experiences", links: [["Sports", "/student-life/sports"], ["Arts & Culture", "/student-life/arts-culture"], ["Service", "/student-life/service"], ["Student Leadership", "/student-life/leadership"]] },
+      { title: "Explore", links: [["Events", "/student-life/events"], ["Facilities at SRSS", "/student-life/facilities"], ["Step inside SRSS.", "/student-life/step-inside"]] },
     ],
   },
   {

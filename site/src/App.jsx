@@ -496,7 +496,7 @@ export function App() {
             </div>
           </section>
     ),
-    gallery: () => <SchoolMoments extra={route.page === "studentLife" ? galleryItems.map(([src, , alt]) => ({ id: src, src, alt })) : []} />,
+    gallery: (options = {}) => <SchoolMoments {...options} extra={route.page === "studentLife" ? galleryItems.map(([src, , alt]) => ({ id: src, src, alt })) : []} />,
     quote: () => <EducationQuote />,
     learning: () => <AcademicOverview />,
     activeBodies: () => <ActiveBodies />,
@@ -653,7 +653,7 @@ export function App() {
       }
 
       return (
-          <section className="news-section" id="news" aria-labelledby="news-title"><div className="news-head" data-reveal><div><p className="eyebrow">News &amp; events</p><h2 id="news-title">{category ? <>{category} <em>stories.</em></> : <>Stories &amp; <em>Happenings.</em></>}</h2></div>{route.page === "studentLife" && <StoryFilters current={category} />}<a href="#events-title">See the calendar <ArrowRight size={16} /></a></div>
+          <section className="news-section" id="news" aria-labelledby="news-title"><div className="news-head" data-reveal><div><p className="eyebrow">News &amp; events</p><h2 id="news-title">{category ? <>{category} <em>stories.</em></> : <>Stories &amp; <em>Happenings.</em></>}</h2></div>{route.page === "studentLife" && <StoryFilters current={category} />}<a href={route.page === "studentLife" ? "/student-life/events" : "#events-title"}>See the calendar <ArrowRight size={16} /></a></div>
             {route.page === 'studentLife' && !category && blocks.jubilee()}
             {list.length ? <ul className={`story-gallery${storiesExpanded ? "" : " is-collapsed"}`} data-reveal-stagger>{list.map((item) => <li key={`${item.type}-${item.id}`}><img src={item.image || "/assets/photos/processed/classroom-art-1280.jpg"} alt="" loading="lazy" /><div><span><item.Icon size={14} aria-hidden="true" />{item.type}</span><time dateTime={item.date}>{new Date(`${item.date}T12:00:00`).toLocaleDateString("en-MY", { day: "numeric", month: "short", year: "numeric" })}</time><h3>{item.title}</h3>{item.excerpt && <p>{item.excerpt}</p>}</div></li>)}</ul> : <p className="calendar-empty">{category ? "No stories in this category have been published yet. They appear here as soon as the school publishes them." : "News and events will appear here once they are published."}</p>}
             {list.length > 4 && <button type="button" className="reveal-toggle" aria-expanded={storiesExpanded} onClick={() => setStoriesExpanded(!storiesExpanded)}>{storiesExpanded ? "Show fewer stories" : "Show more stories"} <CaretRight size={15} className={storiesExpanded ? "turned-up" : "turned-down"} /></button>}

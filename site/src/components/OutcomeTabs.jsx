@@ -36,7 +36,7 @@ const outcomes = [
     tone: 'green',
     eyebrow: '04 · Holistic Empowerment',
     lead: 'Head, Heart and Hands grow together through sports clubs, chess lessons, co-curricular discovery, Walk for Values and purposeful service.',
-    hashes: ['active-bodies', 'holistic'],
+    hashes: ['active-bodies', 'holistic', 'holistic-approach'],
   },
   {
     id: 'values',
@@ -46,6 +46,13 @@ const outcomes = [
     lead: 'Truth, Right Conduct, Peace, Love and Nonviolence guide how we learn, care and grow together. Explore each petal below.',
     hashes: ['values', 'human-values'],
   },
+];
+
+// Head, Heart and Hands, worded as on About › Human Excellence (src/data/aboutNetwork.js).
+const holisticDimensions = [
+  ['Head', 'Knowledge and intellectual capability', 'Literacy, numeracy, reasoning, inquiry and creativity help children understand, question and think independently.'],
+  ['Heart', 'Character and emotional maturity', 'Compassion, integrity, self-awareness and respect help children understand themselves and care for others.'],
+  ['Hands', 'Action and responsible contribution', 'Service, teamwork, leadership and practical skills turn knowledge and good intentions into meaningful action.'],
 ];
 
 const characterHighlights = [
@@ -195,7 +202,36 @@ export default function OutcomeTabs({ values = [] }) {
         );
 
       case 'holistic':
-        return <ActiveBodies embedded />;
+        return (
+          <div className="outcome-holistic-content">
+            <div className="outcome-holistic-intro" id="holistic-approach">
+              <figure className="outcome-holistic-photo">
+                <img
+                  src="/assets/photos/processed/head-heart-hands-1440.webp"
+                  srcSet="/assets/photos/processed/head-heart-hands-480.webp 480w, /assets/photos/processed/head-heart-hands-960.webp 960w, /assets/photos/processed/head-heart-hands-1440.webp 1440w"
+                  sizes="(max-width: 760px) 92vw, 1100px"
+                  width="1440"
+                  height="810"
+                  alt="Three SRSS boys in uniform sitting cross-legged with their eyes closed; light glows at the first boy's forehead, the second boy's heart and the third boy's hands."
+                  loading="lazy"
+                  decoding="async"
+                />
+              </figure>
+              <div className="outcome-holistic-copy">
+                <p className="eyebrow">Head · Heart · Hands</p>
+                <h4>Educating the whole child.</h4>
+                <p>
+                  An SRSS education reaches the whole child. What a child learns with the head is felt in the heart and carried
+                  out by the hands, so that thinking, feeling and doing grow together into character.
+                </p>
+                <ul className="outcome-holistic-points">
+                  {holisticDimensions.map(([title, subtitle, body]) => <li key={title}><strong>{title}</strong><em>{subtitle}</em><span>{body}</span></li>)}
+                </ul>
+              </div>
+            </div>
+            <ActiveBodies embedded />
+          </div>
+        );
 
       case 'values':
         return (

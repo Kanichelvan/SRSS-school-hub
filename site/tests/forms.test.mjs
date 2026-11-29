@@ -9,10 +9,10 @@ import { ROLE_IDS } from "../src/auth/permissions.js";
 import { hubRoutes } from "../src/hub/routes.js";
 
 describe("master form registry", () => {
-  test("holds the 194 specification forms, A01–L10, and the School's B16–B18, once each", () => {
-    const expected = { A: 18, B: 18, C: 16, D: 24, E: 16, F: 13, G: 20, H: 14, I: 15, J: 18, K: 15, L: 10 };
-    assert.equal(FORMS.length, 197);
-    assert.equal(new Set(FORMS.map((form) => form.id)).size, 197);
+  test("holds the 194 specification forms, A01–L10, and the School's B16–B19, once each", () => {
+    const expected = { A: 18, B: 19, C: 16, D: 24, E: 16, F: 13, G: 20, H: 14, I: 15, J: 18, K: 15, L: 10 };
+    assert.equal(FORMS.length, 198);
+    assert.equal(new Set(FORMS.map((form) => form.id)).size, 198);
     for (const [category, count] of Object.entries(expected)) assert.equal(FORMS.filter((form) => form.category === category).length, count, category);
   });
   test("every queue is held by a real hub role, and backup differs from the PIC", () => {

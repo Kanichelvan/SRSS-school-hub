@@ -7,7 +7,7 @@ import HeroPhoto, { HERO_PHOTOS } from '../components/HeroPhoto.jsx';
 // Loaded only on the Admissions page: its icons would otherwise weigh on every public page.
 const AdmissionPathways = lazy(() => import('../components/AdmissionPathways.jsx'));
 // Loaded only on Student Life, with its photos.
-const SpacesCarousel = lazy(() => import('../components/SpacesCarousel.jsx'));
+const StudentLifePanels = lazy(() => import('./StudentLifePanels.jsx'));
 import { CaretDown } from "@phosphor-icons/react/dist/csr/CaretDown";
 import { CheckCircle } from "@phosphor-icons/react/dist/csr/CheckCircle";
 import { ArrowRight } from "@phosphor-icons/react/dist/csr/ArrowRight";
@@ -80,9 +80,9 @@ export function LearningApproach() {
 }
 
 // Shared by About › Campus and Learning › Learning environment (one source).
-export const LEARNING_SPACES = [["Science & Discovery", "Hands-on experimentation, scientific inquiry, observation and problem-solving.", "science-microscope-1600.jpg"], ["Digital Learning", "Digital literacy, research, creativity and responsible use of technology.", "classroom-art-1280.jpg"], ["Library & Reading", "Reading culture, literacy development and independent discovery.", "chess-competition-1280.jpg"], ["Learning Support", "Targeted intervention and personalised support for every learner.", "student-speaker-960.jpg"]];
+export const LEARNING_SPACES = [["Science & Discovery", "Hands-on experimentation, scientific inquiry, observation and problem-solving.", "science-microscope-1600.jpg"], ["Digital Learning", "Digital literacy, research, creativity and responsible use of technology.", "computer-lab-1200.webp"], ["Library & Reading", "Reading culture, literacy development and independent discovery.", "/assets/photos/spaces/library-720.webp"], ["Learning Support", "Targeted intervention and personalised support for every learner.", "/assets/photos/spaces/ssehv-lab-720.webp"]];
 export function LearningSpaces({ id, eyebrow = "Spaces designed for learning", title = "Opportunity to enquire, create and grow." }) {
-  return <section className="spaces-refresh" id={id}><div className="about-inner"><p className="eyebrow">{eyebrow}</p><h2>{title}</h2><div>{LEARNING_SPACES.map(([heading, copy, image]) => <article key={heading}><img src={`/assets/photos/processed/${image}`} alt="" /><h3>{heading}</h3><p>{copy}</p></article>)}</div></div></section>;
+  return <section className="spaces-refresh" id={id}><div className="about-inner"><p className="eyebrow">{eyebrow}</p><h2>{title}</h2><div>{LEARNING_SPACES.map(([heading, copy, image]) => <article key={heading}><img src={image.startsWith("/") ? image : `/assets/photos/processed/${image}`} alt="" loading="lazy" /><h3>{heading}</h3><p>{copy}</p></article>)}</div></div></section>;
 }
 
 export function OrganisationChart() {
@@ -121,25 +121,29 @@ export function StoryFilters({ current }) {
   return <nav className="story-filters" aria-label="Story categories"><a href="/student-life/stories" aria-current={!current ? "page" : undefined}>All stories</a>{STUDENT_LIFE_CATEGORIES.map(([label, href]) => <a key={href} href={href} aria-current={current === label ? "page" : undefined}>{label}</a>)}</nav>;
 }
 
+// The Student Life tabs, in route-map order. Each tab URL opens its own panel below the tabs; the landing
+// page opens the first. Earlier addresses (stories, achievements, gallery) are aliases of "Step inside SRSS.".
+const STUDENT_LIFE_TABS = childrenOf("/student-life").filter((item) => item.tab && !item.alias);
+
+function StudentLifeTabs({ current }) {
+  return (
+    <nav className="page-directory page-inner student-life-directory" id="student-life-tabs" aria-label="Student Life">
+      {STUDENT_LIFE_TABS.map((item) => <a key={item.path} href={item.path} aria-current={item.tab === current ? "page" : undefined}><strong>{item.label}</strong><span>{item.summary}</span><ArrowRight size={16} aria-hidden="true" /></a>)}
+    </nav>
+  );
+}
+
 export function StudentLifePage({ blocks, faqs, entry }) {
+  const tab = entry?.tab || STUDENT_LIFE_TABS[0].tab;
   return <main id="main" className="site-page">
     <PageHero eyebrow="Student Life" title={<>Growing Together.<br /><em>Learning for Life.</em></>} video={HERO_CLIPS.assembly}
-      actions={<><a className="primary-button" href="/student-life/gallery">See school life</a><a className="text-button" href="/student-life/stories">Read our stories</a></>}>
+      actions={<><a className="primary-button" href="/student-life/step-inside">Step inside SRSS</a><a className="text-button" href="/student-life/events">See the school calendar</a></>}>
       <p>Beyond lessons and examinations, SRSS offers children opportunities to discover their talents, build friendships, develop confidence and practise human values through meaningful experiences.</p>
     </PageHero>
-    <Directory path="/student-life" title="Student Life" />
-    <PageSection id="inside-srss" eyebrow="The student experience" title="Step inside SRSS." intro="From the library and classrooms to the hall, the prayer hall and the games arena, these are the spaces where our pupils learn, reflect, play and celebrate together.">
-      <Suspense fallback={<div style={{ minHeight: "min(92vw, 620px)" }} />}><SpacesCarousel /></Suspense>
-    </PageSection>
-    <PageSection id="a-day" eyebrow="A day at SRSS" title="Every day begins before the first bell." intro="Silent sitting, school prayers, Negaraku, Rukun Negara, the school anthem and pledge set the tone for learning each morning.">
-      <div className="page-split">
-        <a className="feature-link" href="/resources/prayer-pledge-anthem"><img src="/assets/prayer-page/silent-sitting-practice.jpg" alt="SRSS pupils in silent sitting at morning assembly." /><span><strong>Before the First Bell</strong><small>Practise the morning assembly at home</small></span><ArrowRight size={18} aria-hidden="true" /></a>
-        <FaqList items={faqs} questions={FAQ_TOPICS.schoolDay} idPrefix="school-day" />
-      </div>
-    </PageSection>
-    <div id="gallery" className="anchor-block">{blocks.gallery({ all: true })}</div>
-    <div id="stories" className="anchor-block">{blocks.news({ category: entry?.category })}</div>
-    <div id="events" className="anchor-block">{blocks.calendar()}</div>
+    <StudentLifeTabs current={tab} />
+    <Suspense fallback={<div className="student-life-panel" aria-busy="true" style={{ minHeight: "70vh" }} />}>
+      <StudentLifePanels tab={tab} blocks={blocks} faqs={faqs} entry={entry} />
+    </Suspense>
     <Closing title="Come and see a school day for yourself.">
       <button type="button" className="primary-button" onClick={blocks.openVisit}>Book a visit</button>
       <a className="text-button" href="/join">Join SRSS</a>
