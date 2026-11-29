@@ -97,3 +97,19 @@
   .outcome-panel { animation: none; }
   .outcome-tab, .outcome-tab::after, .outcome-tab-caret { transition: none; }
 }
+
+/* 04 · Holistic Empowerment: Head, Heart and Hands above the co-curricular story. */
+.outcome-holistic-intro { display: grid; gap: 26px; margin-bottom: 34px; padding-bottom: 34px; border-bottom: 1px solid var(--line); }
+.outcome-holistic-photo { margin: 0; aspect-ratio: 2 / 1; border-radius: 8px; overflow: hidden; background: #eef1f5; }
+.outcome-holistic-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 28%; }
+.outcome-holistic-copy h4 { margin: 10px 0 14px; color: var(--navy-950); font: 600 clamp(26px, 2.7vw, 36px)/1.16 var(--serif); letter-spacing: -.015em; }
+.outcome-holistic-copy > p:not(.eyebrow) { max-width: 70ch; margin: 0; color: var(--muted); font: 400 14.5px/1.8 var(--body); }
+.outcome-holistic-points { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 22px 0 0; padding: 0; list-style: none; }
+.outcome-holistic-points li { display: grid; align-content: start; gap: 4px; padding: 16px 18px; border-radius: 8px; background: var(--cream); }
+.outcome-holistic-points strong { color: var(--navy-950); font: 600 21px/1.2 var(--serif); }
+.outcome-holistic-points em { color: var(--purple-700); font: 600 11.5px/1.4 var(--ui); font-style: normal; letter-spacing: .04em; }
+.outcome-holistic-points span { color: var(--muted); font: 400 13.5px/1.7 var(--body); }
+@media (max-width: 760px) {
+  .outcome-holistic-photo { aspect-ratio: 16 / 9; }
+  .outcome-holistic-points { grid-template-columns: 1fr; }
+}

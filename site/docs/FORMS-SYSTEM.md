@@ -3,7 +3,7 @@
 Built from the School's specification *Forms, Submissions & Response Management System* (Nov 2026). Every form has
 a destination, a person in charge (PIC), a notification, a response procedure and a recorded outcome.
 
-The full list of 197 forms (the specification's A01–L10 plus B16–B18 for the family policies), with where each lives, its PIC and backup, response target and data class, is
+The full list of 198 forms (the specification's A01–L10 plus B16–B19 for the family policies and Student Life), with where each lives, its PIC and backup, response target and data class, is
 [`FORMS-REGISTRY.md`](FORMS-REGISTRY.md). It is generated from `functions/forms-registry.js`; that file is the
 source of truth, and the hub's **Form definitions** tab shows the same list.
 

@@ -1,0 +1,121 @@
+/* Student Life tab panels (src/pages/StudentLifePanels.jsx). Loaded with the panels. */
+.student-life-panel .page-section:first-child { padding-top: clamp(28px, 4vw, 48px); }
+.sl-prose { max-width: 64ch; color: var(--muted); font: 400 16px/1.75 var(--body); }
+.sl-prose p { margin: 0 0 14px; }
+.sl-prose p:last-child { margin-bottom: 0; }
+.student-life-panel h3 { color: var(--navy-950); }
+
+/* Before the First Bell */
+.sl-first-bell { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 44px); align-items: start; }
+.sl-steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.sl-steps a { display: grid; gap: 4px; height: 100%; padding: 16px 18px; border: 1px solid var(--line); border-radius: 10px; color: var(--navy-950); background: white; transition: border-color .2s ease, translate .2s ease; }
+.sl-steps a:hover, .sl-steps a:focus-visible { border-color: var(--purple-700); translate: 0 -2px; }
+.sl-steps span { color: var(--gold-800); font: 600 12px/1 var(--ui); letter-spacing: .08em; }
+.sl-steps strong { font: 600 19px/1.3 var(--serif); }
+.sl-steps small { color: var(--muted); font: 400 14px/1.6 var(--body); }
+
+/* What we wear */
+.sl-figures { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
+.sl-figures li { display: grid; gap: 2px; text-align: center; }
+.sl-figures img { width: 100%; aspect-ratio: 3 / 4; object-fit: contain; margin-bottom: 8px; padding: 10px; border-radius: 10px; background: var(--cream); }
+.sl-figures strong { color: var(--navy-950); font: 600 14px/1.4 var(--ui); }
+.sl-figures span { color: var(--muted); font: 400 13px/1.4 var(--body); }
+.sl-when { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; margin: 30px 0 0; }
+.sl-when div { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 16px; padding: 13px 0; border-bottom: 1px solid var(--line); }
+.sl-when dt { color: var(--navy-950); font: 600 14px/1.5 var(--ui); }
+.sl-when dd { margin: 0; color: var(--muted); font: 400 14px/1.6 var(--body); }
+.sl-notice { display: flex; gap: 14px; align-items: flex-start; max-width: 760px; margin: 0 0 22px; padding: 16px 18px; border: 1px solid #d2ac4799; border-radius: 10px; color: var(--navy-950); background: #fdf8e8; font: 400 15px/1.65 var(--body); }
+.sl-notice svg { flex: none; color: var(--gold-800); }
+.sl-notice strong { font-family: var(--ui); font-weight: 600; }
+.sl-order { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; max-width: 900px; }
+.sl-order article, .sl-food section, .sl-cards li { display: grid; align-content: start; gap: 8px; padding: 22px; border: 1px solid var(--line); border-radius: 12px; background: white; }
+.sl-order svg, .sl-cards svg { color: var(--purple-700); }
+.sl-order h3, .sl-food h3, .sl-cards h3 { margin: 0; font: 600 20px/1.3 var(--serif); }
+.sl-order p, .sl-food p, .sl-cards p { margin: 0; color: var(--muted); font: 400 15px/1.65 var(--body); }
+.sl-order .text-link { margin-top: 6px; }
+
+/* How we dine */
+.sl-food { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.sl-menu { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; align-items: start; }
+.sl-menu > li { padding: 18px 16px; border: 1px solid var(--line); border-radius: 12px; background: white; }
+.sl-menu h3 { display: grid; gap: 2px; margin: 0 0 12px; padding-bottom: 12px; border-bottom: 2px solid var(--gold-700); font: 600 20px/1.2 var(--serif); }
+.sl-menu h3 span { color: var(--purple-700); font: 600 11px/1.4 var(--ui); letter-spacing: .1em; text-transform: uppercase; }
+.sl-menu ul { display: grid; gap: 9px; margin: 0; padding: 0; list-style: none; }
+.sl-menu ul li, .sl-menu p { margin: 0; color: var(--navy-950); font: 400 14px/1.5 var(--body); }
+.sl-allergy { display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: center; }
+.sl-allergy p { flex: 1 1 360px; max-width: 64ch; margin: 0; color: var(--muted); font: 400 15px/1.7 var(--body); }
+.sl-allergy p a { color: var(--purple-700); font-weight: 600; text-decoration: underline; }
+
+/* Sports */
+.sl-houses, .sl-photo-row { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.sl-houses { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.sl-photo-row { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 30px; }
+.sl-houses img, .sl-photo-row img, .sl-features img, .sl-feature > img { display: block; width: 100%; height: auto; object-fit: cover; border-radius: 10px; }
+.sl-houses img { aspect-ratio: 4 / 3; }
+.sl-photo-row img { aspect-ratio: 3 / 2; }
+.sl-events { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 3vw, 36px); margin-top: 34px; }
+.sl-events h3 { margin: 0 0 6px; padding-bottom: 10px; border-bottom: 2px solid var(--gold-700); font: 600 21px/1.3 var(--serif); }
+.sl-events dl, .sl-sport-list { margin: 0; }
+.sl-events div { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.sl-events dt, .sl-sport-list dt { color: var(--navy-950); font: 600 14px/1.5 var(--ui); }
+.sl-events dd { margin: 3px 0 0; color: var(--muted); font: 400 14px/1.65 var(--body); }
+.sl-sport-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.sl-sport-list div { padding: 16px 18px; border-radius: 10px; background: white; border: 1px solid var(--line); }
+.sl-sport-list dd { margin: 4px 0 0; color: var(--navy-950); font: 600 18px/1.4 var(--serif); }
+.sl-features { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 30px; }
+.sl-features article { display: grid; grid-template-rows: auto 1fr; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: white; }
+.sl-features img { aspect-ratio: 3 / 2; border-radius: 0; }
+.sl-features div { padding: 18px 20px 22px; }
+.sl-features h3 { margin: 0 0 8px; font: 600 21px/1.3 var(--serif); }
+.sl-features p { margin: 0; color: var(--muted); font: 400 15px/1.65 var(--body); }
+
+/* Arts & Culture, Leadership */
+.sl-feature { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 52px); align-items: center; }
+.sl-feature > img { aspect-ratio: 4 / 3; }
+.sl-feature h3 { margin: 0 0 12px; font: 600 clamp(24px, 2.6vw, 32px)/1.2 var(--serif); }
+.sl-feature p:not(.eyebrow) { margin: 0; color: var(--muted); font: 400 16px/1.75 var(--body); }
+.sl-feature-flip > img { order: 2; }
+.sl-chips { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 20px; padding: 0; list-style: none; }
+.sl-chips li { padding: 9px 16px; border: 1px solid #7b248233; border-radius: 999px; color: var(--purple-700); background: white; font: 600 13px/1.3 var(--ui); }
+.sl-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.sl-feature-figures { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); }
+.sl-figures-small { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.sl-figures-small img { background: white; }
+
+@media (max-width: 980px) {
+  .sl-menu { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .sl-features, .sl-cards, .sl-events { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 860px) {
+  .sl-first-bell, .sl-feature, .sl-feature-figures { grid-template-columns: 1fr; }
+  .sl-feature-flip > img { order: 0; }
+  .sl-figures { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sl-when, .sl-food, .sl-sport-list { grid-template-columns: 1fr; }
+  .sl-houses { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .sl-steps, .sl-order, .sl-menu, .sl-features, .sl-cards, .sl-events, .sl-photo-row { grid-template-columns: 1fr; }
+  .sl-when div { grid-template-columns: 1fr; gap: 2px; }
+  .sl-figures-small { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sl-steps a { transition: none; }
+  .sl-steps a:hover, .sl-steps a:focus-visible { translate: none; }
+}
+
+/* Keep the caption on the assembly photo readable over bright scenes. */
+.sl-first-bell .feature-link::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 40%, #06162fd9); pointer-events: none; }
+.sl-first-bell .feature-link span, .sl-first-bell .feature-link > svg { z-index: 1; }
+.sl-feature .sl-prose p { margin: 0 0 14px; }
+.sl-feature .sl-prose p:last-child { margin-bottom: 0; }
+.sl-links { display: flex; flex-wrap: wrap; gap: 10px 28px; }
+
+/* How we dine: the canteen beside what is (and isn't) served. */
+.sl-dine { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 20px; align-items: stretch; }
+.sl-dine > img { display: block; width: 100%; height: 100%; min-height: 340px; object-fit: cover; border-radius: 12px; }
+.sl-food-stack { grid-template-columns: 1fr; gap: 12px; }
+.sl-food-stack section { padding: 16px 20px; }
+@media (max-width: 860px) {
+  .sl-dine { grid-template-columns: 1fr; }
+  .sl-dine > img { height: auto; min-height: 0; aspect-ratio: 16 / 9; }
+}
