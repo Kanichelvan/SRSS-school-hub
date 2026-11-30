@@ -673,7 +673,12 @@ export function App() {
         </section>
       </div>
     ),
-    gallery: ({ all = false } = {}) => <SchoolMoments extra={all ? galleryItems.map(([src, , alt]) => ({ id: src, src, alt })) : []} />,
+    gallery: (options = {}) => (
+      <SchoolMoments
+        {...options}
+        extra={options.all || route.page === "schoolLife" || route.page === "schoolGallery" ? galleryItems.map(([src, , alt]) => ({ id: src, src, alt })) : []}
+      />
+    ),
     quote: () => <EducationQuote />,
     learning: () => <AcademicOverview />,
     activeBodies: () => <ActiveBodies />,
@@ -711,7 +716,7 @@ export function App() {
         <section className="news-section" id="news" aria-labelledby="news-title">
           <div className="news-head" data-reveal>
             <div><p className="eyebrow">News &amp; stories</p><h2 id="news-title">{category ? <>{category} <em>stories.</em></> : <>Stories &amp; <em>Happenings.</em></>}</h2></div>
-            <a href="#calendar">See the calendar <ArrowRight size={16} /></a>
+            <a href={route.page === "schoolLife" ? "/school-life/events" : "#calendar"}>See the calendar <ArrowRight size={16} /></a>
           </div>
           {list.length ? (
             <ul className={`story-gallery${storiesExpanded ? "" : " is-collapsed"}`} data-reveal-stagger>
@@ -821,7 +826,7 @@ export function App() {
     learningCoCurricular: () => <Suspense fallback={<main id="main" aria-busy="true" />}><LearningCoCurricularPage blocks={blocks} extra={extraContent} /></Suspense>,
 
     // 03 School Life
-    schoolLife: () => <SchoolLifePage blocks={blocks} faqs={pageFaqs} />,
+    schoolLife: () => <SchoolLifePage blocks={blocks} faqs={pageFaqs} entry={route} />,
     schoolCampus: () => <SchoolCampusPage blocks={blocks} extra={extraContent} />,
     prayer: () => <Suspense fallback={<main id="main" aria-busy="true" />}><PrayerPledgeAnthemPage /></Suspense>,
     uniformPolicy: () => <Suspense fallback={<main id="main" aria-busy="true" />}><UniformPolicyPage /></Suspense>,

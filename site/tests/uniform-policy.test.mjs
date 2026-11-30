@@ -15,9 +15,11 @@ describe("uniform policy page", () => {
     assert.equal(entry.page, "uniformPolicy");
     assert.equal(entry.parent, "/school-life");
   });
-  test("is linked from the School Life menu", () => {
+  test("is linked from the School Life menu, through What We Wear at SRSS", () => {
     const links = siteNav.find((item) => item.label === "School Life").groups.flatMap((group) => group.links);
-    assert.ok(links.some(([, href]) => href === UNIFORM.path));
+    assert.ok(links.some(([, href]) => href === "/school-life/what-we-wear"));
+    const panels = readFileSync(new URL("../src/pages/StudentLifePanels.jsx", import.meta.url), "utf8");
+    assert.ok(panels.includes(`href="${UNIFORM.path}"`));
   });
   test("shows school management's approval and its date", () => {
     assert.match(UNIFORM.status, /^Approved/);

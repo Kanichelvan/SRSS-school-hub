@@ -156,7 +156,7 @@ export function ActiveBodies({ embedded = false }) {
       <p className="eyebrow">Co-curricular life</p>
       <h2 id="active-bodies-title">Active bodies.<br />Confident spirits.</h2>
       <p>Sports clubs, chess lessons, co-curricular activities and community programmes give children space to build strength, confidence, discipline and friendships. They learn to practise with commitment, compete fairly and support one another.</p>
-      <div className="active-bodies-achievement"><h3>2025 · State football champions</h3><p>SRSS’s boys’ and girls’ football teams won state titles in 2025, celebrating their teamwork, discipline and determination.</p></div>
+      <div className="active-bodies-achievement"><h3>2025 and 2026 · KLIFA state football champions</h3><p>In the KL Indian Football Association (KLIFA) tournaments, our boys’ team were state champions and national runners-up in both years, and our girls’ team were state runners-up.</p></div>
       <p>Chess lessons and tournament participation develop concentration, strategic thinking and patience. Alongside sports, Scouts, visual arts, music, and signature initiatives such as <strong>Walk for Values</strong>, recycling and tree planting unite Head, Heart and Hands so children discover their strengths and grow through service and challenge.</p>
       <a className="text-link" href="/learning/co-curricular">Explore sports and co-curricular life</a>
     </div>

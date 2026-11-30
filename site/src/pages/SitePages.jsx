@@ -6,6 +6,7 @@ import HeroVideo, { HERO_CLIPS } from "../components/HeroVideo.jsx";
 import HeroPhoto, { HERO_PHOTOS } from "../components/HeroPhoto.jsx";
 const AdmissionPathways = lazy(() => import("../components/AdmissionPathways.jsx"));
 const SpacesCarousel = lazy(() => import("../components/SpacesCarousel.jsx"));
+const StudentLifePanels = lazy(() => import("./StudentLifePanels.jsx"));
 import { ArrowRight } from "@phosphor-icons/react/dist/csr/ArrowRight";
 import { CaretDown } from "@phosphor-icons/react/dist/csr/CaretDown";
 import { CheckCircle } from "@phosphor-icons/react/dist/csr/CheckCircle";
@@ -189,7 +190,24 @@ export function IntegralFramework({ tone = "dark" }) {
 }
 
 // ---------- 03 School Life ----------
-export function SchoolLifePage({ blocks, faqs }) {
+const SCHOOL_LIFE_TABS = childrenOf("/school-life").filter((item) => item.tab && !item.alias);
+
+function SchoolLifeTabs({ current }) {
+  return (
+    <nav className="page-directory page-inner student-life-directory" id="student-life-tabs" aria-label="School Life">
+      {SCHOOL_LIFE_TABS.map((item) => (
+        <a key={item.path} href={item.path} aria-current={item.tab === current ? "page" : undefined}>
+          <strong>{item.label}</strong>
+          <span>{item.summary}</span>
+          <ArrowRight size={16} aria-hidden="true" />
+        </a>
+      ))}
+    </nav>
+  );
+}
+
+export function SchoolLifePage({ blocks, faqs, entry }) {
+  const tab = entry?.tab || SCHOOL_LIFE_TABS[0].tab;
   return (
     <main id="main" className="site-page">
       <PageHero
@@ -197,55 +215,18 @@ export function SchoolLifePage({ blocks, faqs }) {
         title={<>Growing Together.<br /><em>Learning for Life.</em></>}
         video={HERO_CLIPS.assembly}
         actions={<>
-          <a className="primary-button" href="/school-life/campus">Explore Our Campus</a>
-          <a className="text-button" href="/school-life/gallery">Photo Gallery</a>
+          <a className="primary-button" href="/school-life/step-inside">Step inside SRSS</a>
+          <a className="text-button" href="/school-life/campus">Explore Our Campus</a>
         </>}
       >
         <p>Beyond lessons and examinations, SRSS offers children opportunities to discover their talents, build friendships, practise human values and grow in a warm, caring community.</p>
       </PageHero>
 
-      <Directory path="/school-life" title="Explore School Life" />
+      <SchoolLifeTabs current={tab} />
 
-      <PageSection
-        id="a-day"
-        eyebrow="A day at SRSS"
-        title="Every day begins before the first bell."
-        intro="Ten minutes of Silent Sitting, school prayers, Negaraku, Rukun Negara, the school anthem and the SRSS pledge set a calm, purposeful tone each morning."
-      >
-        <div className="page-split">
-          <a className="feature-link" href="/school-life/before-the-first-bell">
-            <img src="/assets/prayer-page/silent-sitting-practice.jpg" alt="SRSS pupils in silent sitting at morning assembly." />
-            <span><strong>Before the First Bell</strong><small>Practise the morning assembly, prayers, anthem and pledge</small></span>
-            <ArrowRight size={18} aria-hidden="true" />
-          </a>
-          <FaqList items={faqs} questions={FAQ_TOPICS.schoolDay} idPrefix="school-day" firstOpen />
-        </div>
-      </PageSection>
-
-      <PageSection
-        id="everyday-essentials"
-        eyebrow="Practical school life"
-        title="Thoughtful routines that care for every child."
-        tone="ivory"
-      >
-        <div className="governance-grid">
-          <article>
-            <h3>School Uniform &amp; Grooming</h3>
-            <p>Our distinctive lavender-and-aubergine-purple uniform, PE attire, prefect and librarian vests, and respectful religious options.</p>
-            <p><a className="text-link" href="/school-life/uniform">Read the Uniform Policy <ArrowRight size={15} aria-hidden="true" /></a></p>
-          </article>
-          <article>
-            <h3>Vegetarian Food Policy</h3>
-            <p>Compassion served daily: all food at school and school-organised activities is vegetarian, with optional RM{FEES.mealMonthly}/month vendor meals.</p>
-            <p><a className="text-link" href="/school-life/vegetarian-food">Read the Vegetarian Food Policy <ArrowRight size={15} aria-hidden="true" /></a></p>
-          </article>
-          <article>
-            <h3>Sports, Arts &amp; Service</h3>
-            <p>State-champion football teams, chess lessons, Scouts, choral speaking, cultural celebrations and Walk for Values.</p>
-            <p><a className="text-link" href="/learning/co-curricular">Explore Sports &amp; Enrichment <ArrowRight size={15} aria-hidden="true" /></a></p>
-          </article>
-        </div>
-      </PageSection>
+      <Suspense fallback={<div className="student-life-panel" aria-busy="true" style={{ minHeight: "70vh" }} />}>
+        <StudentLifePanels tab={tab} blocks={blocks} faqs={faqs} entry={entry} />
+      </Suspense>
 
       <Closing title="Come and see a school day for yourself.">
         <button type="button" className="primary-button" onClick={blocks.openVisit}>Book a visit</button>

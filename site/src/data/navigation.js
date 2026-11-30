@@ -41,13 +41,29 @@ export const siteNav = [
     intro: "Everyday life at SRSS: campus spaces, morning assembly, uniform, vegetarian food and school moments.",
     groups: [
       {
-        title: "Life at SRSS",
+        title: "The school day",
+        links: [
+          ["Before the First Bell", "/school-life/before-the-first-bell"],
+          ["What We Wear at SRSS", "/school-life/what-we-wear"],
+          ["How We Dine at SRSS", "/school-life/how-we-dine"],
+        ],
+      },
+      {
+        title: "Experiences",
+        links: [
+          ["Sports", "/school-life/sports"],
+          ["Arts & Culture", "/school-life/arts-culture"],
+          ["Service", "/school-life/service"],
+          ["Student Leadership", "/school-life/leadership"],
+        ],
+      },
+      {
+        title: "Spaces & moments",
         links: [
           ["Campus & Learning Spaces", "/school-life/campus"],
-          ["Before the First Bell", "/school-life/before-the-first-bell"],
-          ["School Uniform & Grooming", "/school-life/uniform"],
-          ["Vegetarian Food Policy", "/school-life/vegetarian-food"],
-          ["Photo Gallery", "/school-life/gallery"],
+          ["Facilities at SRSS", "/school-life/facilities"],
+          ["Step inside SRSS.", "/school-life/step-inside"],
+          ["Events", "/school-life/events"],
         ],
       },
     ],

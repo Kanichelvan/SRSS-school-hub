@@ -24,12 +24,27 @@ export const SITE = [
   { path: "/learning/co-curricular", label: "Sports, Enrichment & Support", parent: "/learning", page: "learningCoCurricular", status: "page", editable: "append", owner: "Academic coordinator", summary: "Football, chess, Scouts, arts, Walk for Values, reading & library, and learning support for every child." },
 
   // 03 School Life — what children experience
-  { path: "/school-life", label: "School Life", page: "schoolLife", status: "page", owner: "Content editor", summary: "Everyday life at SRSS: campus spaces, morning assembly, co-curricular discovery and school culture." },
+  { path: "/school-life", label: "School Life", page: "schoolLife", status: "page", owner: "Content editor", summary: "Everyday life at SRSS: morning assembly, uniform, vegetarian dining, sports, arts, service, leadership, facilities and moments." },
+  // Tabs on the School Life page, in order (src/data/studentLife.js). Each opens its own panel (`tab`).
+  { path: "/school-life/before-the-first-bell", label: "Before the First Bell", parent: "/school-life", page: "schoolLife", tab: "first-bell", anchor: "student-life-tabs", status: "section", owner: "Content editor", summary: "Silent sitting, prayers, the anthems and the pledge that begin each day." },
+  { path: "/school-life/what-we-wear", label: "What We Wear at SRSS", parent: "/school-life", page: "schoolLife", tab: "what-we-wear", anchor: "student-life-tabs", status: "section", owner: "School office", summary: "The school uniform and sports attire, and how to order them." },
+  { path: "/school-life/how-we-dine", label: "How We Dine at SRSS", parent: "/school-life", page: "schoolLife", tab: "how-we-dine", anchor: "student-life-tabs", status: "section", owner: "School office", summary: "Vegetarian food, the weekly menu and telling us about allergies." },
+  { path: "/school-life/sports", label: "Sports", parent: "/school-life", page: "schoolLife", tab: "sports", anchor: "student-life-tabs", category: "Sports", status: "section", owner: "Content editor", summary: "Sports Day, cross country, football, badminton, chess and more." },
+  { path: "/school-life/arts-culture", label: "Arts & Culture", parent: "/school-life", page: "schoolLife", tab: "arts-culture", anchor: "student-life-tabs", category: "Arts & Culture", status: "section", owner: "Content editor", summary: "Choral speaking, Awards Day, Merdeka Month and celebrations." },
+  { path: "/school-life/service", label: "Service", parent: "/school-life", page: "schoolLife", tab: "service", anchor: "student-life-tabs", category: "Service", status: "section", owner: "Content editor", summary: "Visits, clean-ups, recycling and tree planting." },
+  { path: "/school-life/leadership", label: "Student Leadership", parent: "/school-life", page: "schoolLife", tab: "leadership", anchor: "student-life-tabs", category: "Leadership", status: "section", owner: "Content editor", summary: "Prefects, librarians, monitors, mentors and the leadership camp." },
+  { path: "/school-life/events", label: "Events", parent: "/school-life", page: "schoolLife", tab: "events", anchor: "student-life-tabs", status: "section", owner: "Content editor", summary: "The school calendar: celebrations and upcoming dates." },
+  { path: "/school-life/facilities", label: "Facilities at SRSS", parent: "/school-life", page: "schoolLife", tab: "facilities", anchor: "student-life-tabs", status: "section", owner: "School office", summary: "The library, halls, labs, classrooms and games arena." },
+  { path: "/school-life/step-inside", label: "Step inside SRSS.", parent: "/school-life", page: "schoolLife", tab: "step-inside", anchor: "student-life-tabs", status: "section", owner: "Content editor", summary: "Photographs, stories and achievements from school life." },
+  // Aliases that open the Step inside SRSS. tab.
+  { path: "/school-life/stories", label: "Stories", parent: "/school-life", page: "schoolLife", tab: "step-inside", alias: true, anchor: "news", status: "section", owner: "Content editor", summary: "School stories and student experiences." },
+  { path: "/school-life/achievements", label: "Achievements", parent: "/school-life", page: "schoolLife", tab: "step-inside", alias: true, anchor: "news", category: "Achievements", status: "section", owner: "Content editor", summary: "Competitions, awards and accomplishments." },
+  { path: "/school-life/gallery", label: "Photo Gallery", parent: "/school-life", page: "schoolLife", tab: "step-inside", alias: true, anchor: "school-life", status: "section", owner: "Content editor", summary: "Curated documentary photographs of learning, celebrations and friendship at SRSS." },
+  // Full standalone pages under School Life
   { path: "/school-life/campus", label: "Campus & Learning Spaces", parent: "/school-life", page: "schoolCampus", status: "page", editable: "append", owner: "School office", summary: "Step inside SRSS: library, classrooms, hall, prayer hall, SSEHV lab, games arena and field." },
-  { path: "/school-life/before-the-first-bell", label: "Before the First Bell", parent: "/school-life", page: "prayer", status: "page", owner: "Academic coordinator", summary: "Silent sitting, school prayers, Negaraku, Rukun Negara, the school anthem and SRSS pledge." },
+  { path: "/school-life/prayer-pledge-anthem", label: "Prayer, Pledge & Anthem", parent: "/school-life", page: "prayer", status: "page", owner: "Academic coordinator", summary: "Interactive assembly guide: Silent Sitting, school prayers, Negaraku, Rukun Negara, school anthem and pledge." },
   { path: "/school-life/uniform", label: "School Uniform & Grooming", parent: "/school-life", page: "uniformPolicy", status: "page", owner: "School office", summary: "The School Uniform, Personal Appearance & Grooming Policy for daily wear, PE, roles and religious options." },
   { path: "/school-life/vegetarian-food", label: "Vegetarian Food Policy", parent: "/school-life", page: "foodPolicy", status: "page", owner: "School office", summary: "The Vegetarian Food and School Activities Policy: daily meals, celebrations and dietary care." },
-  { path: "/school-life/gallery", label: "Photo Gallery", parent: "/school-life", page: "schoolGallery", status: "page", owner: "Content editor", summary: "Curated documentary photographs of learning, celebrations and friendship at SRSS." },
 
   // 04 Admissions — joining SRSS
   { path: "/admissions", label: "Admissions", page: "admissions", status: "page", editable: "append", owner: "Admissions officer", summary: "Why SRSS, Standard 1 and mid-year admission pathways, visits and admissions enquiries." },
@@ -111,13 +126,18 @@ export const REDIRECTS = {
 
   // Student Life → School Life
   "/student-life": "/school-life",
-  "/student-life/events": "/news",
-  "/student-life/sports": "/learning/co-curricular",
-  "/student-life/arts-culture": "/school-life",
-  "/student-life/service": "/learning/co-curricular",
-  "/student-life/leadership": "/school-life",
-  "/student-life/achievements": "/news",
-  "/student-life/stories": "/news",
+  "/student-life/before-the-first-bell": "/school-life/before-the-first-bell",
+  "/student-life/what-we-wear": "/school-life/what-we-wear",
+  "/student-life/how-we-dine": "/school-life/how-we-dine",
+  "/student-life/events": "/school-life/events",
+  "/student-life/sports": "/school-life/sports",
+  "/student-life/arts-culture": "/school-life/arts-culture",
+  "/student-life/service": "/school-life/service",
+  "/student-life/leadership": "/school-life/leadership",
+  "/student-life/facilities": "/school-life/facilities",
+  "/student-life/step-inside": "/school-life/step-inside",
+  "/student-life/achievements": "/school-life/achievements",
+  "/student-life/stories": "/school-life/stories",
   "/student-life/gallery": "/school-life/gallery",
   "/student-life/uniform": "/school-life/uniform",
   "/student-life/vegetarian-food": "/school-life/vegetarian-food",
@@ -148,7 +168,7 @@ export const REDIRECTS = {
   "/resources/faq": "/admissions/faq",
   "/faq": "/admissions/faq",
   "/resources/contact": "/contact",
-  "/resources/prayer-pledge-anthem": "/school-life/before-the-first-bell",
+  "/resources/prayer-pledge-anthem": "/school-life/prayer-pledge-anthem",
   "/resources/year-1-orientation-2027": "/admissions/year-1-orientation-2027",
 
   // Legal legacy redirects

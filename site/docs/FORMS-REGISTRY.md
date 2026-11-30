@@ -4,7 +4,7 @@ Generated from `functions/forms-registry.js` by `scripts/forms-registry-report.m
 Routing, ownership and response targets are the specification's proposals, pending SRSS leadership approval; the School
 changes routing in Forms & Response Centre › Workflow rules.
 
-197 forms and workflows: 62 hub forms, 11 website forms, 77 handled in their own module, 47 planned with later modules.
+198 forms and workflows: 59 hub forms, 12 website forms, 77 handled in their own module, 43 planned with later modules.
 
 Where: **Hub form** runs at `/hub/requests/new/<ID>`; **Website form** at `/forms/<ID>`; **Own module** links to the hub page that already does it; **Planned** arrives with its module (Library, Fees, Assets, incidents follow-up and so on).
 Notification level: 1 Standard (in-app + daily summary) · 2 Action required (+ email to the PIC, reminders) · 3 Priority / confidential (restricted queue, no details in email).
@@ -57,7 +57,8 @@ Queue: Parent Relations · reference `SRSS-PAR-YYYY-NNNN` · default PIC School 
 | B15 | Parent Communication / Meeting Follow-Up Record | Staff / Teacher | P2 | Planned | Operational record / checklist | School Administrator / Headmistress / Leadership | By the operational due date | 1 Standard | Confidential | formSubmissions → parentRelations |
 | B16 | Parent–School Partnership & Shared Values Agreement | Parent | P1 | [Hub form](/hub/requests/new/B16) | Consent / acknowledgement | School Administrator / Headmistress / Leadership | Recorded immediately; exceptions reviewed | 1 Standard | Confidential | formSubmissions → parentRelations |
 | B17 | School Event / Celebration Food Check | Public / Parent / Visitor | P2 | [Website form](/forms/B17) | Standard submission | School Administrator / Headmistress / Leadership | 2 working days for initial action | 1 Standard | Confidential | formSubmissions → parentRelations |
-| B18 | Medically Necessary Dietary Arrangement Request | Parent | P1 | [Hub form](/hub/requests/new/B18) | Approval / workflow | Admissions Officer / School Administrator | 2 working days for initial action | 3 Priority / confidential | Restricted | restrictedCases |
+| B18 | Food Allergy & Medically Necessary Diet Request | Parent | P1 | [Hub form](/hub/requests/new/B18) | Approval / workflow | Admissions Officer / School Administrator | 2 working days for initial action | 3 Priority / confidential | Restricted | restrictedCases |
+| B19 | School Uniform & Sports Attire Order Request | Public / Parent | P2 | [Website form](/forms/B19) | Standard submission | School Administrator / Headmistress / Leadership | 2 working days for initial action | 1 Standard | Confidential | formSubmissions → parentRelations |
 
 ## C — Identity, Consent, Privacy & Authorisation
 
@@ -275,17 +276,17 @@ Queue: System › Access & Data · reference `SRSS-SYS-YYYY-NNNN` · default PIC
 
 ## L — Finance, Fees & School Resources
 
-Queue: Finance › Requests & Reconciliation · reference `SRSS-FIN-YYYY-NNNN` · default PIC Finance Officer, backup Headmistress / Leadership, escalation Headmistress / Leadership.
+Queue: Fee information & School Resources · reference `SRSS-FIN-YYYY-NNNN` · default PIC Finance Officer, backup Headmistress / Leadership, escalation Headmistress / Leadership.
 
 | ID | Form | Intended user | Priority | Where | Type | PIC / backup | Target | Level | Data | Stored in |
 |---|---|---|---|---|---|---|---|---|---|---|
-| L01 | Student Fee Information / Payment Enquiry | Parent | P2 | [Hub form](/hub/requests/new/L01) | Standard submission | Finance Officer / Headmistress / Leadership | 2 working days for initial action | 1 Standard | Confidential | formSubmissions → finance |
-| L02 | Payment Reference / Proof Submission | Parent | P2 | Planned | Standard submission | Finance Officer / Headmistress / Leadership | 2 working days for initial action | 1 Standard | Confidential | payments |
-| L03 | Fee Concession / Financial Assistance Request | Parent | P2 | [Hub form](/hub/requests/new/L03) | Approval / workflow | Finance Officer / Headmistress / Leadership | 2 working days for initial action | 3 Priority / confidential | Restricted | restrictedCases |
-| L04 | Fee Adjustment / Correction Request | Finance Officer | P2 | Planned | Approval / workflow | Finance Officer / Headmistress / Leadership | 2 working days for initial action | 2 Action required | Confidential | formSubmissions → finance |
-| L05 | Refund Request | Parent | P2 | [Hub form](/hub/requests/new/L05) | Approval / workflow | Finance Officer / Headmistress / Leadership | 2 working days for initial action | 2 Action required | Confidential | formSubmissions → finance |
+| L01 | Fee Schedule / Billing Procedure Enquiry | Parent | P2 | [Hub form](/hub/requests/new/L01) | Standard submission | Finance Officer / Headmistress / Leadership | 2 working days for initial action | 1 Standard | Confidential | formSubmissions → finance |
+| L02 | Payment Reference / Proof Submission | Parent | P2 | undefined | Standard submission | Finance Officer / Headmistress / Leadership | 2 working days for initial action | 1 Standard | Confidential | payments |
+| L03 | Fee Concession / Financial Assistance Request | Parent | P2 | undefined | Approval / workflow | Finance Officer / Headmistress / Leadership | 2 working days for initial action | 3 Priority / confidential | Restricted | restrictedCases |
+| L04 | Fee Adjustment / Correction Request | Finance Officer | P2 | undefined | Approval / workflow | Finance Officer / Headmistress / Leadership | 2 working days for initial action | 2 Action required | Confidential | formSubmissions → finance |
+| L05 | Refund Request | Parent | P2 | undefined | Approval / workflow | Finance Officer / Headmistress / Leadership | 2 working days for initial action | 2 Action required | Confidential | formSubmissions → finance |
 | L06 | Purchase / Resource Requisition | Staff | P2 | [Hub form](/hub/requests/new/L06) | Standard submission | Finance Officer / Headmistress / Leadership | 2 working days for initial action | 1 Standard | Confidential | formSubmissions → finance |
-| L07 | Expense Reimbursement Claim | Staff | P2 | [Hub form](/hub/requests/new/L07) | Standard submission | Finance Officer / Headmistress / Leadership | 2 working days for initial action | 1 Standard | Confidential | formSubmissions → finance |
+| L07 | Expense Reimbursement Claim | Staff | P2 | undefined | Standard submission | Finance Officer / Headmistress / Leadership | 2 working days for initial action | 1 Standard | Confidential | formSubmissions → finance |
 | L08 | Donation / Contribution Enquiry | Public | P2 | [Own module](/srss25) | Standard submission | Finance Officer / Headmistress / Leadership | 2 working days for initial action | 1 Standard | Confidential | contactMessages |
-| L09 | Financial Assistance Review / Approval | Authorised Admin | P2 | Planned | Approval / workflow | Finance Officer / Headmistress / Leadership | 2 working days for initial action | 3 Priority / confidential | Restricted | restrictedCases |
-| L10 | Payment Reconciliation / Verification Record | Finance Officer | P2 | Planned | Operational record / checklist | Finance Officer / Headmistress / Leadership | By the operational due date | 1 Standard | Confidential | formSubmissions → finance |
+| L09 | Financial Assistance Review / Approval | Authorised Admin | P2 | undefined | Approval / workflow | Finance Officer / Headmistress / Leadership | 2 working days for initial action | 3 Priority / confidential | Restricted | restrictedCases |
+| L10 | Payment Reconciliation / Verification Record | Finance Officer | P2 | undefined | Operational record / checklist | Finance Officer / Headmistress / Leadership | By the operational due date | 1 Standard | Confidential | formSubmissions → finance |

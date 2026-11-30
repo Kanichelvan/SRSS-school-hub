@@ -7,6 +7,12 @@ import "../hub/hub.css";
 
 const PUBLIC = FORMS.filter((form) => form.availability === "public");
 
+// A link may pre-select a choice, e.g. /forms/B19?order=School%20uniform. Only listed options are taken.
+function choicesFromLink(form) {
+  const params = new URLSearchParams(window.location.search);
+  return Object.fromEntries((form?.fields || []).filter((field) => field.type === "select" && field.options.includes(params.get(field.key))).map((field) => [field.key, params.get(field.key)]));
+}
+
 export function PublicForms() {
   const id = window.location.pathname.split("/")[2] || "";
   const form = FORM[id.toUpperCase()];
@@ -24,7 +30,7 @@ export function PublicForms() {
           <p><a href="/forms">Send another form</a> · <a href="/">Back to the school website</a></p>
         </div> : <>
           <p>{form.intro}</p>
-          <FormRunner form={form} onSent={setSent} />
+          <FormRunner form={form} onSent={setSent} initialValues={choicesFromLink(form)} />
           <p className="hub-hint">We use your details only to respond to this submission. See our <a href="/legal/privacy">Privacy Policy</a>.</p>
         </>}
       </section> : <section aria-labelledby="forms-title">

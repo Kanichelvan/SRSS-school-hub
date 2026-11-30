@@ -48,6 +48,7 @@ const outcomes = [
   },
 ];
 
+// Head, Heart and Hands, worded as on About › Sai Educare (src/data/aboutNetwork.js).
 const holisticDimensions = [
   ['Head', 'Knowledge and intellectual capability', 'Literacy, numeracy, reasoning, inquiry and creativity help children understand, question and think independently.'],
   ['Heart', 'Character and emotional maturity', 'Compassion, integrity, self-awareness and respect help children understand themselves and care for others.'],
