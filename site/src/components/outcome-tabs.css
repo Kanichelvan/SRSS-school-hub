@@ -22,12 +22,12 @@
 .outcome-prompt-bar p { margin: 0; color: var(--muted); font: 400 13.5px/1.6 var(--body); }
 
 .outcome-panel { position: relative; padding: 30px 34px 36px; border: 1px solid var(--line); border-top: 3px solid var(--outcome-edge); border-radius: 0 0 12px 12px; background: white; box-shadow: 0 20px 44px #06162f0e; animation: editorial-arrive .4s var(--ease-out) both; }
-.outcome-panel-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; padding-bottom: 24px; border-bottom: 1px solid var(--line); }
+.outcome-panel-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; padding-right: 44px; padding-bottom: 24px; border-bottom: 1px solid var(--line); }
 .outcome-panel-head .eyebrow { margin: 0 0 6px; }
 .outcome-panel-head h3 { margin: 0; color: var(--navy-950); font: 600 clamp(26px, 2.6vw, 34px)/1.2 var(--serif); }
 .outcome-panel-lead { max-width: 820px; margin: 10px 0 0; color: var(--muted); font: 400 14.5px/1.75 var(--body); }
-.outcome-panel-close { display: inline-flex; align-items: center; gap: 6px; flex: 0 0 auto; min-height: 40px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 6px; background: var(--cream); color: var(--navy-950); font: 600 12px/1 var(--ui); cursor: pointer; transition: background .2s ease, border-color .2s ease; }
-.outcome-panel-close:hover { background: #e9eef4; border-color: #b7c4d3; }
+.outcome-panel-close { position: absolute; top: 18px; right: 18px; display: grid; place-items: center; width: 34px; height: 34px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: #ffffff; color: var(--navy-950); cursor: pointer; transition: background .2s ease, border-color .2s ease, color .2s ease; }
+.outcome-panel-close:hover { background: var(--cream); border-color: var(--outcome-edge); color: var(--outcome-edge); }
 .outcome-panel-close:focus-visible { outline: 2px solid var(--outcome-edge); outline-offset: 2px; }
 .outcome-panel-body { margin-top: 26px; }
 .outcome-panel-links { display: flex; flex-wrap: wrap; gap: 16px 28px; margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--line); }
@@ -96,4 +96,20 @@
 @media (prefers-reduced-motion: reduce) {
   .outcome-panel { animation: none; }
   .outcome-tab, .outcome-tab::after, .outcome-tab-caret { transition: none; }
+}
+
+/* 04 · Holistic Empowerment: Head, Heart and Hands above the co-curricular story. */
+.outcome-holistic-intro { display: grid; gap: 26px; margin-bottom: 34px; padding-bottom: 34px; border-bottom: 1px solid var(--line); }
+.outcome-holistic-photo { margin: 0; aspect-ratio: 2 / 1; border-radius: 8px; overflow: hidden; background: #eef1f5; }
+.outcome-holistic-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 28%; }
+.outcome-holistic-copy h4 { margin: 10px 0 14px; color: var(--navy-950); font: 600 clamp(26px, 2.7vw, 36px)/1.16 var(--serif); letter-spacing: -.015em; }
+.outcome-holistic-copy > p:not(.eyebrow) { max-width: 70ch; margin: 0; color: var(--muted); font: 400 14.5px/1.8 var(--body); }
+.outcome-holistic-points { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 22px 0 0; padding: 0; list-style: none; }
+.outcome-holistic-points li { display: grid; align-content: start; gap: 4px; padding: 16px 18px; border-radius: 8px; background: var(--cream); }
+.outcome-holistic-points strong { color: var(--navy-950); font: 600 21px/1.2 var(--serif); }
+.outcome-holistic-points em { color: var(--purple-700); font: 600 11.5px/1.4 var(--ui); font-style: normal; letter-spacing: .04em; }
+.outcome-holistic-points span { color: var(--muted); font: 400 13.5px/1.7 var(--body); }
+@media (max-width: 760px) {
+  .outcome-holistic-photo { aspect-ratio: 16 / 9; }
+  .outcome-holistic-points { grid-template-columns: 1fr; }
 }

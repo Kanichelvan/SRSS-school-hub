@@ -19,9 +19,16 @@ export default function SchoolMoments({ extra = [], embedded = false }) {
     const target = direction > 0 ? (node.scrollLeft >= max - 2 ? 0 : Math.min(max, node.scrollLeft + step)) : (node.scrollLeft <= 2 ? max : Math.max(0, node.scrollLeft - step));
     node.scrollTo({ left: target, behavior: reduced ? 'auto' : 'smooth' });
   };
+  const jumpTo = (targetIndex) => {
+    const node = track.current;
+    if (!node || !node.children.length) return;
+    const step = node.children[0].getBoundingClientRect().width + parseFloat(getComputedStyle(node).gap);
+    node.scrollTo({ left: targetIndex * step, behavior: reduced ? 'auto' : 'smooth' });
+    setIndex(targetIndex);
+  };
   useEffect(() => {
     if (!section.current) return undefined;
-    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), { threshold: .15 });
+    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), { threshold: .05 });
     observer.observe(section.current);
     const media = window.matchMedia('(prefers-reduced-motion: reduce)');
     const motion = () => setReduced(media.matches), visibility = () => setTabVisible(!document.hidden);
@@ -30,23 +37,23 @@ export default function SchoolMoments({ extra = [], embedded = false }) {
   }, []);
   useEffect(() => {
     if (paused || engaged || reduced || !visible || !tabVisible) return undefined;
-    const timer = setInterval(() => move(1), 5000);
+    const timer = setInterval(() => move(1), 3500);
     return () => clearInterval(timer);
   }, [paused, engaged, reduced, visible, tabVisible]);
-  return <section ref={section} className={`school-moments${embedded ? ' is-embedded' : ''}`} id="school-life" aria-roledescription="carousel" aria-labelledby="life-title" onMouseEnter={() => setEngaged(true)} onMouseLeave={() => setEngaged(false)} onFocusCapture={() => setEngaged(true)} onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setEngaged(false); }}>
+  return <section ref={section} className={`school-moments${embedded ? ' is-embedded' : ''}`} id="school-life" aria-roledescription="carousel" aria-labelledby="life-title" onFocusCapture={() => setEngaged(true)} onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setEngaged(false); }}>
     <div className="section-head-row"><div><p className="eyebrow">Life at SRSS</p><h2 id="life-title">Small moments. <em>Lasting roots.</em></h2></div><div className="carousel-controls" aria-label="Gallery controls">
       <button type="button" aria-label="Previous photo" onClick={() => move(-1)}><CaretLeft size={21} /></button><span>{String(index + 1).padStart(2, '0')} / {String(items.length).padStart(2, '0')}</span><button type="button" aria-label="Next photo" onClick={() => move(1)}><CaretRight size={21} /></button><button type="button" aria-label={paused ? 'Play slideshow' : 'Pause slideshow'} aria-pressed={paused} onClick={() => setPaused(!paused)}>{paused ? <Play size={16} weight="fill" /> : <Pause size={16} weight="fill" />}</button>
     </div></div>
     <div className="moments-track" ref={track} tabIndex="0" aria-label="School photograph gallery; swipe or use the arrow buttons" onScroll={() => { const node = track.current; if (!node?.children.length) return; const step = node.children[0].getBoundingClientRect().width + parseFloat(getComputedStyle(node).gap); if (step > 0) setIndex(Math.min(items.length - 1, Math.round(node.scrollLeft / step))); }} onKeyDown={(event) => { if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') { event.preventDefault(); move(event.key === 'ArrowRight' ? 1 : -1); } }}>
       {items.map((item, i) => <figure key={item.id} role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${items.length}`}><img src={item.src} srcSet={item.srcSet} sizes="(max-width: 600px) 88vw, (max-width: 1000px) 44vw, 30vw" width={item.width} height={item.height} alt={item.alt} loading="lazy" style={{ objectPosition: item.focal || '50% 50%' }} /></figure>)}
     </div>
-    <div className="moments-links">{!extra.length && <a className="text-link" href="/student-life/gallery">Explore the school gallery</a>}<a className="text-link" href="https://www.facebook.com/SSPSM/" target="_blank" rel="noreferrer">More school moments on Facebook</a></div>
+    {items.length <= 12 && <div className="moments-dots" role="tablist" aria-label="Choose slide">{items.map((item, i) => <button key={item.id} type="button" role="tab" aria-selected={i === index} aria-label={`Slide ${i + 1}`} onClick={() => jumpTo(i)} />)}</div>}
+    <div className="moments-links">{!extra.length && <><a className="text-link" href="/school-life/campus">Explore our campus</a><a className="text-link" href="/school-life/gallery">View the photo gallery</a></>}<a className="text-link" href="https://www.facebook.com/SSPSM/" target="_blank" rel="noreferrer">More school moments on Facebook</a></div>
   </section>;
 }
 
 export function EducationQuote({ embedded = false, linkHref = '/about/vision-mission#inspiration', linkLabel = 'Read our “Founding Principles”', id = 'education-for-life', children = null }) {
   return <section className={`education-quote${embedded ? ' is-embedded' : ''}`} id={id} aria-label="Words from Sathya Sai Baba"><div className="education-quote-inner">
-    <img src="/assets/photos/processed/2026-10-15-sathya-sai-orange-illustration-724.webp" srcSet="/assets/photos/processed/2026-10-15-sathya-sai-orange-illustration-480.webp 480w, /assets/photos/processed/2026-10-15-sathya-sai-orange-illustration-724.webp 724w" sizes="(max-width: 600px) 150px, 320px" width="724" height="1086" alt="Illustration of Sathya Sai Baba in an orange robe" loading="lazy" />
     <div className="education-quote-body">
       <span className="education-quote-mark" aria-hidden="true">“</span>
       <blockquote>Education for life,<br />not mere living.</blockquote>

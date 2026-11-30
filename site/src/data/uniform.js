@@ -7,7 +7,7 @@ export const UNIFORM = {
   status: "Approved by school management",
   approved: "4 November 2026",
   applicableTo: "All students enrolled in Standards 1–6",
-  path: "/student-life/uniform",
+  path: "/school-life/uniform",
 };
 
 // Illustrations cropped from the School's uniform guide (public/assets/uniform). Names on the tags are

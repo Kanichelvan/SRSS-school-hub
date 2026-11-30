@@ -13,7 +13,7 @@ export const feesAnswer = {
     `Fees can be paid monthly by the ${FEES.dueDay}th, six-monthly or fortnightly on a written schedule, at the same total cost. SRSS was tuition-free from 2002 to 2024 and operates on a not-for-profit basis; families outside the B40 category facing genuine hardship may also be considered for full or partial assistance.`,
     "Families who may need assistance are warmly encouraged to speak confidentially with the school administration. Please review the School Fees page and the Fees and Payment Policy for complete details.",
   ],
-  link: ["School Fees and Payment Policy", "/join/fees/policy"],
+  link: ["School Fees and Payment Policy", "/admissions/fees/policy"],
 };
 
 // Vegetarian Food and School Activities Policy (src/pages/FamilyPages.jsx).
@@ -25,7 +25,7 @@ export const mealsAnswer = {
     "If your child has a medically necessary dietary requirement, please tell the school so that an appropriate arrangement can be considered.",
     "The school does not provide transport directly. Parents may contact the school office for guidance on transport services used by SRSS families.",
   ],
-  link: ["The Vegetarian Food and School Activities Policy", "/student-life/vegetarian-food"],
+  link: ["The Vegetarian Food and School Activities Policy", "/school-life/vegetarian-food"],
 };
 
 export const celebrationAnswer = {
@@ -44,7 +44,7 @@ export const uniformAnswer = {
     "On designated PE days, students may wear the complete sports uniform all day, except on Mondays, examination days and formal occasions, when the formal uniform is required.",
     "If a uniform item is hard to obtain, or a substitute is needed for a day, please tell the school in writing. Families facing financial difficulty can speak to the school office confidentially; no child is singled out over a uniform item.",
   ],
-  link: ["The School Uniform, Personal Appearance & Grooming Policy", "/student-life/uniform"],
+  link: ["The School Uniform, Personal Appearance & Grooming Policy", "/school-life/uniform"],
 };
 export const sponsorshipAnswer = {
   question: "Is financial assistance or sponsorship available?",
@@ -52,7 +52,7 @@ export const sponsorshipAnswer = {
     "Yes. Residential children of the Pure Life Society and children from eligible B40 households receive fully sponsored education. Full sponsorship is intended to cover tuition and essential school-related needs, including learning materials, uniforms and meals.",
     "Families facing hardship outside the B40 category, or whose circumstances change unexpectedly, may also be considered for full or partial assistance. Requests are confidential and assessed with compassion and fairness.",
   ],
-  link: ["Equitable access and student sponsorship", "/join/fees/sponsorship"],
+  link: ["Equitable access and student sponsorship", "/admissions/sponsorship"],
 };
 export const parentsAnswer = {
   question: "What does SRSS ask of parents?",
@@ -60,7 +60,7 @@ export const parentsAnswer = {
     "Education works best when the school and family work together. Under the Parent–School Partnership and Shared Values Agreement, we ask parents to reinforce human values at home, lead by example, support regular attendance and respect the school's philosophy, including silent sitting and the vegetarian food policy. We also ask families to communicate respectfully and to work cooperatively with the school.",
     "In return, SRSS undertakes to treat every child with dignity, fairness and compassion, and to work with parents in the best interests of their children.",
   ],
-  link: ["The Parent–School Partnership", "/join/parent-partnership"],
+  link: ["The Parent–School Partnership", "/admissions/parent-partnership"],
 };
 
 // How children join SRSS (src/data/admissions.js), as described by the School in Nov 2026.
@@ -71,7 +71,7 @@ export const intakeAnswer = {
     "Residential children of the Pure Life Society are enrolled automatically, with fully sponsored education.",
     `To keep classes small, SRSS keeps enrolment at about ${ENROLMENT.usual} pupils and never more than ${ENROLMENT.max}.`,
   ],
-  link: ["How admission works", "/join/admissions#admission-pathways"],
+  link: ["How admission works", "/admissions#admission-pathways"],
 };
 export const midYearAnswer = {
   question: "Does SRSS accept mid-year admissions?",
@@ -81,7 +81,7 @@ export const midYearAnswer = {
     `Places depend on availability because SRSS keeps enrolment at about ${ENROLMENT.usual} pupils, never more than ${ENROLMENT.max}, so that the ratio of teachers to pupils stays at its best.`,
     "For students joining midway through the year, our teachers work with the child and family to make the transition into SRSS as smooth and comfortable as possible.",
   ],
-  link: ["How admission works", "/join/admissions#admission-pathways"],
+  link: ["How admission works", "/admissions#admission-pathways"],
 };
 
 // The confirmed timetable, fees and food policy have one owner each; a stale saved FAQ must not publish older answers.

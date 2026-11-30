@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Inline, parse } from "./markdown.jsx";
-import { COPYRIGHT_YEAR, EFFECTIVE_DATE, LEGAL_STATUS, SAFEGUARDING_HREF, contact, emergencyLines, legalGroups, policies, policyBySlug, policyHref, safeguardingLead } from "./registry.js";
+import { COPYRIGHT_YEAR, EFFECTIVE_DATE, LEGAL_STATUS, SAFEGUARDING_HREF, contact, deputySafeguardingLead, emergencyLines, legalGroups, policies, policyBySlug, policyHref, safeguardingLead } from "./registry.js";
 import "./legal.css";
 
 const sources = import.meta.glob("./content/*.md", { query: "?raw", import: "default" });
@@ -25,7 +25,7 @@ function ChildProtectionNotice() {
     <aside className="legal-notice" aria-labelledby="child-protection-notice">
       <h2 id="child-protection-notice">Child protection notice</h2>
       <p>SRSS Digital Hub serves primary-school children. Their safety, dignity and privacy come before convenience, publicity or administrative efficiency. Pupils’ information is collected only where it is needed, seen only by people with a legitimate reason, and shared with parents and legal guardians according to their verified authority.</p>
-      <p>If you are worried about a child, contact the {safeguardingLead.title}, {safeguardingLead.name}, on <a href={safeguardingLead.phoneHref}>{safeguardingLead.phone}</a> or the Principal. If a child is in immediate danger, call 999. <a href={SAFEGUARDING_HREF}>Safeguarding contacts</a></p>
+      <p>If you are worried about a child, contact the {safeguardingLead.title}, {safeguardingLead.name}, at <a href={`mailto:${safeguardingLead.email}`}>{safeguardingLead.email}</a>, the {deputySafeguardingLead.title}, {deputySafeguardingLead.name}, on <a href={deputySafeguardingLead.phoneHref}>{deputySafeguardingLead.phone}</a>, or the Principal. If a child is in immediate danger, call 999. <a href={SAFEGUARDING_HREF}>Safeguarding contacts</a></p>
     </aside>
   );
 }
@@ -201,7 +201,7 @@ function LegalIndex() {
         <p className="legal-lead">How SRSS Digital Hub is run, how the School protects children and their information, and where to raise a concern.</p>
         <section className="legal-urgent" aria-labelledby="urgent-title">
           <h2 id="urgent-title">Worried about a child’s safety?</h2>
-          <p>Contact the {safeguardingLead.title}, {safeguardingLead.name} ({safeguardingLead.post}), on <a href={safeguardingLead.phoneHref}>{safeguardingLead.phone}</a> or <a href={`mailto:${safeguardingLead.email}`}>{safeguardingLead.email}</a>, or the School on <a href={contact.phoneHref}>{contact.phone}</a>. If a child is in immediate danger, do not wait for the School: call 999.</p>
+          <p>Contact the {safeguardingLead.title}, {safeguardingLead.name} ({safeguardingLead.post}), at <a href={`mailto:${safeguardingLead.email}`}>{safeguardingLead.email}</a>, the {deputySafeguardingLead.title}, {deputySafeguardingLead.name} ({deputySafeguardingLead.post}), on <a href={deputySafeguardingLead.phoneHref}>{deputySafeguardingLead.phone}</a> or <a href={`mailto:${deputySafeguardingLead.email}`}>{deputySafeguardingLead.email}</a>, or the School on <a href={contact.phoneHref}>{contact.phone}</a>. If a child is in immediate danger, do not wait for the School: call 999.</p>
           <EmergencyLines />
           <a className="legal-urgent-link" href="/legal/child-safeguarding#s-7">How the School handles a concern</a>
         </section>

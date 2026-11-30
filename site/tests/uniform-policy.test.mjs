@@ -10,13 +10,13 @@ import { siteNav } from "../src/data/navigation.js";
 const page = readFileSync(new URL("../src/pages/UniformPolicy.jsx", import.meta.url), "utf8");
 
 describe("uniform policy page", () => {
-  test("has its own public address under Student Life", () => {
+  test("has its own public address under School Life", () => {
     const { entry } = resolvePath(UNIFORM.path);
     assert.equal(entry.page, "uniformPolicy");
-    assert.equal(entry.parent, "/student-life");
+    assert.equal(entry.parent, "/school-life");
   });
-  test("is linked from the Student Life menu", () => {
-    const links = siteNav.find((item) => item.label === "Student Life").groups.flatMap((group) => group.links);
+  test("is linked from the School Life menu", () => {
+    const links = siteNav.find((item) => item.label === "School Life").groups.flatMap((group) => group.links);
     assert.ok(links.some(([, href]) => href === UNIFORM.path));
   });
   test("shows school management's approval and its date", () => {

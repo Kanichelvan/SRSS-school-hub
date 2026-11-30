@@ -32,7 +32,7 @@ SRSS manages the day-to-day educational and administrative use of the Platform t
 
 ### 2.4 Principal
 
-The Principal serves as the designated operational contact for Platform administration and related information management matters. The School has appointed its Senior Assistant for Student Affairs as Data Protection Officer, supported by a Deputy Data Protection Officer (the School Data Teacher). The Data Protection Officer handles day-to-day data protection matters under the Principal’s supervision.
+The Principal serves as the designated operational contact for Platform administration and related information management matters. The School has appointed its Senior Assistant for Student Affairs (Ms Vasanthi Devi Subramaniam) as Data Protection Officer, supported by a Deputy Data Protection Officer (Ms Yahnusha Sri Anbarasan, Teacher). The Data Protection Officer handles day-to-day data protection matters under the Principal’s supervision.
 
 Where applicable law requires the appointment of a Data Protection Officer to be notified to or registered with the Personal Data Protection Commissioner, or requires any other designated compliance function, the responsible entity shall do so.
 
@@ -555,6 +555,6 @@ The following retention periods apply to the School’s records, whether held on
 :::contact 33. Contact Information
 For information security enquiries, personal data concerns, records requests, or related matters, please contact the School.
 
-- **Data Protection Officer:** Ms Vasanthi, Senior Assistant for Student Affairs — vasanthi.srss@ssiomya.com.
-- **Deputy Data Protection Officer:** the School Data Teacher.
+- **Data Protection Officer:** Ms Vasanthi Devi Subramaniam, Senior Assistant for Student Affairs — srss.vasanthi@ssiomya.com.
+- **Deputy Data Protection Officer:** Ms Yahnusha Sri Anbarasan, Teacher — srss.yahnusha@ssiomya.com.
 :::

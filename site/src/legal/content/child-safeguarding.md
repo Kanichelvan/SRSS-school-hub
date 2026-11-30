@@ -57,11 +57,10 @@ The Board of Governors of Sekolah Rendah Sathya Berhad uses the following as its
 
 | Role | Post | Current post-holder | Contact |
 |---|---|---|---|
-| Designated Safeguarding Lead (DSL) | Senior Assistant for Administration / Academic | Mr Ravi Balan | +60 16-290 3300 · ravi.srss@ssiomya.com |
-| Deputy Designated Safeguarding Lead I | School Counsellor | Ms Pravina | Through the School office |
-| Deputy Designated Safeguarding Lead II | Senior Assistant for Co-curriculum | To be appointed | Through the School office |
-| Data Protection Officer | Senior Assistant for Student Affairs | Ms Vasanthi | vasanthi.srss@ssiomya.com |
-| Deputy Data Protection Officer | School Data Teacher | — | Through the School office |
+| Designated Safeguarding Lead (DSL) | Senior Assistant for Student Affairs | Ms Vasanthi Devi Subramaniam | srss.vasanthi@ssiomya.com |
+| Deputy Designated Safeguarding Lead | Senior Assistant for Administration / Academic | Mr Ravi Balan | +60 16-290 3300 · ravi.srss@ssiomya.com |
+| Data Protection Officer | Senior Assistant for Student Affairs | Ms Vasanthi Devi Subramaniam | srss.vasanthi@ssiomya.com |
+| Deputy Data Protection Officer | Teacher | Ms Yahnusha Sri Anbarasan | srss.yahnusha@ssiomya.com |
 | Allegations against the Principal | Chair of the Board of Governors, Sekolah Rendah Sathya Berhad | Dr Maniam | Through the School office |
 | Allegations against the Principal (alternative) | Member, Board of Governors (National Treasurer of SSIOM) | Santosh Govind | Through the School office |
 
@@ -338,8 +337,8 @@ Unit G6, Tingkat Bawah, IDCC Shah Alam, Jalan Pahat L 15/L, Seksyen 15, 40200 Sh
 :::contact 24. Contact Information
 For child protection and safeguarding concerns, contact the Designated Safeguarding Lead or the School.
 
-- **Designated Safeguarding Lead:** Mr Ravi Balan, Senior Assistant for Administration / Academic — +60 16-290 3300, ravi.srss@ssiomya.com.
-- **Deputy Designated Safeguarding Leads:** the School Counsellor (Ms Pravina) and the Senior Assistant for Co-curriculum.
+- **Designated Safeguarding Lead:** Ms Vasanthi Devi Subramaniam, Senior Assistant for Student Affairs — srss.vasanthi@ssiomya.com.
+- **Deputy Designated Safeguarding Lead:** Mr Ravi Balan, Senior Assistant for Administration / Academic — +60 16-290 3300, ravi.srss@ssiomya.com.
 - **Allegations against the Principal:** the Chair of the Board of Governors of Sekolah Rendah Sathya Berhad (currently Dr Maniam), or Board of Governors member Santosh Govind (National Treasurer of SSIOM).
 - **Immediate danger:** call 999, or Talian Kasih on 15999.
 :::

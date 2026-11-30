@@ -6,7 +6,7 @@ import { defaultFaqs, verifiedFaqs } from "../src/data/faqs.js";
 import { resolvePath } from "../src/data/siteMap.js";
 import { FORM, canStart } from "../functions/forms-registry.js";
 
-const PAGES = { "/student-life/vegetarian-food": "foodPolicy", "/about/pure-life-society": "pureLife", "/join/fees/sponsorship": "sponsorship", "/join/parent-partnership": "partnership" };
+const PAGES = { "/school-life/vegetarian-food": "foodPolicy", "/about/our-story": "aboutStory", "/admissions/sponsorship": "sponsorship", "/admissions/parent-partnership": "partnership" };
 
 describe("family policy pages", () => {
   test("each policy has its own public address", () => {

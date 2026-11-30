@@ -1,6 +1,6 @@
 # SRSS Digital Hub — Information Architecture
 
-Status: **Website Architecture v2.0 adopted 13 Oct 2026** (public section below); originally aligned on 9 Oct 2026 with the *SRSS Digital Hub Master PRD & Developer PRD v1.0* and the *SRSS25 Digital Hub PRD* (final navigation model, §2–3), and on 10 Oct 2026 with the *Dual-Plane Platform* brief (see [`docs/architecture.md`](docs/architecture.md) for the three planes, system-of-record rules and decisions D1–D6). It defines the intended navigation and URL contract; it doesn't mean every route is built yet. Secure-hub routes are implemented as metadata in `src/hub/routes.js`.
+Status: **Website Architecture v3.0 adopted 30 Nov 2026** (visitor-first public sitemap below, superseding v2.0 with permanent 301 redirects for all legacy URLs in `src/data/siteMap.js` and `firebase.json`). Originally aligned on 9 Oct 2026 with the *SRSS Digital Hub Master PRD & Developer PRD v1.0* and the *SRSS25 Digital Hub PRD* (final navigation model, §2–3), and on 10 Oct 2026 with the *Dual-Plane Platform* brief (see [`docs/architecture.md`](docs/architecture.md)). Secure-hub routes are implemented as metadata in `src/hub/routes.js`.
 
 **Product identity:** *SRSS Digital Hub — the digital home of Sekolah Rendah Sathya Sai.* SRSS25 (the Silver Jubilee, 2027) is the launch occasion, not the product name.
 
@@ -33,24 +33,22 @@ The public site reads like a premium school website. The hub works like a well-o
 | Resources | Where can I find information? |
 | Digital Hub | What do I need to do? |
 
-### Navigation
+### Navigation (Architecture v3.0 — 30 Nov 2026)
 
-**About SRSS · Learning · Student Life · Join SRSS · Resources · Sign In**, plus search and the **Admissions & Visits** action. The logo goes home.
-
-- **Desktop:** the label opens the landing page, and the chevron beside it opens the mega-menu.
-- **Phones:** an accordion drawer. Each group starts with "Explore {section}", and the drawer ends with Arrange a visit, Make an enquiry and Sign In.
+**About · Learning · School Life · Admissions · Community · Contact**, plus Search, **Book a Visit** and **Sign In** on the right. The logo goes home. Footer remains unchanged.
 
 Menu data lives in `src/data/navigation.js`.
 
-| Menu | Groups (→ pages) |
+| Menu | Child pages |
 |---|---|
-| About SRSS | **Our School:** Our Story · School Profile · Campus. **Our Philosophy:** Our Vision & Mission · Human Excellence · The Sathya Sai Educare Philosophy. **Our Community:** Our Leadership · Our Educators · Our People · Community Voices. **Discover More:** Why SRSS? · Silver Jubilee |
-| Learning | **Learning Foundations:** Curriculum · Learning Journey. **Our Programmes:** Human Values · Enrichment · Learning Environment. **Supporting Every Child:** Learning Support · Reading & Library |
-| Student Life | **Experiences:** Events · Sports · Arts & Culture. **Growth & Achievement:** Student Leadership · Achievements · Service. **Explore:** Stories · Gallery · Vegetarian Food · School Uniform |
-| Join SRSS | **Admissions:** Why SRSS? · How to Apply · Fees · Book a Visit · Admissions FAQs. **Get Involved:** Alumni · Volunteer · Support SRSS · Parents & Community |
-| Resources | **Information:** Calendar · News & Updates · Notices. **Documents:** Downloads · Policies. **Assistance:** FAQs · Contact |
+| About (`/about`) | Our Story · Vision, Mission & Inspiration · Sai Educare & Human Excellence · Leadership, Educators & Governance · Community Voices |
+| Learning (`/learning`) | Curriculum & School Hours · Values & Methodologies · SRSS Specials (SSEHV, Languages & ICT) · Sports, Enrichment & Support |
+| School Life (`/school-life`) | Campus & Learning Spaces · Before the First Bell · School Uniform & Grooming · Vegetarian Food Policy · Photo Gallery |
+| Admissions (`/admissions`) | Why SRSS & How to Apply · School Fees & Calculator · Sponsorship & Not-for-Profit · Parent Partnership & Orientation · Frequently Asked Questions |
+| Community (`/community`) | News, Notices & Calendar (`/news`) · SRSS25 Silver Jubilee (`/srss25`) · Alumni, Volunteers & Support (`/community/get-involved`) · Family Guides & Policies (`/resources`) |
+| Contact (`/contact`) | Direct top-level link to address, map, office hours, Book a Visit and general enquiry |
 
-Pages below the homepage show breadcrumbs. Search (header, Resources and the not-found page) looks across every page name and summary in the route map.
+Pages below the homepage show breadcrumbs. Search looks across every page name and summary in `src/data/siteMap.js`. Every v2.0 URL permanently redirects (301) to its canonical v3.0 home in both `src/data/siteMap.js` and `firebase.json`.
 
 ### Route map and content ownership
 

@@ -7,11 +7,12 @@ export const STORY_CATEGORIES = ["School News", "Achievements", "Academic", "Spo
 const LEGACY = { "Values in Action": "Service" };
 export const storyCategory = (item) => LEGACY[item.category] || item.category || (item.type === "Event" ? "Event" : "School News");
 
-// Student Life pages that list one category of stories (route path → category).
+// Story category filter links for News & Community.
 export const STUDENT_LIFE_CATEGORIES = [
-  ["Achievements", "/student-life/achievements"],
-  ["Sports", "/student-life/sports"],
-  ["Arts & Culture", "/student-life/arts-culture"],
-  ["Service", "/student-life/service"],
-  ["Leadership", "/student-life/leadership"],
+  ["Achievements", "/news?category=Achievements#stories"],
+  ["Sports", "/news?category=Sports#stories"],
+  ["Arts & Culture", "/news?category=Arts%20%26%20Culture#stories"],
+  ["Service", "/news?category=Service#stories"],
+  ["Leadership", "/news?category=Leadership#stories"],
+  ["SRSS25", "/news?category=SRSS25#stories"],
 ];

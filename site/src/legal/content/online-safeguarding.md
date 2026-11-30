@@ -83,7 +83,7 @@ The Principal may delegate specific operational responsibilities to suitably aut
 
 ### 5.2 Designated Safeguarding Personnel
 
-The School’s Designated Safeguarding Lead (DSL) is its Senior Assistant for Administration / Academic, supported by two Deputy Designated Safeguarding Leads: the School Counsellor and the Senior Assistant for Co-curriculum.
+The School’s Designated Safeguarding Lead (DSL) is its Senior Assistant for Student Affairs (Ms Vasanthi Devi Subramaniam), supported by its Deputy Designated Safeguarding Lead, the Senior Assistant for Administration / Academic (Mr Ravi Balan).
 
 The Designated Safeguarding Lead coordinates reports, maintains appropriate records, and ensures that concerns are addressed through established procedures. Their full responsibilities, and the names and contact details of the current post-holders, are set out in the [Child Protection & Safeguarding Policy](/legal/child-safeguarding#s-4).
 
@@ -294,7 +294,7 @@ Any individual who becomes aware of a potential safeguarding concern should repo
 - Disclosure of sensitive information.
 - Other conduct potentially endangering a child.
 
-Reports may be made to the Designated Safeguarding Lead, Mr Ravi Balan, on +60 16-290 3300 or ravi.srss@ssiomya.com, or to the Principal on +60 12-600 1926 or saischoolpuchong@gmail.com. The School-wide procedure for responding to a concern is set out in the [Child Protection & Safeguarding Policy](/legal/child-safeguarding#s-7).
+Reports may be made to the Designated Safeguarding Lead, Ms Vasanthi Devi Subramaniam, at srss.vasanthi@ssiomya.com, the Deputy Designated Safeguarding Lead, Mr Ravi Balan, on +60 16-290 3300 or ravi.srss@ssiomya.com, or to the Principal on +60 12-600 1926 or saischoolpuchong@gmail.com. The School-wide procedure for responding to a concern is set out in the [Child Protection & Safeguarding Policy](/legal/child-safeguarding#s-7).
 
 ### 13.1 Immediate Danger
 
@@ -474,8 +474,8 @@ The School may introduce additional safeguarding procedures as the SRSS Digital 
 :::contact 23. Safeguarding Contact Information
 For safeguarding concerns relating to the SRSS Digital Hub, please contact the School.
 
-- **Designated Safeguarding Lead:** Mr Ravi Balan, Senior Assistant for Administration / Academic — +60 16-290 3300, ravi.srss@ssiomya.com.
-- **Deputy Designated Safeguarding Leads:** the School Counsellor (Ms Pravina) and the Senior Assistant for Co-curriculum.
+- **Designated Safeguarding Lead:** Ms Vasanthi Devi Subramaniam, Senior Assistant for Student Affairs — srss.vasanthi@ssiomya.com.
+- **Deputy Designated Safeguarding Lead:** Mr Ravi Balan, Senior Assistant for Administration / Academic — +60 16-290 3300, ravi.srss@ssiomya.com.
 - **Concerns involving the Principal:** the Chair of the Board of Governors of Sekolah Rendah Sathya Berhad (currently Dr Maniam), or Board of Governors member Santosh Govind (National Treasurer of SSIOM).
 - **Emergencies or immediate danger:** contact the appropriate Malaysian emergency services or authorities — call 999, or Talian Kasih on 15999.
 :::

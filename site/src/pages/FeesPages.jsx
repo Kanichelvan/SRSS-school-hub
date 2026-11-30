@@ -46,14 +46,14 @@ function Calculator() {
       <tfoot><tr><th scope="row">Family total</th><td>{money(family.tuition)}</td>{meals && <td>{money(family.meal)}</td>}<td>{money(family.monthly)}</td><td>{money(family.annual)}</td></tr></tfoot>
     </table></div>
     <p className="fees-calculator-total" aria-live="polite"><span>Monthly</span><strong>{money(family.monthly)}</strong><span>School tuition {money(family.tuition)}{meals ? ` · vendor meals ${money(family.meal)}` : ""}</span></p>
-    <p className="page-note">Standard amounts before any approved financial assistance or sponsorship. Separate costs may be incurred for excursions, uniforms, books and stationery; these are covered by SSIOM for residential children of the Pure Life Society and children from eligible B40 households. <a href="/join/fees/policy">Read the Fees and Payment Policy</a>.</p>
+    <p className="page-note">Standard amounts before any approved financial assistance or sponsorship. Separate costs may be incurred for excursions, uniforms, books and stationery; these are covered by SSIOM for residential children of the Pure Life Society and children from eligible B40 households. <a href="/admissions/fees/policy">Read the Fees and Payment Policy</a>.</p>
   </div>;
 }
 
 export function FeesPage() {
   return <main id="main" className="site-page fees-page">
     <PageHero eyebrow="School Fees" title={<>Affordable education. <em>An enduring commitment.</em></>}
-      actions={<><a className="primary-button" href="#calculator">Work out your family's fees</a><a className="text-button" href="/join/fees/policy">Read the fees policy</a></>}>
+      actions={<><a className="primary-button" href="#calculator">Work out your family's fees</a><a className="text-button" href="/admissions/fees/policy">Read the fees policy</a></>}>
       <p><strong>At SRSS, education has never been about how much a family can pay. It has always been about how much a child can become.</strong></p>
     </PageHero>
     <PageSection id="commitment" eyebrow="Our commitment" title="Free of tuition for over two decades, and still within reach.">
@@ -65,7 +65,7 @@ export function FeesPage() {
         <p>We also recognise that every family's circumstances are different. Our flexible payment arrangements and financial assistance provisions reflect our determination to make education accessible.</p>
         <p className="fees-pledge">No child should be deprived of an SRSS education solely because of genuine financial hardship.</p>
         <p>We remain deeply grateful to our parents, teachers, donors, the Pure Life Society and the wider SSIOM community, whose collective commitment has sustained the school since 2002.</p>
-        <p><a className="text-link" href="/about/our-commitment">Why SRSS is not-for-profit <ArrowRight size={15} /></a></p>
+        <p><a className="text-link" href="/admissions/sponsorship#not-for-profit">Why SRSS is not-for-profit <ArrowRight size={15} /></a></p>
       </div>
     </PageSection>
     <PageSection id="structure" eyebrow="Our fee structure" title="Tuition, and meals charged separately." tone="ivory">
@@ -73,7 +73,7 @@ export function FeesPage() {
       <ul className="fees-notes">
         <li>School tuition is {ringgit(FEES.tuitionMonthly)} a month, charged for {FEES.months} months from January to November ({ringgit(FEES.tuitionMonthly * FEES.months)} a year).</li>
         <li>Meals are provided by an external vendor and charged separately at {ringgit(FEES.mealMonthly)} a month, so a family using the meal service pays {ringgit(FEES.tuitionMonthly + FEES.mealMonthly)} a month for one child. Your statement always shows them as two lines.</li>
-        <li>Separate costs may be incurred for excursions, uniforms, books and stationery; these essential costs are covered by SSIOM for residential children of the Pure Life Society and children from eligible B40 households. <a href="/join/fees/policy">See the Fees and Payment Policy</a>.</li>
+        <li>Separate costs may be incurred for excursions, uniforms, books and stationery; these essential costs are covered by SSIOM for residential children of the Pure Life Society and children from eligible B40 households. <a href="/admissions/fees/policy">See the Fees and Payment Policy</a>.</li>
       </ul>
     </PageSection>
     <PageSection id="calculator" eyebrow="Family fee calculator" title="What your family would pay." intro="Estimate standard monthly and annual tuition and optional vendor meals for your family." >
@@ -90,21 +90,21 @@ export function FeesPage() {
     <PageSection id="additional" eyebrow="Additional expenses" title="Told in advance, never unannounced.">
       <div className="fees-prose">
         <p>Separate costs may be incurred for excursions, school uniforms, books, stationery and graduation-related expenses where applicable. Parents will be informed of these costs in advance.</p>
-        <p>For residential children of the Pure Life Society and children from eligible B40 households, these essential costs are covered by SSIOM under full sponsorship. <a href="/join/fees/policy#other">Read more in the Fees and Payment Policy</a>.</p>
+        <p>For residential children of the Pure Life Society and children from eligible B40 households, these essential costs are covered by SSIOM under full sponsorship. <a href="/admissions/fees/policy#other">Read more in the Fees and Payment Policy</a>.</p>
       </div>
     </PageSection>
     <PageSection id="assistance" eyebrow="Financial assistance" title="Financial hardship should never prevent a child from receiving an education." tone="ivory">
       <div className="fees-prose">
         <p>Full sponsorship continues to be provided for residential children of the Pure Life Society and for children from eligible B40 households, subject to verification of household circumstances. Full sponsorship, supported by SSIOM, covers tuition and essential school-related requirements, including necessary learning materials, uniforms, stationery, excursions and meals.</p>
         <p>Families experiencing hardship outside the B40 category, or whose circumstances change unexpectedly, may also be considered for full or partial assistance on a case-by-case basis.</p>
-        <p><a className="text-link" href="/join/fees/sponsorship">Equitable access and student sponsorship <ArrowRight size={15} /></a></p>
+        <p><a className="text-link" href="/admissions/sponsorship">Equitable access, sponsorship &amp; not-for-profit stewardship <ArrowRight size={15} /></a></p>
         <p>Parents requiring assistance are warmly encouraged to speak confidentially with the school administration. Parents with a hub account can also ask privately through <a href="/hub/requests/new/L03">My requests &amp; forms</a>; only the Finance Officer and the Headmistress see the request.</p>
       </div>
       <p className="page-note">For fee enquiries, payment arrangements or financial assistance, please <a href={mailto("Fee enquiry")}>contact the school office</a>.</p>
     </PageSection>
     <Principle />
     <Closing title="Read the full School Fees and Payment Policy.">
-      <a className="primary-button" href="/join/fees/policy">Fees and Payment Policy</a>
+      <a className="primary-button" href="/admissions/fees/policy">Fees and Payment Policy</a>
       <a className="text-button" href={mailto("Fee enquiry")}>Contact the school office</a>
     </Closing>
   </main>;
@@ -216,14 +216,14 @@ export function FeePolicyPage() {
       </dl>
     </PageHero>
     <div className="page-inner fees-policy">
-      <nav className="fees-policy-toc" aria-label="Policy sections"><p className="eyebrow">Contents</p><ol>{POLICY.map(([id, title]) => <li key={id}><a href={`#${id}`}>{title.replace(/^\d+\.\s*/, "")}</a></li>)}</ol><a className="text-link" href="/join/fees">Fees at a glance <ArrowRight size={15} /></a></nav>
+      <nav className="fees-policy-toc" aria-label="Policy sections"><p className="eyebrow">Contents</p><ol>{POLICY.map(([id, title]) => <li key={id}><a href={`#${id}`}>{title.replace(/^\d+\.\s*/, "")}</a></li>)}</ol><a className="text-link" href="/admissions/fees">Fees at a glance <ArrowRight size={15} /></a></nav>
       <article className="fees-prose">{POLICY.map(([id, title, body]) => <section key={id} id={id} aria-labelledby={`${id}-title`}><h2 id={`${id}-title`}>{title}</h2>{body}</section>)}</article>
     </div>
   </main>;
 }
 
 // ---------- Our Commitment: not-for-profit education and financial stewardship ----------
-function Transparency() {
+export function Transparency() {
   const income = FINANCES_2025.income.reduce((total, [, value]) => total + value, 0);
   const donations = FINANCES_2025.donations.reduce((total, [, value]) => total + value, 0);
   return <>
