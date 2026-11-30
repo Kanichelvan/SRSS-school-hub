@@ -1,12 +1,10 @@
-// School-approved About brief, 19 October 2026. Shared across the directory and its pages.
+// About SRSS network — Website Architecture v3.0 (5 focused child pages under /about).
 export const aboutJourney = [
- {key:'story', path:'/about/our-story', title:'Our Story', short:'Our Story', description:'Discover the school, its origins, identity and journey since 2002.'},
- {key:'purpose', path:'/about/vision-mission', title:'Our Vision & Mission', short:'Our Purpose', description:'Explore our Vision, Mission, Our Inspiration and our nine SRSS Methodologies.'},
- {key:'excellence', path:'/about/human-excellence', title:'Human Excellence', short:'Human Excellence', description:'Explore what it means to develop the whole child: head, heart and hands.'},
- {key:'educare', path:'/about/sathya-sai-education', title:'The Sathya Sai Educare Philosophy', short:'Educare', description:'Understand the educational philosophy that distinguishes Sathya Sai Schools.'},
- {key:'why', path:'/about/why-srss', title:'Why SRSS?', short:'Why SRSS?', description:'Discover the practical advantages and distinctive features of learning at SRSS.'},
- {key:'leadership', path:'/about/leadership-governance', title:'Our Leadership', short:'Our Leadership', description:'Meet the people responsible for the school’s direction, governance and development.'},
- {key:'educators', path:'/about/our-educators', title:'Our Educators', short:'Our Educators', description:'Meet our educators and understand their role as teachers, mentors and examples of human values.'},
+ {key:'story', path:'/about/our-story', title:'Our Story', short:'Our Story', description:'How SRSS began in 2002, our Malaysian identity, and our enduring partnership with the Pure Life Society.'},
+ {key:'purpose', path:'/about/vision-mission', title:'Vision, Mission & Inspiration', short:'Vision & Mission', description:'Our Vision, Mission, inspiration from Sathya Sai Baba and the worldwide Sathya Sai Schools network.'},
+ {key:'educare', path:'/about/sai-educare', title:'Sai Educare & Human Excellence', short:'Sai Educare', description:'Education vs. Educare, the five human values, Head–Heart–Hands, integral education and our nine methodologies.'},
+ {key:'people', path:'/about/people', title:'Leadership, Educators & Governance', short:'Our People', description:'Our organisation chart, Board of Governors, Principal, leadership team, teachers, support staff, volunteers and PTA.'},
+ {key:'voices', path:'/about/voices', title:'Community Voices', short:'Voices', description:'The Principal’s welcome, reflections from educators and alumni, and voices from across our school community.'},
 ];
 export const principles = [
  ['Every Child Matters','Each child deserves dignity, encouragement and opportunities to develop.','We listen to children, recognise their strengths and work with families to support their needs.'],
@@ -249,7 +247,7 @@ export const methodologies = [
   highlights: ['10-minute daily Silent Sitting', 'Creative visualisation & stillness', 'Quotations, prayers & reflection'],
   ctaLink: {
    label: 'Explore Before the First Bell — Silent Sitting',
-   href: '/resources/prayer-pledge-anthem#silent-sitting',
+   href: '/school-life/before-the-first-bell#silent-sitting',
   },
   image: '/assets/prayer-page/silent-sitting-practice.jpg',
   alt: 'SRSS pupils practising calm silent sitting together before the school day begins.',
@@ -390,20 +388,22 @@ export const methodologies = [
  },
 ];
 
-// Preserve old bookmarks when the long About page becomes a page network.
+// Preserve old bookmarks when About routes evolve.
 export function aboutAnchorDestination(path, hash) {
  const anchor=hash.replace(/^#/,'');
  const destinations={
-  'who-we-are':'/about/our-story#identity', 'vision-mission':'/about/vision-mission', purpose:'/about/vision-mission#purpose', vision:'/about/vision-mission#vision', mission:'/about/vision-mission#mission', inspiration:'/about/vision-mission#inspiration', methodologies:'/about/vision-mission#methodologies', aims:'/about/vision-mission#commitments', values:'/about/human-excellence#values', head:'/about/human-excellence#whole-child', heart:'/about/human-excellence#whole-child', hands:'/about/human-excellence#whole-child',
-  'principal-welcome':'/about/leadership-governance#principal-welcome', educare:'/about/sathya-sai-education', 'our-people':'/about/our-people', 'parent-questions':'/about/why-srss#parent-questions', testimonials:'/about/why-srss#testimonials', campus:'/about/campus', 'school-profile':'/about/school-profile',
+  'who-we-are':'/about/our-story#identity', 'vision-mission':'/about/vision-mission', purpose:'/about/vision-mission#purpose', vision:'/about/vision-mission#vision', mission:'/about/vision-mission#mission', inspiration:'/about/vision-mission#inspiration', methodologies:'/about/sai-educare#methodologies', aims:'/about/vision-mission#purpose', values:'/about/sai-educare#values', head:'/about/sai-educare#whole-child', heart:'/about/sai-educare#whole-child', hands:'/about/sai-educare#whole-child',
+  'principal-welcome':'/about/voices#principal-welcome', educare:'/about/sai-educare', 'our-people':'/about/people', 'parent-questions':'/admissions/faq', testimonials:'/about/voices#testimonials', campus:'/school-life/campus', 'school-profile':'/about#at-a-glance',
  };
  if(path==='/about/sathya-sai-education') {
-  const legacy={'three-hs':'/about/human-excellence#whole-child','five-values':'/about/human-excellence#values','integral-education':'/about/sathya-sai-education#integral',educare:'/about/sathya-sai-education#education-educare','educare-in-action':'/about/sathya-sai-education#five-methods','around-the-world':'/about/sathya-sai-education#community-educare',questions:'/about/why-srss#parent-questions'};
+  const legacy={'three-hs':'/about/sai-educare#whole-child','five-values':'/about/sai-educare#values','integral-education':'/about/sai-educare#integral',educare:'/about/sai-educare#education-educare','educare-in-action':'/about/sai-educare#methodologies','around-the-world':'/about/vision-mission#inspiration',questions:'/admissions/faq'};
   return legacy[anchor]||null;
  }
  if(path==='/about/our-story'&&anchor==='who-we-are')return '/about/our-story#identity';
- if(path==='/about/vision-mission'&&['vision-mission','aims'].includes(anchor))return '/about/vision-mission#commitments';
+ if(path==='/about/vision-mission'&&['vision-mission','aims'].includes(anchor))return '/about/vision-mission#purpose';
+ if(path==='/about/vision-mission'&&anchor==='methodologies')return '/about/sai-educare#methodologies';
  if(path==='/about')return destinations[anchor]||null;
  if(path==='/about/our-people'&&anchor==='principal')return destinations['principal-welcome'];
+ if(path==='/about/leadership-governance'&&anchor==='principal-welcome')return destinations['principal-welcome'];
  return null;
 }

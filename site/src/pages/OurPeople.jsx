@@ -1,35 +1,287 @@
+import { ArrowRight } from '@phosphor-icons/react/dist/csr/ArrowRight';
 import { srssVoices } from '../data/voices.js';
 import { BOARD, OFFICE, SENIOR_TEAM, TEACHERS, VOLUNTEERS } from '../data/people.js';
+import { contact, safeguardingLead } from '../legal/registry.js';
+import { AboutJourneyNav } from './AboutNetwork.jsx';
+import { ContentBody } from './SitePages.jsx';
 
-function Profiles({ people }) {
-  return <div className="people-profile-grid">{people.map((person, index) => <article className="people-profile people-profile-pending" key={person.name}>
-    <div className="people-photo-pending" aria-hidden="true"><span>{String(index + 1).padStart(2, '0')}</span><small>Portrait to follow</small></div>
-    <div><h3>{person.name}</h3><p>{person.role}</p></div>
-  </article>)}</div>;
+function DirectoryGrid({ people }) {
+  return (
+    <div className="people-directory-grid">
+      {people.map((person) => (
+        <article className="people-directory-card" key={person.name}>
+          <span className="people-monogram" aria-hidden="true">
+            {person.name.split(/\s+/).filter((w) => !['Dr', 'Mr', 'Ms', 'Mrs', 'B', 'V'].includes(w.replace('.', ''))).map((w) => w[0]).slice(0, 2).join('')}
+          </span>
+          <div>
+            <h3>{person.name}</h3>
+            <p>{person.role}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  );
 }
 
-function Placeholders({ count, label }) {
-  return <div className="people-profile-grid">{Array.from({ length: count }, (_, index) => <article className="people-profile people-profile-pending" key={index}>
-    <div className="people-photo-pending" aria-hidden="true"><span>{String(index + 1).padStart(2, '0')}</span><small>Portrait to follow</small></div>
-    <div><h3>{label} {String(index + 1).padStart(2, '0')}</h3><p>Name and profile to be added.</p></div>
-  </article>)}</div>;
+// Visual Organisation Chart matching the School's governance and operational hierarchy:
+// SSIOM / Sekolah Rendah Sathya Berhad -> Board of Governors & Governance -> Sekolah Rendah Sathya Sai Administration
+// (Principal -> (1) Senior Academic Assistant, (2) Senior Student Affairs Assistant -> Teachers / Our Educators,
+//  with peripheral outbranch -> (1) Support Staff, (2) Volunteers, (3) PTA).
+function SchoolOrgChart() {
+  return (
+    <div className="srss-org-tree" aria-label="Sekolah Rendah Sathya Sai organisation chart">
+      <div className="org-tier org-tier-root">
+        <a href="#governance" className="org-box org-box-navy">
+          <span className="org-step">01 · Parent &amp; Governing Entity</span>
+          <strong>SSIOM / Sekolah Rendah Sathya Berhad</strong>
+          <small>Sathya Sai International Organisation of Malaysia (PPM-001-14-10081983) &amp; Registered Governing Entity (263453-U)</small>
+        </a>
+      </div>
+
+      <div className="org-stem" aria-hidden="true" />
+
+      <div className="org-tier">
+        <a href="#governance" className="org-box org-box-gold">
+          <span className="org-step">02 · Governance</span>
+          <strong>Board of Governors &amp; Governance</strong>
+          <small>Institutional stewardship, financial oversight &amp; long-term direction ({BOARD.length} Governors)</small>
+        </a>
+      </div>
+
+      <div className="org-stem" aria-hidden="true" />
+
+      <div className="org-admin-layout">
+        <div className="org-admin-core">
+          <div className="org-admin-banner">
+            <span className="org-step">03 · Sekolah Rendah Sathya Sai Administration</span>
+            <strong>SMIPS Code WDA0001</strong>
+          </div>
+
+          <a href="#leadership" className="org-box org-box-principal">
+            <span className="org-step">School Leader</span>
+            <strong>Principal</strong>
+            <small>Uma Devi Jenes Nayagam</small>
+          </a>
+
+          <div className="org-branch-lines" aria-hidden="true" />
+
+          <div className="org-assistants-row">
+            <a href="#leadership" className="org-box">
+              <span className="org-step">1 · Academic Leadership</span>
+              <strong>Senior Academic Assistant</strong>
+              <small>Ravi Balan · Curriculum, teaching &amp; learning</small>
+            </a>
+            <a href="#leadership" className="org-box">
+              <span className="org-step">2 · Student Affairs</span>
+              <strong>Senior Student Affairs Assistant</strong>
+              <small>Vasanthi Devi Subramaniam · Welfare &amp; student affairs</small>
+            </a>
+          </div>
+
+          <div className="org-stem" aria-hidden="true" />
+
+          <a href="#educators" className="org-box org-box-educators">
+            <span className="org-step">04 · Our Educators</span>
+            <strong>Teachers</strong>
+            <small>{TEACHERS.length} classroom &amp; specialist educators — mentors and living examples of human values</small>
+          </a>
+        </div>
+
+        <aside className="org-peripheral" aria-label="Supporting school community branches">
+          <div className="org-peripheral-connector" aria-hidden="true" />
+          <div className="org-peripheral-panel">
+            <p className="org-step">Peripheral Support &amp; Partnership</p>
+            <ul>
+              <li>
+                <a href="#community-team">
+                  <strong>1 · Support Staff</strong>
+                  <span>School office, daily operations, care &amp; security</span>
+                </a>
+              </li>
+              <li>
+                <a href="#community-team">
+                  <strong>2 · Volunteers</strong>
+                  <span>SSIOM &amp; specialist community volunteers</span>
+                </a>
+              </li>
+              <li>
+                <a href="#community-team">
+                  <strong>3 · PTA</strong>
+                  <span>Parent–Teacher Association &amp; family partnership</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </div>
+  );
 }
 
-export default function OurPeople({ extra }) {
-  const leaders = srssVoices.filter(person => ['principal', 'academics'].includes(person.id));
-  return <main id="main" className="site-page people-page">
-    <section className="landing-hero landing-hero-plain" id="top"><div className="page-inner landing-hero-grid"><div><p className="eyebrow">About SRSS · Our people</p><h1>A community<br/>in service of every child.</h1><div className="landing-hero-copy"><p>Meet the people who govern our school, guide its learning and care for its community.</p></div></div></div></section>
-    <nav className="people-section-nav page-inner" aria-label="Our People sections"><a href="#board">Board of Directors / Governors</a><a href="#school-team">School administration &amp; staff</a><a href="#pta">Parent–Teacher Association</a></nav>
-    <section className="people-section page-inner" id="board"><header><p className="eyebrow">01 · Governance</p><h2>Board of Directors / Governors</h2><p className="people-entity">Sekolah Rendah Sathya Berhad</p><p>Stewardship of the school’s purpose, governance and long-term development.</p></header><Profiles people={BOARD} /></section>
-    <section className="people-team-band" id="school-team"><div className="people-section page-inner"><header><p className="eyebrow">02 · The school team</p><h2>School administration &amp; staff</h2><p>Our principal, teachers, administration, support staff and volunteers work together to create a caring place to learn.</p></header>
-      <h3 className="people-group-title">School leadership</h3><div className="people-leadership">{leaders.map(person => <article className="people-leader" key={person.id}><img src={person.image} alt={person.alt} loading="lazy"/><div><p className="eyebrow">{person.role}</p><h3>{person.name}</h3><p>{person.excerpt}</p><a className="text-link" href={person.id === 'principal' ? '/about/leadership-governance#principal-welcome' : '/about/voices#academics'}>{person.id === 'principal' ? 'Read the Principal’s welcome' : 'Read his reflection'} →</a></div></article>)}</div>
-      <Profiles people={SENIOR_TEAM} />
-      <h3 className="people-group-title">Teachers</h3><Profiles people={TEACHERS} />
-      <h3 className="people-group-title">Administration &amp; support staff</h3><p className="people-group-intro">The people supporting school operations, daily care and security.</p><Profiles people={OFFICE} /><Placeholders count={2} label="Support staff" />
-      <h3 className="people-group-title">Volunteers</h3><Profiles people={VOLUNTEERS} /><Placeholders count={1} label="Volunteer" />
-      {extra?.people?.length > 0 && <div className="people-published"><h3 className="people-group-title">More of our school team</h3><div className="people-profile-grid">{extra.people.map((person,index) => <article className="people-profile" key={index}>{person.image && <img src={person.image} alt={person.imageAlt || person.name} loading="lazy"/>}<div><h3>{person.name}</h3><p>{person.role}</p></div></article>)}</div></div>}
-    </div></section>
-    <section className="people-section page-inner" id="pta"><header><p className="eyebrow">03 · Family partnership</p><h2>Parent–Teacher Association</h2><p>Parents and teachers working together in support of the children and school community.</p></header><div className="people-pta-pending"><h3>Meet the PTA committee</h3><p>Committee names and profiles will be added here.</p></div></section>
-    <section className="people-voices-link"><div className="page-inner"><p className="eyebrow">Our wider community</p><h2>Stories that stay with us.</h2><p>Explore reflections from educators and alumni, with space for former parents and volunteers to share their experiences.</p><a className="primary-button" href="/about/voices">Read community voices</a></div></section>
-  </main>;
+export default function OurPeople({ extra, onVisit }) {
+  const leaders = srssVoices.filter((person) => ['principal', 'academics'].includes(person.id));
+  return (
+    <main id="main" className="site-page people-page">
+      <AboutJourneyNav page="people" />
+
+      <section className="landing-hero landing-hero-plain" id="top">
+        <div className="page-inner landing-hero-grid">
+          <div>
+            <p className="eyebrow">04 · Leadership, Educators &amp; Governance</p>
+            <h1>A community<br /><em>in service of every child.</em></h1>
+            <div className="landing-hero-copy">
+              <p>How Sekolah Rendah Sathya Sai is governed and led, and the educators, support staff, volunteers and parents who bring Human Excellence to life every day.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <nav className="people-section-nav page-inner" aria-label="On this page">
+        <a href="#org-chart">Organisation Chart</a>
+        <a href="#governance">Board &amp; Governance</a>
+        <a href="#leadership">School Leadership</a>
+        <a href="#educators">Our Educators</a>
+        <a href="#community-team">Support Staff, Volunteers &amp; PTA</a>
+      </nav>
+
+      <section className="people-section page-inner" id="org-chart" aria-labelledby="org-chart-title">
+        <header>
+          <p className="eyebrow">Structure &amp; accountability</p>
+          <h2 id="org-chart-title">School Organisation Chart</h2>
+          <p>Clear stewardship from SSIOM and Sekolah Rendah Sathya Berhad through our Board of Governors, school leadership, teachers and supporting school community.</p>
+        </header>
+        <SchoolOrgChart />
+      </section>
+
+      <section className="people-team-band" id="governance" aria-labelledby="governance-title">
+        <div className="people-section page-inner">
+          <header>
+            <p className="eyebrow">01 · Governance &amp; Stewardship</p>
+            <h2 id="governance-title">Board of Governors &amp; Institutional Structure</h2>
+            <p className="people-entity">Sekolah Rendah Sathya Berhad (263453-U)</p>
+            <p>Stewardship of the school’s not-for-profit purpose, governance, safeguarding and long-term development.</p>
+          </header>
+
+          <div className="governance-grid people-governance-grid">
+            <article>
+              <h3>Sathya Sai International Organisation of Malaysia (SSIOM)</h3>
+              <p>The parent organisation of SRSS — a Malaysian non-profit organisation registered with the Registrar of Societies (PPM-001-14-10081983). SSIOM supports the School’s mission and owns the SRSS Digital Hub platform.</p>
+            </article>
+            <article>
+              <h3>Sekolah Rendah Sathya Berhad</h3>
+              <p>The registered governing entity of the School (263453-U), a company limited by guarantee. Its Board of Governors oversees institutional administration, financial stewardship and governance.</p>
+            </article>
+            <article>
+              <h3>Sekolah Rendah Sathya Sai</h3>
+              <p>A private primary school registered with the Ministry of Education Malaysia (SMIPS Code WDA0001), led day to day by the Principal and the school leadership team.</p>
+            </article>
+          </div>
+
+          <h3 className="people-group-title">Board of Governors</h3>
+          <DirectoryGrid people={BOARD} />
+
+          <div className="people-accountability" id="accountability">
+            <h3>Policies &amp; how to raise a concern</h3>
+            <ul className="resource-list">
+              <li><a href="/legal"><strong>School legal &amp; governance policies</strong><span>Privacy, child safeguarding, terms and institutional policies</span><ArrowRight size={16} aria-hidden="true" /></a></li>
+              <li><a href="/legal/accessibility-complaints"><strong>Complaints and escalation</strong><span>How concerns are reviewed and escalated where needed</span><ArrowRight size={16} aria-hidden="true" /></a></li>
+              <li><a href="/legal/child-safeguarding#s-4"><strong>Safeguarding contacts</strong><span>{safeguardingLead.title}: {safeguardingLead.name}</span><ArrowRight size={16} aria-hidden="true" /></a></li>
+            </ul>
+            <p className="page-note">The Principal is the first point of contact through the school office on <a href={contact.phoneHref}>{contact.phone}</a>. Concerns about the Principal go to the Chair of the Board of Governors, Dr Maniam.</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="people-section page-inner" id="leadership" aria-labelledby="leadership-title">
+        <header>
+          <p className="eyebrow">02 · Sekolah Rendah Sathya Sai Administration</p>
+          <h2 id="leadership-title">Principal &amp; School Leadership</h2>
+          <p>Leadership through service and example: caring for every child’s wellbeing, supporting educators and safeguarding the school’s educational mission.</p>
+        </header>
+        <div className="people-leadership">
+          {leaders.map((person) => (
+            <article className="people-leader" key={person.id}>
+              <img src={person.image} alt={person.alt} loading="lazy" />
+              <div>
+                <p className="eyebrow">{person.role}</p>
+                <h3>{person.name}</h3>
+                <p>{person.excerpt}</p>
+                <a className="text-link" href={person.id === 'principal' ? '/about/voices#principal-welcome' : '/about/voices#academics'}>
+                  {person.id === 'principal' ? 'Read the Principal’s welcome' : 'Read his reflection'} →
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+        <h3 className="people-group-title">{SENIOR_TEAM.length === 1 ? 'Senior Assistant' : 'Senior Assistants'}</h3>
+        <DirectoryGrid people={SENIOR_TEAM} />
+      </section>
+
+      <section className="people-team-band" id="educators" aria-labelledby="educators-title">
+        <div className="people-section page-inner">
+          <header>
+            <p className="eyebrow">03 · Our Educators</p>
+            <h2 id="educators-title">Teachers Who Lead by Example</h2>
+            <p>A teacher’s influence reaches far beyond classroom lessons. In Sathya Sai Education, educators combine professional skill with patience, integrity, compassion and ongoing professional growth so children learn from who we are.</p>
+          </header>
+          <DirectoryGrid people={TEACHERS} />
+          {extra?.people?.length > 0 && (
+            <div className="people-published">
+              <h3 className="people-group-title">Additional team profiles</h3>
+              <div className="people-profile-grid">
+                {extra.people.map((person, index) => (
+                  <article className="people-profile" key={index}>
+                    {person.image && <img src={person.image} alt={person.imageAlt || person.name} loading="lazy" />}
+                    <div><h3>{person.name}</h3><p>{person.role}</p></div>
+                  </article>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      </section>
+
+      <section className="people-section page-inner" id="community-team" aria-labelledby="community-team-title">
+        <header>
+          <p className="eyebrow">04 · Peripheral Support &amp; Partnership</p>
+          <h2 id="community-team-title">Support Staff, Volunteers &amp; PTA</h2>
+          <p>Administration, daily care, specialist volunteers and our Parent–Teacher Association work alongside our teachers to sustain a safe, caring school community.</p>
+        </header>
+
+        <div className="people-support-columns">
+          <div>
+            <h3 className="people-group-title">Support Staff</h3>
+            <DirectoryGrid people={OFFICE} />
+          </div>
+          <div>
+            <h3 className="people-group-title">Volunteers</h3>
+            <DirectoryGrid people={VOLUNTEERS} />
+            <p className="page-note"><a className="text-link" href="/community/get-involved#volunteer">Offer to volunteer with SRSS →</a></p>
+          </div>
+        </div>
+
+        <div className="people-pta-pending" id="pta">
+          <h3>Parent–Teacher Association (PTA)</h3>
+          <p>Parents and teachers collaborate closely in support of children’s learning, school celebrations and community initiatives. Committee details are published here as confirmed each academic year.</p>
+          <p className="page-note"><a className="text-link" href="/admissions/parent-partnership">Read the Parent–School Partnership Agreement →</a></p>
+        </div>
+      </section>
+
+      {extra && (extra.sections?.length > 0 || extra.documents?.length > 0) && (
+        <section className="page-inner"><ContentBody content={extra} /></section>
+      )}
+
+      <section className="people-voices-link">
+        <div className="page-inner">
+          <p className="eyebrow">Next in About SRSS</p>
+          <h2>Hear from our Principal, educators, parents &amp; alumni.</h2>
+          <p>Read the Principal’s welcome, long-form educator and pioneer-alumna reflections, and voices from across our school community.</p>
+          <div className="landing-hero-actions">
+            <a className="primary-button" href="/about/voices">Read Community Voices</a>
+            {onVisit && <button type="button" className="text-button" onClick={onVisit}>Book a visit</button>}
+          </div>
+        </div>
+      </section>
+    </main>
+  );
 }

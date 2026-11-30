@@ -47,9 +47,11 @@ export const contact = {
   email: "saischoolpuchong@gmail.com",
 };
 
-// Named post-holders (user decisions, 13 Oct 2026). Update here and in the policy texts when people change.
-export const safeguardingLead = { title: "Designated Safeguarding Lead", post: "Senior Assistant for Administration / Academic", name: "Mr Ravi Balan", phone: "+60 16-290 3300", phoneHref: "tel:+60162903300", email: "ravi.srss@ssiomya.com" };
-export const dataProtectionOfficer = { post: "Senior Assistant for Student Affairs", name: "Ms Vasanthi", email: "vasanthi.srss@ssiomya.com" };
+// Named post-holders. Update here and in the policy texts when people change.
+export const safeguardingLead = { title: "Designated Safeguarding Lead", post: "Senior Assistant for Student Affairs", name: "Ms Vasanthi Devi Subramaniam", email: "srss.vasanthi@ssiomya.com" };
+export const deputySafeguardingLead = { title: "Deputy Designated Safeguarding Lead", post: "Senior Assistant for Administration / Academic", name: "Mr Ravi Balan", phone: "+60 16-290 3300", phoneHref: "tel:+60162903300", email: "ravi.srss@ssiomya.com" };
+export const dataProtectionOfficer = { post: "Senior Assistant for Student Affairs", name: "Ms Vasanthi Devi Subramaniam", email: "srss.vasanthi@ssiomya.com" };
+export const deputyDataProtectionOfficer = { post: "Teacher", name: "Ms Yahnusha Sri Anbarasan", email: "srss.yahnusha@ssiomya.com" };
 
 // Public emergency and child-protection lines (confirm with the School before publication).
 export const emergencyLines = [

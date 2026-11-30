@@ -1,25 +1,18 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowUp } from '@phosphor-icons/react/dist/csr/ArrowUp';
-import { BookOpen } from '@phosphor-icons/react/dist/csr/BookOpen';
-import { Buildings } from '@phosphor-icons/react/dist/csr/Buildings';
 import { CalendarBlank } from '@phosphor-icons/react/dist/csr/CalendarBlank';
-import { ChalkboardTeacher } from '@phosphor-icons/react/dist/csr/ChalkboardTeacher';
-import { Newspaper } from '@phosphor-icons/react/dist/csr/Newspaper';
+import { GraduationCap } from '@phosphor-icons/react/dist/csr/GraduationCap';
 import { Phone } from '@phosphor-icons/react/dist/csr/Phone';
 import { Plus } from '@phosphor-icons/react/dist/csr/Plus';
-import { Student } from '@phosphor-icons/react/dist/csr/Student';
-import { UsersThree } from '@phosphor-icons/react/dist/csr/UsersThree';
+import { SignIn } from '@phosphor-icons/react/dist/csr/SignIn';
 import './quick-actions.css';
 
+// 4 public-first quick actions + clean Back to Top button.
 const links = [
-  { label: 'Learning at SRSS', href: '/learning', Icon: BookOpen, tone: 'gold' },
-  { label: 'Student Hub', href: '/hub/student', Icon: Student, tone: 'violet', hub: true },
-  { label: 'News & Events', href: '/resources/news', Icon: Newspaper, tone: 'orange' },
-  { label: 'Parent Hub', href: '/hub/parent', Icon: UsersThree, tone: 'rose', hub: true },
-  { label: 'Teacher Hub', href: '/hub/teacher', Icon: ChalkboardTeacher, tone: 'blue', hub: true },
-  { label: 'Administration Hub', href: '/hub/admin', Icon: Buildings, tone: 'purple', hub: true },
-  { label: 'Book a visit', Icon: CalendarBlank, tone: 'green' },
-  { label: 'Contact the school', href: '/resources/contact', Icon: Phone, tone: 'navy' },
+  { label: 'Book a Visit', Icon: CalendarBlank, tone: 'gold' },
+  { label: 'Fees & Admissions', href: '/admissions/fees', Icon: GraduationCap, tone: 'green' },
+  { label: 'Contact / Call', href: '/contact', Icon: Phone, tone: 'blue' },
+  { label: 'Digital Hub Sign In', href: '/login', Icon: SignIn, tone: 'purple', hub: true },
 ];
 
 export default function QuickActions({ onVisit }) {
@@ -62,8 +55,8 @@ export default function QuickActions({ onVisit }) {
     {!open && showTop && <button type="button" className="quick-actions-top" aria-label="Back to top" onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })}><ArrowUp size={21} weight="bold" aria-hidden="true" /></button>}
     {open && <nav id="quick-actions-links" className="quick-actions-links" aria-label="Quick links">
       {links.map(({ label, href, Icon, tone, hub }, index) => {
-        const contents = <><span className="quick-action-label">{label}{hub && <small>Sign in</small>}</span><span className={`quick-action-orb quick-action-${tone}`}><Icon size={24} weight="regular" aria-hidden="true" /></span></>;
-        const props = { className: 'quick-action', style: { '--quick-order': links.length - index - 1 }, 'aria-label': hub ? `Sign in to ${label}` : label };
+        const contents = <><span className="quick-action-label">{label}{hub && <small>Hub</small>}</span><span className={`quick-action-orb quick-action-${tone}`}><Icon size={24} weight="regular" aria-hidden="true" /></span></>;
+        const props = { className: 'quick-action', style: { '--quick-order': links.length - index - 1 }, 'aria-label': hub ? 'Sign in to the SRSS Digital Hub' : label };
         return href ? <a key={label} {...props} href={href} onClick={() => setOpen(false)}>{contents}</a> : <button key={label} {...props} type="button" onClick={() => { setOpen(false); onVisit(); }}>{contents}</button>;
       })}
     </nav>}

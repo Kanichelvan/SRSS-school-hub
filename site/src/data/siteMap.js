@@ -1,103 +1,80 @@
-// Definitive public route map — SRSS Digital Hub Website Architecture v2.0 (user decision, 13 Oct 2026).
+// Definitive public route map — SRSS Digital Hub Website Architecture v3.0.
 // Every public URL appears here exactly once. Navigation, breadcrumbs, search, redirects and SITEMAP.md
 // all derive from this file, so a page is added or moved in one place.
 //
 // status "page":    the URL renders its own page.
-// status "section": the URL is final, but its content currently lives as a section of the parent page
-//                   (`page` + `anchor`). `editable` sections become full pages as soon as the school
-//                   publishes their content from the hub — no code change needed.
+// editable:         "append" adds school-published CMS content below the page; `true` promotes a section.
 // owner:            who keeps the content accurate (hub roles); Leadership approves anything published.
 
 export const SITE = [
   { path: "/", label: "Home", page: "home", status: "page", owner: "Content editor", summary: "Introducing Sekolah Rendah Sathya Sai and where to go next." },
 
-  // 01 About SRSS — who we are
-  { path: "/about", label: "About SRSS", page: "about", status: "page", owner: "Leadership", summary: "Our identity, philosophy, history and people." },
-  { path: "/about/our-story", label: "Our Story", parent: "/about", page: "aboutStory", status: "page", editable: "append", owner: "Leadership", summary: "How SRSS began and grew since 2002." },
-  { path: "/about/vision-mission", label: "Our Vision & Mission", parent: "/about", page: "aboutPurpose", status: "page", editable: "append", owner: "Leadership", summary: "Our purpose, vision, mission, eleven aims and five universal values." },
-  { path: "/about/human-excellence", label: "Human Excellence", parent: "/about", page: "aboutExcellence", status: "page", editable: "append", owner: "Leadership", summary: "Developing the whole child through Head, Heart and Hands, values and purposeful action." },
-  { path: "/about/why-srss", label: "Why SRSS?", parent: "/about", page: "aboutWhy", status: "page", editable: "append", owner: "Admissions officer", summary: "Academic foundations, character, languages and opportunities to grow." },
-  { path: "/about/our-educators", label: "Our Educators", parent: "/about", page: "aboutEducators", status: "page", editable: "append", owner: "Leadership", summary: "Teachers as educators, mentors and examples of human values." },
-  { path: "/about/sathya-sai-education", label: "The Sathya Sai Educare Philosophy", parent: "/about", page: "aboutEducare", status: "page", editable: "append", owner: "Leadership", summary: "The philosophy of Sathya Sai Educare and the five human values." },
-  { path: "/about/leadership-governance", label: "Our Leadership", parent: "/about", page: "aboutLeadership", status: "page", editable: "append", owner: "Leadership", summary: "How the school is governed and led, and its relationship with SSIOM." },
-  { path: "/about/our-people", label: "Our People", parent: "/about", page: "ourPeople", status: "page", editable: "append", owner: "Leadership", summary: "Our Board, school administration, teachers, support staff, volunteers and PTA." },
-  { path: "/about/voices", label: "Community Voices", parent: "/about", page: "voices", status: "page", editable: "append", owner: "Leadership", summary: "Reflections from educators, alumni, former parents and volunteers." },
-  { path: "/about/school-profile", label: "School Profile", parent: "/about", page: "aboutProfile", status: "page", editable: "append", owner: "School office", summary: "Key facts: registration, levels, curriculum, hours and location." },
-  { path: "/about/campus", label: "Campus", parent: "/about", page: "aboutCampus", status: "page", editable: "append", owner: "School office", summary: "The spaces where children learn, play and grow." },
-  { path: "/about/our-commitment", label: "Our Commitment", parent: "/about", page: "commitment", status: "page", owner: "Leadership", summary: "Not-for-profit education, financial stewardship and our 2025 finances." },
-  { path: "/about/pure-life-society", label: "Pure Life Society", parent: "/about", page: "pureLife", status: "page", owner: "Leadership", summary: "Our enduring partnership with the Pure Life Society: a home made possible through generosity." },
-  { path: "/about/silver-jubilee", label: "Silver Jubilee", parent: "/about", page: "jubilee", status: "page", owner: "Content editor", summary: "SRSS25 — 25 years of education for life." },
+  // 01 About — who we are
+  { path: "/about", label: "About", page: "about", status: "page", owner: "Leadership", summary: "Our identity, key school facts (WDA0001, hours, levels, location), philosophy and people." },
+  { path: "/about/our-story", label: "Our Story", parent: "/about", page: "aboutStory", status: "page", editable: "append", owner: "Leadership", summary: "How SRSS began in 2002, our Malaysian identity, and our enduring Pure Life Society partnership." },
+  { path: "/about/vision-mission", label: "Vision, Mission & Inspiration", parent: "/about", page: "aboutPurpose", status: "page", editable: "append", owner: "Leadership", summary: "Our vision, mission, inspiration from Sathya Sai Baba and the worldwide Sathya Sai Schools network." },
+  { path: "/about/sai-educare", label: "Sai Educare & Human Excellence", parent: "/about", page: "aboutEducare", status: "page", editable: "append", owner: "Leadership", summary: "Education vs. Educare, the five human values, Head–Heart–Hands, integral education and our nine methodologies." },
+  { path: "/about/people", label: "Leadership, Educators & Governance", parent: "/about", page: "aboutPeople", status: "page", editable: "append", owner: "Leadership", summary: "Organisation chart, SSIOM, Board of Governors, Principal, senior leadership, teachers, support staff, volunteers and PTA." },
+  { path: "/about/voices", label: "Community Voices", parent: "/about", page: "voices", status: "page", editable: "append", owner: "Leadership", summary: "Principal’s welcome, reflections from educators and alumni, and voices from across our school community." },
 
   // 02 Learning — how we educate
-  { path: "/learning", label: "Learning", page: "learning", status: "page", owner: "Academic coordinator", summary: "How SRSS educates the whole child." },
-  { path: "/learning/curriculum", label: "Curriculum", parent: "/learning", page: "learning", anchor: "curriculum", status: "section", editable: true, owner: "Academic coordinator", summary: "Subjects, structure, language of instruction and assessment." },
-  { path: "/learning/learning-journey", label: "Learning Journey", parent: "/learning", page: "learning", anchor: "learning-journey", status: "section", editable: true, owner: "Academic coordinator", summary: "Standard 1 to 6: progression and expectations." },
-  { path: "/learning/human-values", label: "Human Values", parent: "/learning", page: "learning", anchor: "human-values", status: "section", owner: "Academic coordinator", summary: "How the five human values are practised in everyday learning." },
-  { path: "/learning/enrichment", label: "Enrichment", parent: "/learning", page: "learning", anchor: "active-bodies", status: "section", editable: true, owner: "Academic coordinator", summary: "Co-curricular programmes and learning beyond the classroom." },
-  { path: "/learning/reading-library", label: "Reading & Library", parent: "/learning", page: "learning", anchor: "learning-environment", status: "section", editable: true, owner: "Academic coordinator", summary: "Reading culture, literacy and the library." },
-  { path: "/learning/learning-support", label: "Learning Support", parent: "/learning", page: "learning", anchor: "learning-environment", status: "section", editable: true, owner: "Academic coordinator", summary: "Every child can learn: support, intervention and confidence." },
-  { path: "/learning/learning-environment", label: "Learning Environment", parent: "/learning", page: "learning", anchor: "learning-environment", status: "section", editable: true, owner: "Academic coordinator", summary: "Learning spaces and their educational purpose." },
+  { path: "/learning", label: "Learning", page: "learning", status: "page", editable: "append", owner: "Academic coordinator", summary: "KP2027 & KSSR curriculum, subjects, Dual Language Programme, assessment and school hours." },
+  { path: "/learning/methodologies", label: "Values & Methodologies", parent: "/learning", page: "learningMethodologies", status: "page", editable: "append", owner: "Academic coordinator", summary: "How human values and our nine Educare methodologies come alive across lessons and daily school life." },
+  { path: "/learning/srss-specials", label: "SRSS Specials", parent: "/learning", page: "learningSpecials", status: "page", editable: "append", owner: "Academic coordinator", summary: "SSEHV lessons, mother-tongue language classes (Tamil, Chinese, Telugu) and ICT learning." },
+  { path: "/learning/co-curricular", label: "Sports, Enrichment & Support", parent: "/learning", page: "learningCoCurricular", status: "page", editable: "append", owner: "Academic coordinator", summary: "Football, chess, Scouts, arts, Walk for Values, reading & library, and learning support for every child." },
 
-  // 03 Student Life — what children experience
-  { path: "/student-life", label: "Student Life", page: "studentLife", status: "page", owner: "Content editor", summary: "What children experience at SRSS." },
-  // Tabs on the Student Life page, in order (src/data/studentLife.js). Each opens its own panel (`tab`).
-  { path: "/student-life/before-the-first-bell", label: "Before the First Bell", parent: "/student-life", page: "studentLife", tab: "first-bell", anchor: "student-life-tabs", status: "section", owner: "Content editor", summary: "Silent sitting, prayers, the anthems and the pledge that begin each day." },
-  { path: "/student-life/what-we-wear", label: "What We Wear at SRSS", parent: "/student-life", page: "studentLife", tab: "what-we-wear", anchor: "student-life-tabs", status: "section", owner: "School office", summary: "The school uniform and sports attire, and how to order them." },
-  { path: "/student-life/how-we-dine", label: "How We Dine at SRSS", parent: "/student-life", page: "studentLife", tab: "how-we-dine", anchor: "student-life-tabs", status: "section", owner: "School office", summary: "Vegetarian food, the weekly menu and telling us about allergies." },
-  { path: "/student-life/sports", label: "Sports", parent: "/student-life", page: "studentLife", tab: "sports", anchor: "student-life-tabs", category: "Sports", status: "section", owner: "Content editor", summary: "Sports Day, cross country, football, badminton, chess and more." },
-  { path: "/student-life/arts-culture", label: "Arts & Culture", parent: "/student-life", page: "studentLife", tab: "arts-culture", anchor: "student-life-tabs", category: "Arts & Culture", status: "section", owner: "Content editor", summary: "Choral speaking, Awards Day, Merdeka Month and celebrations." },
-  { path: "/student-life/service", label: "Service", parent: "/student-life", page: "studentLife", tab: "service", anchor: "student-life-tabs", category: "Service", status: "section", owner: "Content editor", summary: "Visits, clean-ups, recycling and tree planting." },
-  { path: "/student-life/leadership", label: "Student Leadership", parent: "/student-life", page: "studentLife", tab: "leadership", anchor: "student-life-tabs", category: "Leadership", status: "section", owner: "Content editor", summary: "Prefects, librarians, monitors, mentors and the leadership camp." },
-  { path: "/student-life/events", label: "Events", parent: "/student-life", page: "studentLife", tab: "events", anchor: "student-life-tabs", status: "section", owner: "Content editor", summary: "The school calendar: celebrations and upcoming dates." },
-  { path: "/student-life/facilities", label: "Facilities at SRSS", parent: "/student-life", page: "studentLife", tab: "facilities", anchor: "student-life-tabs", status: "section", owner: "School office", summary: "The library, halls, labs, classrooms and games arena." },
-  { path: "/student-life/step-inside", label: "Step inside SRSS.", parent: "/student-life", page: "studentLife", tab: "step-inside", anchor: "student-life-tabs", status: "section", owner: "Content editor", summary: "Photographs, stories and achievements from school life." },
-  // Earlier addresses, kept because stories and menus link to them: they open the Step inside SRSS. tab.
-  { path: "/student-life/stories", label: "Stories", parent: "/student-life", page: "studentLife", tab: "step-inside", alias: true, anchor: "news", status: "section", owner: "Content editor", summary: "School stories and student experiences." },
-  { path: "/student-life/achievements", label: "Achievements", parent: "/student-life", page: "studentLife", tab: "step-inside", alias: true, anchor: "news", category: "Achievements", status: "section", owner: "Content editor", summary: "Competitions, awards and accomplishments." },
-  { path: "/student-life/gallery", label: "Gallery", parent: "/student-life", page: "studentLife", tab: "step-inside", alias: true, anchor: "school-life", status: "section", owner: "Content editor", summary: "Curated photographs of school life." },
-  // The full policies behind What We Wear and How We Dine.
-  { path: "/student-life/vegetarian-food", label: "Vegetarian Food", parent: "/student-life", page: "foodPolicy", status: "page", owner: "School office", summary: "The Vegetarian Food and School Activities Policy: what may be served at school and at school activities." },
-  { path: "/student-life/uniform", label: "School Uniform", parent: "/student-life", page: "uniformPolicy", status: "page", owner: "School office", summary: "The School Uniform, Personal Appearance & Grooming Policy: the uniform for every day, PE, roles and occasions, religious options, grooming and hygiene." },
+  // 03 School Life — what children experience
+  { path: "/school-life", label: "School Life", page: "schoolLife", status: "page", owner: "Content editor", summary: "Everyday life at SRSS: morning assembly, uniform, vegetarian dining, sports, arts, service, leadership, facilities and moments." },
+  // Tabs on the School Life page, in order (src/data/studentLife.js). Each opens its own panel (`tab`).
+  { path: "/school-life/before-the-first-bell", label: "Before the First Bell", parent: "/school-life", page: "schoolLife", tab: "first-bell", anchor: "student-life-tabs", status: "section", owner: "Content editor", summary: "Silent sitting, prayers, the anthems and the pledge that begin each day." },
+  { path: "/school-life/what-we-wear", label: "What We Wear at SRSS", parent: "/school-life", page: "schoolLife", tab: "what-we-wear", anchor: "student-life-tabs", status: "section", owner: "School office", summary: "The school uniform and sports attire, and how to order them." },
+  { path: "/school-life/how-we-dine", label: "How We Dine at SRSS", parent: "/school-life", page: "schoolLife", tab: "how-we-dine", anchor: "student-life-tabs", status: "section", owner: "School office", summary: "Vegetarian food, the weekly menu and telling us about allergies." },
+  { path: "/school-life/sports", label: "Sports", parent: "/school-life", page: "schoolLife", tab: "sports", anchor: "student-life-tabs", category: "Sports", status: "section", owner: "Content editor", summary: "Sports Day, cross country, football, badminton, chess and more." },
+  { path: "/school-life/arts-culture", label: "Arts & Culture", parent: "/school-life", page: "schoolLife", tab: "arts-culture", anchor: "student-life-tabs", category: "Arts & Culture", status: "section", owner: "Content editor", summary: "Choral speaking, Awards Day, Merdeka Month and celebrations." },
+  { path: "/school-life/service", label: "Service", parent: "/school-life", page: "schoolLife", tab: "service", anchor: "student-life-tabs", category: "Service", status: "section", owner: "Content editor", summary: "Visits, clean-ups, recycling and tree planting." },
+  { path: "/school-life/leadership", label: "Student Leadership", parent: "/school-life", page: "schoolLife", tab: "leadership", anchor: "student-life-tabs", category: "Leadership", status: "section", owner: "Content editor", summary: "Prefects, librarians, monitors, mentors and the leadership camp." },
+  { path: "/school-life/events", label: "Events", parent: "/school-life", page: "schoolLife", tab: "events", anchor: "student-life-tabs", status: "section", owner: "Content editor", summary: "The school calendar: celebrations and upcoming dates." },
+  { path: "/school-life/facilities", label: "Facilities at SRSS", parent: "/school-life", page: "schoolLife", tab: "facilities", anchor: "student-life-tabs", status: "section", owner: "School office", summary: "The library, halls, labs, classrooms and games arena." },
+  { path: "/school-life/step-inside", label: "Step inside SRSS.", parent: "/school-life", page: "schoolLife", tab: "step-inside", anchor: "student-life-tabs", status: "section", owner: "Content editor", summary: "Photographs, stories and achievements from school life." },
+  // Aliases that open the Step inside SRSS. tab.
+  { path: "/school-life/stories", label: "Stories", parent: "/school-life", page: "schoolLife", tab: "step-inside", alias: true, anchor: "news", status: "section", owner: "Content editor", summary: "School stories and student experiences." },
+  { path: "/school-life/achievements", label: "Achievements", parent: "/school-life", page: "schoolLife", tab: "step-inside", alias: true, anchor: "news", category: "Achievements", status: "section", owner: "Content editor", summary: "Competitions, awards and accomplishments." },
+  { path: "/school-life/gallery", label: "Photo Gallery", parent: "/school-life", page: "schoolLife", tab: "step-inside", alias: true, anchor: "school-life", status: "section", owner: "Content editor", summary: "Curated documentary photographs of learning, celebrations and friendship at SRSS." },
+  // Full standalone pages under School Life
+  { path: "/school-life/campus", label: "Campus & Learning Spaces", parent: "/school-life", page: "schoolCampus", status: "page", editable: "append", owner: "School office", summary: "Step inside SRSS: library, classrooms, hall, prayer hall, SSEHV lab, games arena and field." },
+  { path: "/school-life/prayer-pledge-anthem", label: "Prayer, Pledge & Anthem", parent: "/school-life", page: "prayer", status: "page", owner: "Academic coordinator", summary: "Interactive assembly guide: Silent Sitting, school prayers, Negaraku, Rukun Negara, school anthem and pledge." },
+  { path: "/school-life/uniform", label: "School Uniform & Grooming", parent: "/school-life", page: "uniformPolicy", status: "page", owner: "School office", summary: "The School Uniform, Personal Appearance & Grooming Policy for daily wear, PE, roles and religious options." },
+  { path: "/school-life/vegetarian-food", label: "Vegetarian Food Policy", parent: "/school-life", page: "foodPolicy", status: "page", owner: "School office", summary: "The Vegetarian Food and School Activities Policy: daily meals, celebrations and dietary care." },
 
-  // 04 Join SRSS — admissions and community
-  { path: "/join", label: "Join SRSS", page: "join", status: "page", owner: "Admissions officer", summary: "Admissions, alumni, volunteering and support." },
-  { path: "/join/admissions", label: "Admissions", parent: "/join", page: "admissions", status: "page", owner: "Admissions officer", summary: "Who can apply, the process, fees and enquiries." },
-  { path: "/join/how-to-apply", label: "How to Apply", parent: "/join/admissions", page: "admissions", anchor: "how-to-apply", status: "section", editable: true, owner: "Admissions officer", summary: "The admissions process, step by step." },
-  { path: "/join/fees", label: "Fees", parent: "/join/admissions", page: "fees", status: "page", owner: "Admissions officer", summary: "Tuition, vendor meals, payment options, financial assistance and a family fee calculator." },
-  { path: "/join/fees/policy", label: "Fees and Payment Policy", parent: "/join/fees", page: "feePolicy", status: "page", owner: "Leadership", summary: "The School Fees and Payment Policy in full." },
-  { path: "/join/fees/sponsorship", label: "Sponsorship & Assistance", parent: "/join/fees", page: "sponsorship", status: "page", owner: "Leadership", summary: "Equitable access: full sponsorship for Pure Life Society and B40 children, and confidential financial assistance." },
-  { path: "/join/parent-partnership", label: "Parent–School Partnership", parent: "/join/admissions", page: "partnership", status: "page", owner: "Leadership", summary: "The Parent–School Partnership and Shared Values Agreement: what we ask of families and what SRSS undertakes." },
-  { path: "/join/book-a-visit", label: "Book a Visit", parent: "/join/admissions", page: "admissions", anchor: "how-to-apply", status: "section", owner: "Admissions officer", openVisit: true, summary: "Request a school tour." },
-  { path: "/join/admissions-faq", label: "Admissions FAQs", parent: "/join/admissions", page: "admissions", anchor: "admissions-faq", status: "section", owner: "Admissions officer", summary: "Questions families ask about joining SRSS." },
-  { path: "/join/get-involved", label: "Get Involved", parent: "/join", page: "join", anchor: "community", status: "section", owner: "School office", summary: "A school built by a community." },
-  { path: "/join/alumni", label: "Alumni", parent: "/join/get-involved", page: "join", anchor: "alumni", status: "section", owner: "School office", summary: "Reconnect, and share your SRSS memory for SRSS25." },
-  { path: "/join/volunteer", label: "Volunteer", parent: "/join/get-involved", page: "join", anchor: "volunteer", status: "section", owner: "School office", summary: "Offer your time, expertise or practical support." },
-  { path: "/join/support-srss", label: "Support SRSS", parent: "/join/get-involved", page: "join", anchor: "support-srss", status: "section", owner: "School office", summary: "Contribute to approved school initiatives." },
-  { path: "/join/parents-community", label: "Parents & Community", parent: "/join/get-involved", page: "join", anchor: "parents-community", status: "section", owner: "School office", summary: "Parent participation and school-community life." },
+  // 04 Admissions — joining SRSS
+  { path: "/admissions", label: "Admissions", page: "admissions", status: "page", editable: "append", owner: "Admissions officer", summary: "Why SRSS, Standard 1 and mid-year admission pathways, visits and admissions enquiries." },
+  { path: "/admissions/fees", label: "School Fees & Calculator", parent: "/admissions", page: "fees", status: "page", owner: "Admissions officer", summary: "RM385 tuition, RM70 vendor meals, payment options and an interactive family fee calculator." },
+  { path: "/admissions/fees/policy", label: "Fees and Payment Policy", parent: "/admissions/fees", page: "feePolicy", status: "page", owner: "Leadership", summary: "The School Fees and Payment Policy in full." },
+  { path: "/admissions/sponsorship", label: "Sponsorship & Not-for-Profit", parent: "/admissions", page: "sponsorship", status: "page", owner: "Leadership", summary: "Full sponsorship for Pure Life Society and B40 families, hardship support and our 2025 not-for-profit finances." },
+  { path: "/admissions/parent-partnership", label: "Parent Partnership & Orientation", parent: "/admissions", page: "partnership", status: "page", owner: "Leadership", summary: "The Parent–School Partnership and Shared Values Agreement, plus Year 1 Orientation 2027." },
+  { path: "/admissions/year-1-orientation-2027", label: "Year 1 Orientation 2027", parent: "/admissions/parent-partnership", page: "orientation", status: "page", owner: "Academic coordinator", summary: "The Year 1 2027 parent orientation: KP2027, Alam dan Manusia, school hours, learning at home and assessment." },
+  { path: "/admissions/faq", label: "Frequently Asked Questions", parent: "/admissions", page: "faq", status: "page", owner: "School office", summary: "Searchable answers about admissions, fees, curriculum, school hours, uniform, food and values." },
 
-  // 05 Resources — where to find information
-  { path: "/resources", label: "Resources", page: "resources", status: "page", owner: "School office", summary: "Calendars, news, documents, policies and contacts." },
-  { path: "/resources/calendar", label: "Calendar", parent: "/resources", page: "resources", anchor: "calendar", status: "section", owner: "School office", summary: "Term dates, holidays and public events." },
-  { path: "/resources/news", label: "News & Updates", parent: "/resources", page: "resources", anchor: "news", status: "section", owner: "Content editor", summary: "Announcements, newsletters and school news." },
-  { path: "/announcements", label: "School Announcements", parent: "/resources", page: "announcements", status: "page", owner: "School office", summary: "Current public school notices from SRSS Connect." },
-  { path: "/resources/downloads", label: "Downloads", parent: "/resources", page: "resources", anchor: "downloads", status: "section", editable: true, owner: "School office", summary: "Forms, brochures and approved documents." },
-  { path: "/resources/policies", label: "Policies", parent: "/resources", page: "resources", anchor: "policies", status: "section", owner: "Privacy steward", summary: "Public school policies, privacy and safeguarding." },
-  { path: "/resources/faq", label: "FAQs", parent: "/resources", page: "faq", status: "page", owner: "School office", summary: "Clear answers about learning, admissions and school life." },
-  { path: "/resources/contact", label: "Contact", parent: "/resources", page: "resources", anchor: "contact", status: "section", owner: "School office", summary: "Office details, directions and how to reach us." },
-  { path: "/resources/year-1-orientation-2027", label: "Year 1 Orientation 2027", parent: "/resources", page: "orientation", status: "page", owner: "Academic coordinator", summary: "The Year 1 2027 parent orientation: KP2027, the new subject, school hours, learning at home and assessment." },
-  { path: "/resources/prayer-pledge-anthem", label: "Before the First Bell", parent: "/resources", page: "prayer", status: "page", owner: "Academic coordinator", summary: "Silent sitting, prayers, Negaraku, Rukun Negara, the school anthem and pledge." },
+  // 05 Community & News — staying connected
+  { path: "/community", label: "Community", page: "community", status: "page", owner: "Content editor", summary: "News, official announcements, calendar dates, SRSS25 Silver Jubilee and ways to get involved." },
+  { path: "/news", label: "News, Notices & Calendar", parent: "/community", page: "newsHub", status: "page", owner: "Content editor", summary: "Official school announcements, school stories by category and the public school calendar." },
+  { path: "/announcements", label: "School Announcements", parent: "/news", page: "announcements", status: "page", owner: "School office", summary: "Current public school notices from SRSS Connect." },
+  { path: "/srss25", label: "SRSS25 Silver Jubilee", parent: "/community", page: "jubilee", status: "page", owner: "Content editor", summary: "SRSS25 (2002–2027) — 25 years of education for life, alumni memories and anniversary events." },
+  { path: "/community/get-involved", label: "Alumni, Volunteers & Support", parent: "/community", page: "getInvolved", status: "page", owner: "School office", summary: "Reconnect as an alumnus, offer your time as a volunteer, support approved initiatives or join school-community life." },
+  { path: "/resources", label: "Family Guides & Policies", parent: "/community", page: "resources", status: "page", editable: "append", owner: "School office", summary: "Printable guides, school prospectus, policies and quick website search." },
+
+  // 06 Contact — reach & visit us
+  { path: "/contact", label: "Contact & Visit Us", page: "contact", status: "page", owner: "School office", summary: "Address in Kuala Lumpur, interactive map, phone, email, office hours, visits and general enquiries." },
 
   // 07 Legal — handled by the legal registry (src/legal/registry.js)
-  { path: "/legal", label: "Legal & Policies", page: "legal", status: "page", owner: "Privacy steward", summary: "Privacy, terms, safeguarding and the School’s other policies." },
+  { path: "/legal", label: "Legal & Policies", page: "legal", status: "page", owner: "Privacy steward", summary: "Privacy, terms, child safeguarding and the School’s eleven approved legal policies." },
 ];
 
-// Pages marked `editable` wait on verified content from the school. Staff write them in the hub
-// (Content › Website pages); once Leadership publishes, the address renders as a full page.
+// Pages marked `editable` wait on or accept verified content from the school (Content › Website pages).
 export const sitePageId = (path) => `site${path.replace(/\//g, "-")}`;
 export const editablePages = () => SITE.filter((entry) => entry.editable);
 
-// The one template every editable page starts from. Empty fields and rows are simply not shown, so a
-// page can use any mix of sections, a timeline, people and documents.
+// The one template every editable page starts from. Empty fields and rows are simply not shown.
 export const SITE_PAGE_TEMPLATE = {
   title: "",
   intro: "",
@@ -108,6 +85,7 @@ export const SITE_PAGE_TEMPLATE = {
   people: [{ name: "", role: "", image: "", imageAlt: "" }],
   documents: [{ title: "", description: "", link: "" }],
 };
+
 // The parts of a page that have content, or null when nothing has been written yet.
 export function pageContent(content) {
   if (!content) return null;
@@ -121,18 +99,110 @@ export function pageContent(content) {
 
 // Old addresses → canonical ones. Also mirrored as permanent (301) redirects in firebase.json.
 export const REDIRECTS = {
-  "/join/why-srss": "/about/why-srss",
-  "/about/inspiration": "/about/sathya-sai-education",
-  "/about/governance": "/about/leadership-governance",
-  "/faq": "/resources/faq",
-  "/admissions": "/join/admissions",
-  "/news": "/resources/news",
+  // About v2 → v3
+  "/about/school-profile": "/about",
+  "/about/pure-life-society": "/about/our-story",
+  "/about/human-excellence": "/about/sai-educare",
+  "/about/sathya-sai-education": "/about/sai-educare",
+  "/about/inspiration": "/about/vision-mission",
+  "/about/governance": "/about/people",
+  "/about/leadership-governance": "/about/people",
+  "/about/our-educators": "/about/people",
+  "/about/our-people": "/about/people",
+  "/about/why-srss": "/admissions",
+  "/about/campus": "/school-life/campus",
+  "/about/our-commitment": "/admissions/sponsorship",
+  "/about/silver-jubilee": "/srss25",
+
+  // Learning v2 → v3
+  "/learning/curriculum": "/learning",
+  "/learning/learning-journey": "/learning",
+  "/learning/human-values": "/learning/methodologies",
+  "/learning/SRSSSpecials": "/learning/srss-specials",
+  "/learning/enrichment": "/learning/co-curricular",
+  "/learning/reading-library": "/learning/co-curricular",
+  "/learning/learning-support": "/learning/co-curricular",
+  "/learning/learning-environment": "/school-life/campus",
+
+  // Student Life → School Life
+  "/student-life": "/school-life",
+  "/student-life/before-the-first-bell": "/school-life/before-the-first-bell",
+  "/student-life/what-we-wear": "/school-life/what-we-wear",
+  "/student-life/how-we-dine": "/school-life/how-we-dine",
+  "/student-life/events": "/school-life/events",
+  "/student-life/sports": "/school-life/sports",
+  "/student-life/arts-culture": "/school-life/arts-culture",
+  "/student-life/service": "/school-life/service",
+  "/student-life/leadership": "/school-life/leadership",
+  "/student-life/facilities": "/school-life/facilities",
+  "/student-life/step-inside": "/school-life/step-inside",
+  "/student-life/achievements": "/school-life/achievements",
+  "/student-life/stories": "/school-life/stories",
+  "/student-life/gallery": "/school-life/gallery",
+  "/student-life/uniform": "/school-life/uniform",
+  "/student-life/vegetarian-food": "/school-life/vegetarian-food",
+
+  // Join → Admissions & Community
+  "/join": "/admissions",
+  "/join/why-srss": "/admissions",
+  "/join/admissions": "/admissions",
+  "/join/how-to-apply": "/admissions",
+  "/join/book-a-visit": "/admissions",
+  "/join/admissions-faq": "/admissions/faq",
+  "/join/fees": "/admissions/fees",
+  "/join/fees/policy": "/admissions/fees/policy",
+  "/join/fees/sponsorship": "/admissions/sponsorship",
+  "/join/parent-partnership": "/admissions/parent-partnership",
+  "/join/get-involved": "/community/get-involved",
+  "/join/alumni": "/community/get-involved",
+  "/join/volunteer": "/community/get-involved",
+  "/join/support-srss": "/community/get-involved",
+  "/join/parents-community": "/community/get-involved",
+
+  // Resources v2 → v3
+  "/resources/calendar": "/news",
+  "/resources/news": "/news",
   "/resources/notices": "/announcements",
-  "/contact": "/resources/contact",
+  "/resources/downloads": "/resources",
+  "/resources/policies": "/resources",
+  "/resources/faq": "/admissions/faq",
+  "/faq": "/admissions/faq",
+  "/resources/contact": "/contact",
+  "/resources/prayer-pledge-anthem": "/school-life/prayer-pledge-anthem",
+  "/resources/year-1-orientation-2027": "/admissions/year-1-orientation-2027",
+
+  // Legal legacy redirects
   "/legal/privacy-policy": "/legal/privacy",
   "/legal/terms-of-use": "/legal/terms",
   "/legal/intellectual-property": "/legal/acceptable-use",
   "/legal/child-protection": "/legal/child-safeguarding",
+};
+
+// Default section anchors appended in the browser when a legacy path had no explicit hash.
+export const REDIRECT_ANCHORS = {
+  "/about/school-profile": "#at-a-glance",
+  "/about/pure-life-society": "#pure-life-society",
+  "/about/human-excellence": "#human-excellence",
+  "/about/governance": "#governance",
+  "/about/leadership-governance": "#governance",
+  "/about/our-educators": "#educators",
+  "/about/why-srss": "#why-srss",
+  "/about/our-commitment": "#not-for-profit",
+  "/learning/learning-journey": "#learning-journey",
+  "/learning/reading-library": "#library",
+  "/learning/learning-support": "#support",
+  "/student-life/events": "#calendar",
+  "/student-life/stories": "#stories",
+  "/student-life/achievements": "#stories",
+  "/join/how-to-apply": "#how-to-apply",
+  "/join/book-a-visit": "#how-to-apply",
+  "/join/alumni": "#alumni",
+  "/join/volunteer": "#volunteer",
+  "/join/support-srss": "#support-srss",
+  "/join/parents-community": "#parents-community",
+  "/resources/calendar": "#calendar",
+  "/resources/news": "#stories",
+  "/resources/policies": "#policies",
 };
 
 const byPath = Object.fromEntries(SITE.map((entry) => [entry.path, entry]));
@@ -149,7 +219,7 @@ export function resolvePath(pathname) {
   return { entry: { path, label: "Page not found", page: "notFound" } };
 }
 
-// Home › About SRSS › Our Story
+// Home › About › Our Story & Pure Life Society
 export function breadcrumbs(entry) {
   const trail = [];
   let current = entry;

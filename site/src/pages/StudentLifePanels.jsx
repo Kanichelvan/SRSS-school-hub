@@ -41,8 +41,8 @@ function FirstBell({ faqs }) {
   return <>
     <PageSection id="first-bell" eyebrow="Before the First Bell" title="Every day begins before the first bell." intro="Silent sitting, school prayers, Negaraku, Rukun Negara, the school anthem and pledge set the tone for learning each morning.">
       <div className="sl-first-bell">
-        <ol className="sl-steps">{FIRST_BELL.map(([id, title, copy], index) => <li key={id}><a href={`/resources/prayer-pledge-anthem#${id}`}><span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span><strong>{title}</strong><small>{copy}</small></a></li>)}</ol>
-        <a className="feature-link" href="/resources/prayer-pledge-anthem"><img src="/assets/prayer-page/silent-sitting-practice.jpg" alt="SRSS pupils in silent sitting at morning assembly." loading="lazy" /><span><strong>Practise the morning assembly at home</strong><small>The words, recordings and meanings for every part</small></span><ArrowRight size={18} aria-hidden="true" /></a>
+        <ol className="sl-steps">{FIRST_BELL.map(([id, title, copy], index) => <li key={id}><a href={`/school-life/prayer-pledge-anthem#${id}`}><span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span><strong>{title}</strong><small>{copy}</small></a></li>)}</ol>
+        <a className="feature-link" href="/school-life/prayer-pledge-anthem"><img src="/assets/prayer-page/silent-sitting-practice.jpg" alt="SRSS pupils in silent sitting at morning assembly." loading="lazy" /><span><strong>Practise the morning assembly at home</strong><small>The words, recordings and meanings for every part</small></span><ArrowRight size={18} aria-hidden="true" /></a>
       </div>
     </PageSection>
     <PageSection id="school-day" eyebrow="The school day" title="Questions families ask about the day." tone="ivory">
@@ -60,7 +60,7 @@ function WhatWeWear() {
     <PageSection id="uniform" eyebrow="What we wear at SRSS" title="The SRSS uniform." intro="Pupils wear the light-purple and dark-purple standard uniform on most days, the sports uniform on PE days and their sports-house colours on Sports Day.">
       <ul className="sl-figures">{UNIFORM_FIGURES.map(([id, label, note]) => { const item = figure(id); return <li key={id}><img src={item.src} alt={item.alt} loading="lazy" /><strong>{label}</strong><span>{note}</span></li>; })}</ul>
       <dl className="sl-when">{UNIFORM_WHEN.map(([when, what]) => <div key={when}><dt>{when}</dt><dd>{what}</dd></div>)}</dl>
-      <p className="page-note"><More href="/student-life/uniform">Read the full uniform policy</More></p>
+      <p className="page-note"><More href="/school-life/uniform">Read the full uniform policy</More></p>
     </PageSection>
     <PageSection id="order-uniform" eyebrow="Ordering" title="Order uniforms and sports attire." intro="Request the school uniform or SRSS sports attire through the school office. The office confirms sizes, the cost and when to collect." tone="ivory">
       <p className="sl-notice"><HourglassMedium size={26} weight="duotone" aria-hidden="true" /><span><strong>Please allow at least 4–6 weeks.</strong> Orders take at least four to six weeks to process, so order early, especially before a new school year or Sports Day.</span></p>
@@ -85,11 +85,11 @@ function HowWeDine() {
         <section><h3>Eggs</h3><p>{FOOD.eggs}</p></section>
       </div>
       </div>
-      <p className="page-note sl-links"><More href="/student-life/vegetarian-food">Read the Vegetarian Food and School Activities Policy</More><More href="/forms/B17">Check food for a celebration</More></p>
+      <p className="page-note sl-links"><More href="/school-life/vegetarian-food">Read the Vegetarian Food and School Activities Policy</More><More href="/forms/B17">Check food for a celebration</More></p>
     </PageSection>
     <PageSection id="menu" eyebrow="The weekly menu" title="A different cuisine each day." intro="School meals come from the school's food vendor, and each weekday has its own cuisine." tone="ivory">
       <ol className="sl-menu">{WEEKLY_MENU.map((day) => <li key={day.day}><h3>{day.day}<span>{day.cuisine}</span></h3>{day.day === "Friday" ? <p>A special menu to end the week.</p> : <ul>{day.dishes.map((dish) => <li key={dish}>{dish}</li>)}</ul>}</li>)}</ol>
-      <p className="page-note">Vendor meals are charged separately from tuition. <a href="/join/fees">See school fees</a>.</p>
+      <p className="page-note">Vendor meals are charged separately from tuition. <a href="/admissions/fees">See school fees</a>.</p>
     </PageSection>
     <PageSection id="allergies" eyebrow="Food allergies" title="Tell us about a food allergy." intro="If your child has a food allergy, a food intolerance or a medically necessary diet, tell the school privately so that an appropriate arrangement can be made. Only authorised staff see the details.">
       <div className="sl-allergy">
@@ -186,7 +186,7 @@ const Events = ({ blocks }) => <div id="events" className="anchor-block">{blocks
 function Facilities() {
   return <PageSection id="facilities" eyebrow="Facilities at SRSS" title="Where pupils learn, play and reflect." intro="The library and classrooms, the assembly court and prayer hall, the main hall, the Remedial & SSEHV Lab and the indoor games arena.">
     <Suspense fallback={<div style={{ minHeight: "min(92vw, 620px)" }} />}><SpacesCarousel items={FACILITIES} /></Suspense>
-    <p className="page-note"><More href="/about/campus">More about our campus</More></p>
+    <p className="page-note"><More href="/school-life/campus">More about our campus</More></p>
   </PageSection>;
 }
 

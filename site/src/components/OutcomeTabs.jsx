@@ -48,7 +48,7 @@ const outcomes = [
   },
 ];
 
-// Head, Heart and Hands, worded as on About › Human Excellence (src/data/aboutNetwork.js).
+// Head, Heart and Hands, worded as on About › Sai Educare (src/data/aboutNetwork.js).
 const holisticDimensions = [
   ['Head', 'Knowledge and intellectual capability', 'Literacy, numeracy, reasoning, inquiry and creativity help children understand, question and think independently.'],
   ['Heart', 'Character and emotional maturity', 'Compassion, integrity, self-awareness and respect help children understand themselves and care for others.'],
@@ -78,7 +78,10 @@ function tabIndexForHash(hash) {
 }
 
 export default function OutcomeTabs({ values = [] }) {
-  const [active, setActive] = useState(() => tabIndexForHash(typeof window !== 'undefined' ? window.location.hash : ''));
+  const [active, setActive] = useState(() => {
+    const fromHash = tabIndexForHash(typeof window !== 'undefined' ? window.location.hash : '');
+    return fromHash !== null ? fromHash : 0;
+  });
   const [emphasised, setEmphasised] = useState(null);
   const tabRefs = useRef([]);
   const panelRef = useRef(null);
@@ -153,8 +156,8 @@ export default function OutcomeTabs({ values = [] }) {
               ))}
             </div>
             <div className="outcome-panel-links">
-              <a className="text-link" href="/about/sathya-sai-education">Explore the Sathya Sai Educare Philosophy</a>
-              <a className="text-link" href="/about/human-excellence">Discover Human Excellence</a>
+              <a className="text-link" href="/about/sai-educare">Explore Sai Educare &amp; Human Excellence</a>
+              <a className="text-link" href="/learning/srss-specials#ssehv">Discover SSEHV at SRSS</a>
             </div>
           </div>
         );
@@ -185,8 +188,8 @@ export default function OutcomeTabs({ values = [] }) {
                   <li><strong>Service &amp; Stewardship:</strong> Environmental care, recycling, tree planting and community service turn altruistic responsibility into lived citizenship.</li>
                 </ul>
                 <div className="outcome-panel-links">
-                  <a className="text-link" href="/resources/prayer-pledge-anthem">Before the First Bell: Negaraku &amp; Rukun Negara</a>
-                  <a className="text-link" href="/student-life/service">See service in action</a>
+                  <a className="text-link" href="/school-life/before-the-first-bell">Before the First Bell: Negaraku &amp; Rukun Negara</a>
+                  <a className="text-link" href="/learning/co-curricular">See service &amp; enrichment in action</a>
                 </div>
               </div>
               <figure className="outcome-civic-photo">
@@ -225,7 +228,9 @@ export default function OutcomeTabs({ values = [] }) {
                   out by the hands, so that thinking, feeling and doing grow together into character.
                 </p>
                 <ul className="outcome-holistic-points">
-                  {holisticDimensions.map(([title, subtitle, body]) => <li key={title}><strong>{title}</strong><em>{subtitle}</em><span>{body}</span></li>)}
+                  {holisticDimensions.map(([title, subtitle, body]) => (
+                    <li key={title}><strong>{title}</strong><em>{subtitle}</em><span>{body}</span></li>
+                  ))}
                 </ul>
               </div>
             </div>
@@ -238,7 +243,7 @@ export default function OutcomeTabs({ values = [] }) {
           <div className="outcome-values-content">
             <ValuesGarden values={values} embedded id="values" idPrefix="home-value" />
             <div className="outcome-panel-links">
-              <a className="text-link" href="/about/human-excellence#values">Explore Human Excellence &amp; daily values</a>
+              <a className="text-link" href="/about/sai-educare#values">Explore Sai Educare &amp; daily values</a>
             </div>
           </div>
         );
@@ -301,8 +306,7 @@ export default function OutcomeTabs({ values = [] }) {
               onClick={() => { setActive(null); setEmphasised(null); }}
               aria-label={`Close ${selected.title} section`}
             >
-              <X size={18} aria-hidden="true" />
-              <span>Close</span>
+              <X size={18} weight="bold" aria-hidden="true" />
             </button>
           </div>
           <div className="outcome-panel-body">{renderPanelBody()}</div>

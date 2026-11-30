@@ -34,66 +34,73 @@
       }
     ],
     "redirects": [
-      {
-        "source": "/about/inspiration",
-        "destination": "/about/sathya-sai-education",
-        "type": 301
-      },
-      {
-        "source": "/about/governance",
-        "destination": "/about/leadership-governance",
-        "type": 301
-      },
-      {
-        "source": "/faq",
-        "destination": "/resources/faq",
-        "type": 301
-      },
-      {
-        "source": "/admissions",
-        "destination": "/join/admissions",
-        "type": 301
-      },
-      {
-        "source": "/news",
-        "destination": "/resources/news",
-        "type": 301
-      },
-      {
-        "source": "/contact",
-        "destination": "/resources/contact",
-        "type": 301
-      },
-      {
-        "source": "/legal/privacy-policy",
-        "destination": "/legal/privacy",
-        "type": 301
-      },
-      {
-        "source": "/legal/terms-of-use",
-        "destination": "/legal/terms",
-        "type": 301
-      },
-      {
-        "source": "/legal/intellectual-property",
-        "destination": "/legal/acceptable-use",
-        "type": 301
-      },
-      {
-        "source": "/legal/child-protection",
-        "destination": "/legal/child-safeguarding",
-        "type": 301
-      },
-      {
-        "source": "/sign-in",
-        "destination": "/login",
-        "type": 301
-      },
-      {
-        "source": "/join/why-srss",
-        "destination": "/about/why-srss",
-        "type": 301
-      }
+      { "source": "/about/school-profile", "destination": "/about", "type": 301 },
+      { "source": "/about/pure-life-society", "destination": "/about/our-story", "type": 301 },
+      { "source": "/about/human-excellence", "destination": "/about/sai-educare", "type": 301 },
+      { "source": "/about/sathya-sai-education", "destination": "/about/sai-educare", "type": 301 },
+      { "source": "/about/inspiration", "destination": "/about/vision-mission", "type": 301 },
+      { "source": "/about/governance", "destination": "/about/people", "type": 301 },
+      { "source": "/about/leadership-governance", "destination": "/about/people", "type": 301 },
+      { "source": "/about/our-educators", "destination": "/about/people", "type": 301 },
+      { "source": "/about/our-people", "destination": "/about/people", "type": 301 },
+      { "source": "/about/why-srss", "destination": "/admissions", "type": 301 },
+      { "source": "/about/campus", "destination": "/school-life/campus", "type": 301 },
+      { "source": "/about/our-commitment", "destination": "/admissions/sponsorship", "type": 301 },
+      { "source": "/about/silver-jubilee", "destination": "/srss25", "type": 301 },
+      { "source": "/learning/curriculum", "destination": "/learning", "type": 301 },
+      { "source": "/learning/learning-journey", "destination": "/learning", "type": 301 },
+      { "source": "/learning/human-values", "destination": "/learning/methodologies", "type": 301 },
+      { "source": "/learning/SRSSSpecials", "destination": "/learning/srss-specials", "type": 301 },
+      { "source": "/learning/enrichment", "destination": "/learning/co-curricular", "type": 301 },
+      { "source": "/learning/reading-library", "destination": "/learning/co-curricular", "type": 301 },
+      { "source": "/learning/learning-support", "destination": "/learning/co-curricular", "type": 301 },
+      { "source": "/learning/learning-environment", "destination": "/school-life/campus", "type": 301 },
+      { "source": "/student-life", "destination": "/school-life", "type": 301 },
+      { "source": "/student-life/before-the-first-bell", "destination": "/school-life/before-the-first-bell", "type": 301 },
+      { "source": "/student-life/what-we-wear", "destination": "/school-life/what-we-wear", "type": 301 },
+      { "source": "/student-life/how-we-dine", "destination": "/school-life/how-we-dine", "type": 301 },
+      { "source": "/student-life/events", "destination": "/school-life/events", "type": 301 },
+      { "source": "/student-life/sports", "destination": "/school-life/sports", "type": 301 },
+      { "source": "/student-life/arts-culture", "destination": "/school-life/arts-culture", "type": 301 },
+      { "source": "/student-life/service", "destination": "/school-life/service", "type": 301 },
+      { "source": "/student-life/leadership", "destination": "/school-life/leadership", "type": 301 },
+      { "source": "/student-life/facilities", "destination": "/school-life/facilities", "type": 301 },
+      { "source": "/student-life/step-inside", "destination": "/school-life/step-inside", "type": 301 },
+      { "source": "/student-life/achievements", "destination": "/school-life/achievements", "type": 301 },
+      { "source": "/student-life/stories", "destination": "/school-life/stories", "type": 301 },
+      { "source": "/student-life/gallery", "destination": "/school-life/gallery", "type": 301 },
+      { "source": "/student-life/uniform", "destination": "/school-life/uniform", "type": 301 },
+      { "source": "/student-life/vegetarian-food", "destination": "/school-life/vegetarian-food", "type": 301 },
+      { "source": "/join", "destination": "/admissions", "type": 301 },
+      { "source": "/join/why-srss", "destination": "/admissions", "type": 301 },
+      { "source": "/join/admissions", "destination": "/admissions", "type": 301 },
+      { "source": "/join/how-to-apply", "destination": "/admissions", "type": 301 },
+      { "source": "/join/book-a-visit", "destination": "/admissions", "type": 301 },
+      { "source": "/join/admissions-faq", "destination": "/admissions/faq", "type": 301 },
+      { "source": "/join/fees", "destination": "/admissions/fees", "type": 301 },
+      { "source": "/join/fees/policy", "destination": "/admissions/fees/policy", "type": 301 },
+      { "source": "/join/fees/sponsorship", "destination": "/admissions/sponsorship", "type": 301 },
+      { "source": "/join/parent-partnership", "destination": "/admissions/parent-partnership", "type": 301 },
+      { "source": "/join/get-involved", "destination": "/community/get-involved", "type": 301 },
+      { "source": "/join/alumni", "destination": "/community/get-involved", "type": 301 },
+      { "source": "/join/volunteer", "destination": "/community/get-involved", "type": 301 },
+      { "source": "/join/support-srss", "destination": "/community/get-involved", "type": 301 },
+      { "source": "/join/parents-community", "destination": "/community/get-involved", "type": 301 },
+      { "source": "/resources/calendar", "destination": "/news", "type": 301 },
+      { "source": "/resources/news", "destination": "/news", "type": 301 },
+      { "source": "/resources/notices", "destination": "/announcements", "type": 301 },
+      { "source": "/resources/downloads", "destination": "/resources", "type": 301 },
+      { "source": "/resources/policies", "destination": "/resources", "type": 301 },
+      { "source": "/resources/faq", "destination": "/admissions/faq", "type": 301 },
+      { "source": "/faq", "destination": "/admissions/faq", "type": 301 },
+      { "source": "/resources/contact", "destination": "/contact", "type": 301 },
+      { "source": "/resources/prayer-pledge-anthem", "destination": "/school-life/prayer-pledge-anthem", "type": 301 },
+      { "source": "/resources/year-1-orientation-2027", "destination": "/admissions/year-1-orientation-2027", "type": 301 },
+      { "source": "/legal/privacy-policy", "destination": "/legal/privacy", "type": 301 },
+      { "source": "/legal/terms-of-use", "destination": "/legal/terms", "type": 301 },
+      { "source": "/legal/intellectual-property", "destination": "/legal/acceptable-use", "type": 301 },
+      { "source": "/legal/child-protection", "destination": "/legal/child-safeguarding", "type": 301 },
+      { "source": "/sign-in", "destination": "/login", "type": 301 }
     ]
   },
   "firestore": {

@@ -1,57 +1,112 @@
-// Public site navigation — Website Architecture v2.0 (user decision, 13 Oct 2026).
-// About SRSS · Learning · Student Life · Join SRSS · Resources · Sign In, plus search and the
-// Admissions & Visits action. The label goes to the landing page; the chevron opens the menu.
-// Every href is a canonical path from src/data/siteMap.js.
+// Public site navigation — Website Architecture v3.0 (visitor-first sitemap).
+// About · Learning · School Life · Admissions · Community · Contact, plus search, Book a Visit, and Sign In.
+// Every href is a canonical path from src/data/siteMap.js, opening a real, purposeful page.
 export const siteNav = [
   {
-    label: "About SRSS",
+    label: "About",
     href: "/about",
-    intro: "Who we are, what we believe and the people behind every child’s journey.",
+    intro: "Who we are, our philosophy, heritage, and the people behind every child’s journey.",
     groups: [
-      { title: "Our School", links: [["Our Story", "/about/our-story"], ["School Profile", "/about/school-profile"], ["Campus", "/about/campus"]] },
-      { title: "Our Philosophy", links: [["Our Vision & Mission", "/about/vision-mission"], ["Human Excellence", "/about/human-excellence"], ["The Sathya Sai Educare Philosophy", "/about/sathya-sai-education"]] },
-      { title: "Our Community", links: [["Our Leadership", "/about/leadership-governance"], ["Our Educators", "/about/our-educators"], ["Our People", "/about/our-people"], ["Community Voices", "/about/voices"]] },
-      { title: "Discover More", links: [["Why SRSS?", "/about/why-srss"], ["Our Commitment", "/about/our-commitment"], ["Pure Life Society", "/about/pure-life-society"], ["Silver Jubilee", "/about/silver-jubilee"]] },
+      {
+        title: "About SRSS",
+        links: [
+          ["Our Story", "/about/our-story"],
+          ["Vision, Mission & Inspiration", "/about/vision-mission"],
+          ["Sai Educare & Human Excellence", "/about/sai-educare"],
+          ["Leadership, Educators & Governance", "/about/people"],
+          ["Community Voices", "/about/voices"],
+        ],
+      },
     ],
   },
   {
     label: "Learning",
     href: "/learning",
-    intro: "How our beliefs become teaching: Malaysia’s national curriculum with Sathya Sai Educare at its heart.",
+    intro: "Malaysia’s national curriculum united with Sathya Sai Educare, languages, ICT and whole-child enrichment.",
     groups: [
-      { title: "Learning Foundations", links: [["Curriculum", "/learning/curriculum"], ["Learning Journey", "/learning/learning-journey"]] },
-      { title: "Our Programmes", links: [["Human Values", "/learning/human-values"], ["Enrichment", "/learning/enrichment"], ["Learning Environment", "/learning/learning-environment"]] },
-      { title: "Supporting Every Child", links: [["Learning Support", "/learning/learning-support"], ["Reading & Library", "/learning/reading-library"]] },
+      {
+        title: "Learning at SRSS",
+        links: [
+          ["Curriculum & School Hours", "/learning"],
+          ["Values & Methodologies", "/learning/methodologies"],
+          ["SRSS Specials (SSEHV, Languages & ICT)", "/learning/srss-specials"],
+          ["Sports, Enrichment & Support", "/learning/co-curricular"],
+        ],
+      },
     ],
   },
   {
-    label: "Student Life",
-    href: "/student-life",
-    intro: "What children experience at SRSS: friendship, talent, service and celebration.",
+    label: "School Life",
+    href: "/school-life",
+    intro: "Everyday life at SRSS: campus spaces, morning assembly, uniform, vegetarian food and school moments.",
     groups: [
-      { title: "The school day", links: [["Before the First Bell", "/student-life/before-the-first-bell"], ["What We Wear at SRSS", "/student-life/what-we-wear"], ["How We Dine at SRSS", "/student-life/how-we-dine"]] },
-      { title: "Experiences", links: [["Sports", "/student-life/sports"], ["Arts & Culture", "/student-life/arts-culture"], ["Service", "/student-life/service"], ["Student Leadership", "/student-life/leadership"]] },
-      { title: "Explore", links: [["Events", "/student-life/events"], ["Facilities at SRSS", "/student-life/facilities"], ["Step inside SRSS.", "/student-life/step-inside"]] },
+      {
+        title: "The school day",
+        links: [
+          ["Before the First Bell", "/school-life/before-the-first-bell"],
+          ["What We Wear at SRSS", "/school-life/what-we-wear"],
+          ["How We Dine at SRSS", "/school-life/how-we-dine"],
+        ],
+      },
+      {
+        title: "Experiences",
+        links: [
+          ["Sports", "/school-life/sports"],
+          ["Arts & Culture", "/school-life/arts-culture"],
+          ["Service", "/school-life/service"],
+          ["Student Leadership", "/school-life/leadership"],
+        ],
+      },
+      {
+        title: "Spaces & moments",
+        links: [
+          ["Campus & Learning Spaces", "/school-life/campus"],
+          ["Facilities at SRSS", "/school-life/facilities"],
+          ["Step inside SRSS.", "/school-life/step-inside"],
+          ["Events", "/school-life/events"],
+        ],
+      },
     ],
   },
   {
-    label: "Join SRSS",
-    href: "/join",
-    intro: "Choosing a school for your child, reconnecting as an alumnus or offering your time — there is a place for you.",
+    label: "Admissions",
+    href: "/admissions",
+    intro: "Why families choose SRSS, how admission works, transparent fees, sponsorship and helpful answers.",
     groups: [
-      { title: "Admissions", href: "/join/admissions", links: [["Why SRSS?", "/about/why-srss"], ["How to Apply", "/join/how-to-apply"], ["Fees", "/join/fees"], ["Sponsorship & Assistance", "/join/fees/sponsorship"], ["Parent–School Partnership", "/join/parent-partnership"], ["Book a Visit", "/join/book-a-visit"], ["Admissions FAQs", "/join/admissions-faq"]] },
-      { title: "Get Involved", href: "/join/get-involved", links: [["Alumni", "/join/alumni"], ["Volunteer", "/join/volunteer"], ["Support SRSS", "/join/support-srss"], ["Parents & Community", "/join/parents-community"]] },
+      {
+        title: "Joining SRSS",
+        links: [
+          ["Why SRSS & How to Apply", "/admissions"],
+          ["School Fees & Calculator", "/admissions/fees"],
+          ["Sponsorship & Not-for-Profit", "/admissions/sponsorship"],
+          ["Parent Partnership & Orientation", "/admissions/parent-partnership"],
+          ["Frequently Asked Questions", "/admissions/faq"],
+        ],
+      },
     ],
   },
   {
-    label: "Resources",
-    href: "/resources",
-    intro: "Everything you need, in one place.",
+    label: "Community",
+    href: "/community",
+    intro: "School news, official announcements, calendar dates, our Silver Jubilee and ways to get involved.",
     groups: [
-      { title: "Information", links: [["Calendar", "/resources/calendar"], ["News & Updates", "/resources/news"], ["Announcements", "/announcements"]] },
-      { title: "Documents", links: [["Downloads", "/resources/downloads"], ["Policies", "/resources/policies"]] },
-      { title: "Assistance", links: [["FAQs", "/resources/faq"], ["Contact", "/resources/contact"]] },
+      {
+        title: "Stay Connected",
+        links: [
+          ["News, Notices & Calendar", "/news"],
+          ["SRSS25 Silver Jubilee", "/srss25"],
+          ["Alumni, Volunteers & Support", "/community/get-involved"],
+          ["Family Guides & Policies", "/resources"],
+        ],
+      },
     ],
+  },
+  {
+    label: "Contact",
+    href: "/contact",
+    direct: true,
+    intro: "Address, directions, office hours and how to reach Sekolah Rendah Sathya Sai.",
+    groups: [],
   },
 ];
 

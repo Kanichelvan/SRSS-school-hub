@@ -42,7 +42,7 @@ export function AnnouncementsPage({ notices, loaded = true }) {
         <p>{item.summary || item.body}</p>
         {item.action?.href && <a className="text-link" href={item.action.href}>{item.action.label} <ArrowRight size={14} aria-hidden="true" /></a>}
       </li>)}</ul> : <p className="announcement-empty">{items.length ? "No announcements in this category right now." : "There are no public announcements right now. School news is on the News & Updates page."}</p>}
-      <a className="text-link" href="/resources/news">News &amp; Updates <ArrowRight size={14} aria-hidden="true" /></a>
+      <a className="text-link" href="/news">News, Notices &amp; Calendar <ArrowRight size={14} aria-hidden="true" /></a>
     </section>
   </main>;
 }

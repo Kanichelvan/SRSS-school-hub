@@ -196,8 +196,8 @@ function Pack({ role }) {
               <article>
                 <h3>Privacy and safeguarding</h3>
                 <p>
-                  Safeguarding: Mr Ravi Balan, designated safeguarding lead.
-                  Privacy: Ms Vasanthi, data protection officer. Use the formal
+                  Safeguarding: Ms Vasanthi Devi Subramaniam, Designated Safeguarding Lead (srss.vasanthi@ssiomya.com), supported by Deputy DSL Mr Ravi Balan (+60 16-290 3300, ravi.srss@ssiomya.com).
+                  Privacy: Ms Vasanthi Devi Subramaniam, Data Protection Officer (srss.vasanthi@ssiomya.com), supported by Deputy DPO Ms Yahnusha Sri Anbarasan (srss.yahnusha@ssiomya.com). Use the formal
                   school reporting routes for concerns.
                 </p>
                 <a href="/legal/child-safeguarding">

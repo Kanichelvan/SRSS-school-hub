@@ -33,7 +33,7 @@ describe("the published fee tables", () => {
     const text = feesAnswer.paragraphs.join(" ");
     for (const figure of ["RM385", "RM4,235", "RM70", "RM455", "Pure Life Society", "B40", "SSIOM"]) assert.ok(text.includes(figure), figure);
     for (const removed of ["20%", "35%", "45%", "sibling discount"]) assert.ok(!text.toLowerCase().includes(removed), removed);
-    assert.equal(feesAnswer.link[1], "/join/fees/policy");
+    assert.equal(feesAnswer.link[1], "/admissions/fees/policy");
   });
 });
 

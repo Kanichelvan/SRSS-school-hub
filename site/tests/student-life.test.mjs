@@ -7,7 +7,7 @@ import { CANTEEN_PHOTO, STEP_INSIDE_PHOTOS, PHOTOS, STUDENT_LIFE_TABS, WEEKLY_ME
 import { FORM } from "../functions/forms-registry.js";
 
 const panels = readFileSync(new URL("../src/pages/StudentLifePanels.jsx", import.meta.url), "utf8");
-const tabs = childrenOf("/student-life").filter((entry) => entry.tab && !entry.alias);
+const tabs = childrenOf("/school-life").filter((entry) => entry.tab && !entry.alias);
 const publicFile = (path) => new URL(`../public${path}`, import.meta.url);
 
 describe("Student Life tabs", () => {
@@ -22,8 +22,12 @@ describe("Student Life tabs", () => {
     }
   });
   test("earlier addresses for stories, achievements and the gallery open Step inside SRSS.", () => {
-    for (const path of ["/student-life/stories", "/student-life/achievements", "/student-life/gallery"]) assert.equal(resolvePath(path).entry.tab, "step-inside", path);
-    assert.equal(resolvePath("/student-life/achievements").entry.category, "Achievements");
+    for (const path of ["/school-life/stories", "/school-life/achievements", "/school-life/gallery"]) assert.equal(resolvePath(path).entry.tab, "step-inside", path);
+    assert.equal(resolvePath("/school-life/achievements").entry.category, "Achievements");
+    for (const path of ["/student-life/stories", "/student-life/achievements", "/student-life/gallery"]) {
+      const { redirect } = resolvePath(path);
+      assert.equal(resolvePath(redirect).entry.tab, "step-inside", path);
+    }
   });
   test("every photograph exists in each listed size and has alternative text", () => {
     for (const photo of [...Object.values(PHOTOS), CANTEEN_PHOTO]) {

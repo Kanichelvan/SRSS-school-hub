@@ -21,6 +21,7 @@ import { Tent } from "@phosphor-icons/react/dist/csr/Tent";
 import { Trophy } from "@phosphor-icons/react/dist/csr/Trophy";
 import { Users } from "@phosphor-icons/react/dist/csr/Users";
 import { Closing, PageHero, PageSection } from "./SitePages.jsx";
+import { Transparency } from "./FeesPages.jsx";
 import { FOOD, PURE_LIFE, SPONSORSHIP } from "../data/familyPolicies.js";
 import "./fees.css";
 import "./family.css";
@@ -84,7 +85,7 @@ export function FoodPolicyPage() {
     </PageSection>
     <Closing title="Questions about food at school?">
       <a className="primary-button" href={mailto("Vegetarian food question")}>Contact the school office</a>
-      <a className="text-button" href="/join/parent-partnership">Our partnership with families</a>
+      <a className="text-button" href="/admissions/parent-partnership">Our partnership with families</a>
     </Closing>
   </main>;
 }
@@ -166,9 +167,19 @@ export function SponsorshipPage() {
     <PageSection id="dignity" eyebrow="Equal participation" title="Every child takes part as an equal.">
       <p className="fees-prose">The school is committed to preserving the dignity, equal participation and educational opportunities of every student.</p>
     </PageSection>
+    <PageSection id="not-for-profit" eyebrow="Not-for-profit stewardship" title="Education rooted in service, sustained by generosity." tone="ivory">
+      <div className="fees-prose">
+        <p>SRSS is operated by <strong>Sekolah Rendah Sathya Berhad</strong>, a not-for-profit company limited by guarantee. Unlike a conventional privately owned business, the school’s purpose is never to generate profits for private shareholders—all tuition, donations and surpluses are applied directly towards educating children and sustaining the school.</p>
+        <p>From 2002 through 2024, SRSS operated tuition-free through the generosity of SSIOM members, donors, volunteers and the <a href="/about/our-story#pure-life-society">Pure Life Society</a>. Modest tuition fees introduced in 2025 help sustain recurring operating costs while full sponsorship continues for Pure Life Society residential children and eligible B40 families.</p>
+        <p className="fees-pledge">Tuition fees help sustain the school. They do not turn the school into a profit-making enterprise.</p>
+      </div>
+    </PageSection>
+    <PageSection id="transparency" eyebrow="Financial transparency" title="Where the school's income came from in 2025.">
+      <Transparency />
+    </PageSection>
     <Closing title="Fees, payment options and the family calculator.">
-      <a className="primary-button" href="/join/fees">School fees</a>
-      <a className="text-button" href="/about/pure-life-society">The Pure Life Society</a>
+      <a className="primary-button" href="/admissions/fees">School fees &amp; calculator</a>
+      <a className="text-button" href="/about/our-story#pure-life-society">Our Pure Life Society partnership</a>
     </Closing>
   </main>;
 }
@@ -178,7 +189,7 @@ const EXPECTATIONS = [
   ["Reinforce human values at home", "Encourage honesty, kindness, self-discipline, responsibility, respect for others and care for the environment. Help children understand that good character matters as much as academic achievement."],
   ["Lead by example", "Children learn from what adults do. Parents are encouraged to demonstrate respectful speech, patience, integrity and consideration in their interactions with teachers, staff, other parents and children."],
   ["Support learning and attendance", "Ensure that children attend school regularly and punctually, arrive prepared for learning, complete age-appropriate responsibilities and receive sufficient rest and support at home."],
-  ["Respect the school's educational philosophy", <>Support the school's emphasis on character formation, silent sitting, human values education, service, respect for different faiths and cultures, and its <a href="/student-life/vegetarian-food">vegetarian food policy</a>. Participation in the school's values-based educational programme does not require families to adopt a particular religious belief.</>],
+  ["Respect the school's educational philosophy", <>Support the school's emphasis on character formation, silent sitting, human values education, service, respect for different faiths and cultures, and its <a href="/school-life/vegetarian-food">vegetarian food policy</a>. Participation in the school's values-based educational programme does not require families to adopt a particular religious belief.</>],
   ["Encourage simplicity and responsible living", "Help children appreciate gratitude, moderation, cleanliness, environmental responsibility and the dignity of every individual, regardless of background or financial circumstances."],
   ["Maintain respectful communication", "Raise concerns directly and constructively with the appropriate teacher or school administrator. Avoid confrontational behaviour, public criticism of individual children or staff, and the circulation of unverified information."],
   ["Protect the dignity and wellbeing of every child", "Encourage friendship, inclusion and compassion. Support the school's efforts to prevent bullying, discrimination, humiliation and harmful behaviour."],
@@ -198,7 +209,7 @@ const UNDERTAKINGS = [
 export function PartnershipPage() {
   return <main id="main" className="site-page fees-page">
     <PageHero eyebrow="Parent–School Partnership and Shared Values Agreement" title={<>Growing together in <em>Human Excellence.</em></>}
-      actions={<><a className="primary-button" href={form("B16")}>Read and agree</a><a className="text-button" href="#expectations">What we ask of families</a></>}>
+      actions={<><a className="primary-button" href={form("B16")}>Read and agree</a><a className="text-button" href="/admissions/year-1-orientation-2027">Year 1 Orientation 2027</a></>}>
       <p>At Sekolah Rendah Sathya Sai, we believe that education is most effective when the school and family work together.</p>
     </PageHero>
     <PageSection id="values" eyebrow="Five universal human values" title="Academic development and character, given equal importance.">
@@ -220,6 +231,12 @@ export function PartnershipPage() {
         <ul className="family-undertakings">{UNDERTAKINGS.map((item) => <li key={item}><Check size={18} weight="bold" aria-hidden="true" />{item}</li>)}</ul>
       </div>
     </section>
+    <PageSection id="orientation" eyebrow="New Year 1 families" title="Year 1 Orientation 2027." intro="Preparing for Malaysia’s new KP2027 Standard 1 syllabus, Alam dan Manusia, school hours, learning at home and assessment.">
+      <div className="fees-prose">
+        <p>Our printable parent orientation deck walks incoming Standard 1 families through everything to expect in 2027—from morning routines and cohort finishing times to supporting reading and character at home.</p>
+        <p><a className="primary-button" href="/admissions/year-1-orientation-2027">Open Year 1 Orientation 2027</a></p>
+      </div>
+    </PageSection>
     <PageSection id="shared" eyebrow="Our shared commitment" title="A shared responsibility between the family and the school." tone="ivory">
       <div className="fees-prose">
         <p>We understand that the education of a child is a shared responsibility between the family and the school.</p>
@@ -229,8 +246,8 @@ export function PartnershipPage() {
       <p className="page-note">Parents and guardians can record their agreement in the parent hub. <a className="text-link" href={form("B16")}>Read and agree in the parent hub <ArrowRight size={15} /></a></p>
     </PageSection>
     <Closing title="Thinking of joining SRSS?">
-      <a className="primary-button" href="/join/admissions">Admissions</a>
-      <a className="text-button" href="/join/fees">School fees</a>
+      <a className="primary-button" href="/admissions">Admissions</a>
+      <a className="text-button" href="/admissions/fees">School fees</a>
     </Closing>
   </main>;
 }

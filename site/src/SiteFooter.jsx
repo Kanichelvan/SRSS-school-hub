@@ -12,7 +12,7 @@ import { UsersThree } from "@phosphor-icons/react/dist/csr/UsersThree";
 import { SAFEGUARDING_HREF } from "./legal/registry.js";
 import { CookiePreferencesButton } from "./components/CookiePreferences.jsx";
 
-const MAP_HREF = "https://maps.google.com/?q=6+Jalan+Puchong+Taman+Tan+Yew+Lai+58200+Kuala+Lumpur";
+const MAP_HREF = "https://www.google.com/maps/search/?api=1&query=3MG7%2B42+Kuala+Lumpur,+Federal+Territory+of+Kuala+Lumpur";
 const PHONE = ["+60 12-600 1926", "tel:+60126001926"];
 const EMAIL = "saischoolpuchong@gmail.com";
 
@@ -77,9 +77,9 @@ export function SiteFooter({ onVisit }) {
           </div>
           <p><strong>Sekolah Rendah Sathya Sai</strong> is a human value-based primary school dedicated to nurturing academic excellence, character, and compassionate leadership. Guided by the philosophy of Sathya Sai Educare, we inspire every child to discover the human values of Truth, Right Conduct, Peace, Love, and Nonviolence, empowering them to become confident learners and responsible global citizens.</p>
           {narrow && <div className="site-footer-quick" aria-label="Contact the school">
-            <a href={PHONE[1]}><Phone size={18} aria-hidden="true" />Call School</a>
-            <a href={`mailto:${EMAIL}`}><EnvelopeSimple size={18} aria-hidden="true" />Email Us</a>
-            <a href={MAP_HREF} target="_blank" rel="noreferrer"><NavigationArrow size={18} aria-hidden="true" />Get Directions</a>
+            <a href="tel:+60126001926" aria-label="Call Sekolah Rendah Sathya Sai on +60 12-600 1926"><Phone size={18} aria-hidden="true" />Call School</a>
+            <a href="mailto:saischoolpuchong@gmail.com" aria-label="Email Sekolah Rendah Sathya Sai at saischoolpuchong@gmail.com"><EnvelopeSimple size={18} aria-hidden="true" />Email Us</a>
+            <a href={MAP_HREF} target="_blank" rel="noopener noreferrer" aria-label="Get directions to SRSS (3MG7+42 Kuala Lumpur)"><NavigationArrow size={18} aria-hidden="true" />Get Directions</a>
           </div>}
         </div>
 

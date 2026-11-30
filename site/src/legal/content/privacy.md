@@ -30,7 +30,7 @@ For purposes of this Privacy Policy, the precise statutory and contractual respo
 
 SRSS manages the day-to-day educational and administrative use of personal information through its Principal and authorised school personnel.
 
-The Principal serves as the designated operational contact for Platform-related privacy matters. The School has appointed its Senior Assistant for Student Affairs as Data Protection Officer, supported by a Deputy Data Protection Officer (the School Data Teacher). The Data Protection Officer handles day-to-day data protection matters under the Principal’s supervision.
+The Principal serves as the designated operational contact for Platform-related privacy matters. The School has appointed its Senior Assistant for Student Affairs (Ms Vasanthi Devi Subramaniam) as Data Protection Officer, supported by a Deputy Data Protection Officer (Ms Yahnusha Sri Anbarasan, Teacher). The Data Protection Officer handles day-to-day data protection matters under the Principal’s supervision.
 
 Where applicable law requires the appointment of a Data Protection Officer to be notified to or registered with the Personal Data Protection Commissioner, the responsible entity shall do so.
 
@@ -420,7 +420,7 @@ The latest effective date and revision date will be displayed on this page.
 :::contact 21. Privacy Enquiries and Complaints
 Individuals with questions or concerns about the handling of personal information may contact the School.
 
-- **Data Protection Officer:** Ms Vasanthi, Senior Assistant for Student Affairs — vasanthi.srss@ssiomya.com.
-- **Deputy Data Protection Officer:** the School Data Teacher.
+- **Data Protection Officer:** Ms Vasanthi Devi Subramaniam, Senior Assistant for Student Affairs — srss.vasanthi@ssiomya.com.
+- **Deputy Data Protection Officer:** Ms Yahnusha Sri Anbarasan, Teacher — srss.yahnusha@ssiomya.com.
 - **Regulator:** individuals may also exercise any applicable right to lodge a complaint with the relevant Malaysian regulatory authority.
 :::
