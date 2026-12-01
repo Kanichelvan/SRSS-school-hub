@@ -26,6 +26,9 @@ export const hubRoutes = [
   { path: "/hub/admin/onboarding", hub: "admin", group: "People", label: "Welcome check-ins", module: "accessAdministration", google: [], screen: "onboardingOffice" },
   { path: "/hub/teacher/development", hub: "teacher", label: "My development", module: "teacherDevelopment", google: [], screen: "teacherDevelopment" },
   { path: "/hub/admin/development", hub: "admin", group: "People", label: "Teacher development", module: "teacherDevelopment", google: [], screen: "teacherDevelopment", publisherOnlyDevelopment: true },
+  { path: "/hub/admin/letters", hub: "admin", group: "Content & communication", label: "Official documents", module: "officialDocuments", google: [], screen: "officialDocuments" },
+  { path: "/hub/teacher/letters", hub: "teacher", label: "Official documents", module: "officialDocuments", google: [], screen: "officialDocuments" },
+  { path: "/hub/letters/print/:id", hub: "shared", label: "Print official document", module: "officialDocuments", google: [], screen: "officialDocumentPrint", hidden: true },
   // Shared — Dashboard | Announcements | Calendar | Messages | Forms & Actions | Search
   { path: "/hub/announcements", hub: "shared", label: "Announcements", module: "announcements", google: ["Gmail", "Groups"], screen: "announcements" },
   { path: "/hub/announcements/:id", hub: "shared", label: "Notice", module: "announcements", google: [], screen: "noticeDetail", hidden: true },
@@ -37,9 +40,9 @@ export const hubRoutes = [
   { path: "/hub/requests/new/:formId", hub: "shared", label: "New request", module: "forms", google: [], screen: "startRequest", hidden: true },
   { path: "/hub/requests/:caseId", hub: "shared", label: "My request", module: "forms", google: [], screen: "requestView", hidden: true },
   { path: "/hub/notifications", hub: "shared", label: "Notifications", module: "notifications", google: [], screen: "notifications" },
-  { path: "/hub/search", hub: "shared", label: "Search", module: "search", google: [] },
+  { path: "/hub/search", hub: "shared", label: "Search", module: "search", google: [], screen: "hubSearch" },
   { path: "/hub/profile", hub: "shared", label: "Profile", module: "profile", google: [], screen: "profile", hidden: true },
-  { path: "/hub/help", hub: "shared", label: "Help", module: "dashboard", google: [], hidden: true },
+  { path: "/hub/help", hub: "shared", label: "Help", module: "dashboard", google: [], screen: "hubHelp", hidden: true },
   { path: "/hub/students/:studentId", hub: "shared", label: "Student profile", module: "students", google: ["Drive"], screen: "student360", hidden: true },
 
   {path:"/hub/admin/academic-reports",hub:"admin",group:"School operations",label:"Report cards",module:"reportCards",google:[],screen:"academicRecords"},
@@ -56,12 +59,13 @@ export const hubRoutes = [
   { path: "/hub/teacher/announcements/:id", hub: "teacher", label: "Class notice", module: "announcements", google: [], screen: "teacherNoticeManage", hidden: true },
   { path: "/hub/teacher/announcements/:id/edit", hub: "teacher", label: "Edit class notice", module: "announcements", google: [], screen: "teacherNoticeEditor", hidden: true },
   { path: "/hub/teacher/portfolios", hub: "teacher", label: "Portfolio entries", module: "portfolio", google: ["Drive", "Classroom"], screen: "teacherPortfolio" },
+  { path: "/hub/teacher/values", hub: "teacher", label: "Human Values", module: "humanExcellence", google: [], screen: "humanValues" },
   { path: "/hub/teacher/events", hub: "teacher", label: "Class events", module: "calendar", google: ["Calendar"], screen: "teacherEvents" },
   { path: "/hub/teacher/students", hub: "teacher", label: "Students", module: "students", google: [], screen: "studentRegister" },
   { path: "/hub/teacher/teaching", hub: "teacher", label: "Teaching", module: "teaching", google: ["Classroom", "Docs", "Slides", "Drive"], screen: "planning" },
   { path: "/hub/teacher/assessments", hub: "teacher", label: "Assessments", module: "assessments", google: ["Sheets"], screen: "academicRecords" },
-  { path: "/hub/teacher/parents", hub: "teacher", label: "Parents", module: "meetings", google: ["Meet", "Gmail", "Calendar"] },
-  { path: "/hub/teacher/resources", hub: "teacher", label: "Resources", module: "documents", google: ["Drive"] },
+  { path: "/hub/teacher/parents", hub: "teacher", label: "Parents & meetings", module: "meetings", google: ["Meet", "Gmail", "Calendar"], screen: "teacherMeetings" },
+  { path: "/hub/teacher/resources", hub: "teacher", label: "Resources", module: "documents", google: ["Drive"], screen: "teacherResources" },
 
   {path:"/hub/parent/applications",hub:"parent",label:"Admissions applications",module:"familyAdmissions",google:[],screen:"familyApplications"},
   // Parent — My Children | Consent | Attendance | Portfolio (+ shared Announcements and Calendar)
@@ -74,7 +78,7 @@ export const hubRoutes = [
   { path: "/hub/parent/tasks", hub: "parent", label: "Tasks", module: "teaching", google: ["Classroom"] },
   { path: "/hub/parent/reports", hub: "parent", label: "Reports", module: "reportCards", google: [], screen: "academicRecords" },
   { path: "/hub/parent/fees", hub: "parent", label: "Fee information", module: "fees", google: [], screen: "familyFees" },
-  { path: "/hub/parent/meetings", hub: "parent", label: "Meetings", module: "meetings", google: ["Meet", "Calendar"] },
+  { path: "/hub/parent/meetings", hub: "parent", label: "Meetings", module: "meetings", google: ["Meet", "Calendar"], screen: "parentMeetings" },
 
   // Student — Today | My Class | My Portfolio | My Achievements | Notices | Calendar (deliberately small)
   { path: "/hub/student", hub: "student", label: "Today", module: "dashboard", google: ["Classroom"], screen: "studentDashboard", index: true },
@@ -119,7 +123,7 @@ export const hubRoutes = [
   { path: "/hub/consent/print/:studentId?", hub: "admin", label: "Printable consent form", module: "consent", google: [], screen: "consentPrint", hidden: true },
   { path: "/hub/admin/assessments", hub: "admin", group: "School operations", label: "Assessments", module: "assessments", google: ["Sheets"], screen: "academicRecords" },
   { path: "/hub/admin/fees", hub: "admin", group: "School operations", label: "Fee information", module: "fees", google: [], screen: "feesOffice" },
-  { path: "/hub/admin/assets", hub: "admin", group: "School operations", label: "Assets", module: "assets", google: ["Drive"] },
+  { path: "/hub/admin/assets", hub: "admin", group: "School operations", label: "Assets", module: "assets", google: ["Drive"], screen: "assetsManager" },
   { path: "/hub/admin/reports", hub: "admin", group: "School operations", label: "Reports", module: "reports", google: ["Sheets"], screen: "communityReports" },
   { path: "/hub/admin/engagement/challenges", hub: "admin", group: "Engagement", label: "Challenges", module: "engagement", google: ["Drive", "Docs"], screen: "challengeCms", editorOnly: true },
   { path: "/hub/admin/engagement/releases", hub: "admin", group: "Engagement", label: "Release calendar", module: "engagement", google: [], screen: "questReleases", editorOnly: true },

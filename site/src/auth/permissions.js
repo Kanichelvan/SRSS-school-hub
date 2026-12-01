@@ -1,3 +1,5 @@
+import { DOCUMENT_ISSUERS, DOCUMENT_TEACHERS } from "../../functions/shared/official-documents.js";
+
 // SRSS Digital Hub permission model — single source of truth for hub roles, modules and access levels.
 // Sources: "SRSS Full Permission Matrix" (original nine role columns) and the "SRSS Digital Hub PRD"
 // (user groups §6, authorisation model §44, priority matrix). Where the two differ, the PRD wins and the
@@ -50,6 +52,7 @@ export const assignableRoles = (roles, claims) => (isSuperAdmin(roles, claims) ?
 // Modules, with the release phase from the PRD's revised priority matrix (1 = Jubilee launch).
 export const MODULES = {
   dashboard: { label: "Dashboard", phase: 1 },
+  officialDocuments: { label: "Official documents", phase: 1 },
   announcements: { label: "Announcements", phase: 1 },
   calendar: { label: "Calendar & events", phase: 1 },
   messages: { label: "Messages", phase: 1 },
@@ -109,6 +112,11 @@ const MATRIX = {
   calendar: { ...everyone("V relevant"), schoolAdmin: "U", leadership: "A" },
   // PRD DASH-002: admins and teachers publish targeted announcements (matrix had admin draft / leadership approve).
   announcements: { ...everyone("V relevant"), teacher: "A class", classTeacher: "A class", specialistTeacher: "A class", schoolAdmin: "A", leadership: "A" },
+  officialDocuments: {
+    ...Object.fromEntries(DOCUMENT_ISSUERS.map((role) => [role, "C/U/A"])),
+    ...Object.fromEntries(DOCUMENT_TEACHERS.map((role) => [role, "C/U own"])),
+    financeOfficer: "C/U/A own",
+  },
   messages: { ...staffOnly("C/U own"), parent: "C/U own" },
   forms: { ...everyone("C/U own"), schoolAdmin: "A", privacySteward: "A" },
   // Each person sees the queues their roles hold (functions/forms-registry.js HANDLER_ROLES); restricted cases only their own PIC roles.

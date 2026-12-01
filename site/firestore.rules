@@ -811,6 +811,9 @@ service cloud.firestore {
     }
 
     // ===================== GOVERNANCE =====================
+    // Official document drafts, issued snapshots and reference counters are callable-only.
+    match /officialDocuments/{id} { allow read, write: if false; }
+    match /officialDocumentCounters/{id} { allow read, write: if false; }
     match /documents/{id} {
       allow read: if resource.data.classification == 'public'
         || (resource.data.classification in ['internal', 'confidential'] && (isAdmin() || (signedIn() && audienceMatches())))

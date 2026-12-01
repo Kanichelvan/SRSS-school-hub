@@ -38,7 +38,18 @@ const SignIn = lazyNamed(() => import("./SignIn"), "SignIn");
 const community = () => import("./screens/community");
 const forms = () => import("./screens/forms");
 const fees = () => import("./screens/fees");
+const officialDocuments = () => import("./screens/officialDocuments");
+const staffTeacherExtra = () => import("./screens/staffTeacherExtra");
 const SCREENS = {
+  humanValues: lazyNamed(staffTeacherExtra, "HumanValuesObservations"),
+  teacherMeetings: lazyNamed(staffTeacherExtra, "TeacherMeetings"),
+  parentMeetings: lazyNamed(staffTeacherExtra, "ParentMeetings"),
+  teacherResources: lazyNamed(staffTeacherExtra, "TeacherResources"),
+  assetsManager: lazyNamed(staffTeacherExtra, "AssetsManager"),
+  hubSearch: lazyNamed(staffTeacherExtra, "HubSearch"),
+  hubHelp: lazyNamed(staffTeacherExtra, "HubHelp"),
+  officialDocuments: lazyNamed(officialDocuments, "OfficialDocuments"),
+  officialDocumentPrint: lazyNamed(officialDocuments, "OfficialDocumentPrint"),
   schoolOperations: lazyNamed(() => import("./screens/schoolOperations"), "SchoolOperations"),
   dataImport: lazyNamed(() => import("./screens/dataImport"), "DataImport"),
   familyFees: lazyNamed(fees, "FamilyFees"), feesOffice: lazyNamed(fees, "FeesOffice"),
@@ -191,7 +202,7 @@ export function HubApp() {
 export function HubFooter() {
   return <footer className="hub-footer">
     <div><strong>Sekolah Rendah Sathya Sai</strong><span>6, Jalan Puchong, Taman Tan Yew Lai, 58200 Kuala Lumpur · <a href="tel:+60126001926">+60 12-600 1926</a> · <a href="mailto:saischoolpuchong@gmail.com">saischoolpuchong@gmail.com</a></span></div>
-    <nav aria-label="Hub footer"><a href="/">School website</a><a href="/resources/faq">FAQ</a><a href="/resources/contact">Contact the school</a><a href="/legal/privacy">Privacy Policy</a><a href="/legal/terms">Terms of Use</a><a href="/legal/child-safeguarding#s-4">Child Safeguarding</a><a href="/legal">All Policies →</a></nav>
+    <nav aria-label="Hub footer"><a href="/">School website</a><a href="/admissions/faq">FAQ</a><a href="/contact">Contact the school</a><a href="/legal/privacy">Privacy Policy</a><a href="/legal/terms">Terms of Use</a><a href="/legal/child-safeguarding#s-4">Child Safeguarding</a><a href="/legal">All Policies →</a></nav>
     <CookiePreferencesButton />
     <small>© {new Date().getFullYear()} Sekolah Rendah Sathya Sai. All rights reserved. · SRSS Digital Hub — an SSIOM Digital Initiative. Platform software © SSIOM.</small>
   </footer>;

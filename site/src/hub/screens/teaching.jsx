@@ -83,7 +83,7 @@ export function ClassDashboard() {
   const teaches = subjectsFor({ ...data, homeroom: [] }, classId).map((subject) => subject.name);
   return <>
     <PageHeader kicker={`Standard ${data.cls.standard}${data.cls.room ? ` · ${data.cls.room}` : ""}`} title={data.cls.name}
-      actions={<><Link className="hub-button" to={`/hub/teacher/attendance/${classId}`}>{state === "submitted" ? "Review attendance" : "Take attendance"}</Link><Link className="hub-button hub-button-quiet" to={`/hub/teacher/portfolios?class=${classId}&new=1`}>New portfolio entry</Link><Link className="hub-button hub-button-quiet" to={`/hub/teacher/announcements/new?class=${classId}`}>New notice</Link></>}>
+      actions={<><Link className="hub-button" to={`/hub/teacher/attendance/${classId}`}>{state === "submitted" ? "Review attendance" : "Take attendance"}</Link><Link className="hub-button hub-button-quiet" to={`/hub/teacher/values?class=${classId}`}>Human Values</Link><Link className="hub-button hub-button-quiet" to={`/hub/teacher/portfolios?class=${classId}&new=1`}>New portfolio entry</Link><Link className="hub-button hub-button-quiet" to={`/hub/teacher/announcements/new?class=${classId}`}>New notice</Link></>}>
       {data.homeroom.includes(classId) ? "You are the class teacher." : teaches.length ? `You teach ${teaches.join(", ")} here.` : null}
     </PageHeader>
     <div className="hub-stats">

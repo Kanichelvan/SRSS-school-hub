@@ -14,7 +14,7 @@ import { AuditLine, RecordManager, saveErrorMessage, slug } from "../manage";
 import { ErrorNote, Loading, PageHeader, Section, StatusBadge, formatDate } from "../ui";
 import { classOptions, schoolLookups, yearOptions } from "./setup";
 import { profilePatch } from "../logic/schoolProfile";
-import { MAX_SIGNATORIES, removeSignatory } from "../../../functions/shared/fields.js";
+import { officialDocumentSignatories } from "../../../functions/shared/official-documents.js";
 
 // ---------- Roles & permissions ----------
 const ACTION_NAMES = { V: "View", C: "Create", U: "Edit", A: "Approve / publish" };
@@ -75,11 +75,7 @@ export function SchoolInformation({ onSaved }) {
       forget("settings"); setDraft(null); setState({ busy: false, message: "School information saved." }); onSaved?.(); reload();
     } catch (reason) { setState({ busy: false, error: saveErrorMessage(reason) }); }
   }
-  const signatories = values.signatories || [];
-  const setSignatory = (index, key, value) => set("signatories", signatories.map((entry, i) => (i === index ? { ...entry, [key]: value } : entry)));
-  // A saved signatory is retired (letters refer to it by id); one added in this edit and not yet saved is simply dropped.
-  const dropSignatory = (index) => set("signatories", signatories[index].id ? removeSignatory(signatories, signatories[index].id) : signatories.filter((_, i) => i !== index));
-  const shownSignatories = signatories.map((entry, index) => ({ entry, index })).filter(({ entry }) => entry.active !== false);
+  const signatories = officialDocumentSignatories(values);
   const yearTerms = data.terms.filter((term) => term.academicYearId === values.currentAcademicYearId && term.status !== "archived");
   return <form className="hub-form hub-form-wide" onSubmit={save}>
     <AuditLine record={data.settings} people={data.people} />
@@ -102,17 +98,11 @@ export function SchoolInformation({ onSaved }) {
         <label>Best phone number for parents<input type="tel" disabled={!canEdit} maxLength={30} placeholder="+60 12-345 6789" value={values.parentPhone || ""} onChange={(event) => set("parentPhone", event.target.value)} /></label>
         <label>School code<input disabled={!canEdit} maxLength={30} value={values.schoolCode || ""} onChange={(event) => set("schoolCode", event.target.value)} /></label>
       </div>
-      <div className="hub-form-row">
-        <label>Headmistress — name<input disabled={!canEdit} maxLength={120} value={values.headmistress?.name || ""} onChange={(event) => set("headmistress", { ...values.headmistress, name: event.target.value })} /></label>
-        <label>Headmistress — title<input disabled={!canEdit} maxLength={80} placeholder="Headmistress" value={values.headmistress?.title || ""} onChange={(event) => set("headmistress", { ...values.headmistress, title: event.target.value })} /></label>
-      </div>
-      <p className="hub-hint">Other people who sign letters to parents (up to {MAX_SIGNATORIES}).</p>
-      {shownSignatories.map(({ entry, index }) => <div className="hub-form-row" key={entry.id || `new-${index}`}>
-        <label>Name<input disabled={!canEdit} maxLength={120} value={entry.name || ""} onChange={(event) => setSignatory(index, "name", event.target.value)} /></label>
-        <label>Title<input disabled={!canEdit} maxLength={80} value={entry.title || ""} onChange={(event) => setSignatory(index, "title", event.target.value)} /></label>
-        {canEdit && <button type="button" className="hub-button hub-button-quiet hub-button-small" onClick={() => dropSignatory(index)} aria-label={`Remove signatory ${entry.name || index + 1}`}>Remove</button>}
-      </div>)}
-      {canEdit && shownSignatories.length < MAX_SIGNATORIES && <p><button type="button" className="hub-button hub-button-quiet hub-button-small" onClick={() => set("signatories", [...signatories, { id: "", name: "", title: "", active: true }])}>Add signatory</button></p>}
+      <label>Principal’s name<input disabled={!canEdit} maxLength={120} placeholder={signatories[0].name} value={values.headmistress?.name || ""} onChange={(event) => set("headmistress", { ...values.headmistress, name: event.target.value })} /></label>
+      <fieldset className="hub-fieldset">
+        <legend>Official document signatories</legend>
+        <ul>{signatories.map(({ id, name, title }) => <li key={id}>{name} · {title}</li>)}</ul>
+      </fieldset>
     </fieldset>
     {(data.settings.timings || data.settings.curriculum) && <dl className="hub-facts">
       {data.settings.schoolStart && <div><dt>School day</dt><dd>Arrive by {data.settings.arriveBy || "07:35"} · registration {data.settings.schoolStart}{data.settings.week ? ` · ${data.settings.week}` : ""}</dd></div>}

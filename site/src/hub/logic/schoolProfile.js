@@ -1,6 +1,6 @@
 // School profile fields used by parents and by letters: office hours, the phone number for parents, the school
-// code, the Headmistress and the people who sign letters. Pure; the screen is SchoolInformation (screens/system.jsx).
-import { normalisePhone, sanitiseSignatories } from "../../../functions/shared/fields.js";
+// code, the Principal’s details. Pure; the screen is SchoolInformation (screens/system.jsx).
+import { normalisePhone } from "../../../functions/shared/fields.js";
 
 const clean = (value, max) => String(value ?? "").trim().slice(0, max) || null;
 
@@ -15,6 +15,5 @@ export function profilePatch(values) {
     parentPhone: phone ? normalisePhone(phone) : null,
     schoolCode: clean(values.schoolCode, 30),
     headmistress: name || title ? { name: name || "", title: title || "" } : null,
-    signatories: sanitiseSignatories(values.signatories),
   };
 }

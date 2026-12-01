@@ -15,6 +15,8 @@ import { deliveryRevision } from "./connect-model.js";
 import { caseAction as handleCaseAction, openCase, runFormsSchedule as formsSchedule, submitForm as handleSubmitForm, syncSourceStatus } from "./forms-service.js";
 import { ACTIVITY_FORM_IDS, CONTACT_SUBJECT_FORMS, FORM } from "./forms-registry.js";
 
+import { handleOfficialDocuments } from "./official-documents-service.js";
+
 initializeApp();
 setGlobalOptions({ region: "asia-southeast1", maxInstances: 5 });
 const db = getFirestore();
@@ -415,3 +417,5 @@ export const formsFromRegistration = caseFromSource("registrations", (data, befo
 export const auditFormSubmissions = auditWrite("formSubmissions");
 
 export { schoolOperations } from "./operations-service.js";
+
+export const officialDocuments = onCall((request) => handleOfficialDocuments(db, request));
