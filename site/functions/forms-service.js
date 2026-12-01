@@ -91,12 +91,12 @@ export async function openCase(db, { form, caseId, source, submitter, studentId 
   batch.set(ref, record);
   batch.set(ref.collection("activity").doc(), { kind: "submitted", visibility: "external", body: recorded ? "Recorded." : `Received. Reference ${reference}.`, toStatus: initial, actorUid: submitter.uid || null, actorName: submitter.name || "Submitter", channel: "hub", at: now() });
 
-  // Acknowledge the submitter: in the hub for people with an account, by email for everyone else.
+  // Acknowledge the submitter: in the hub for people with an account, and by email whenever an address is known.
   if (submitter.uid) notify(db, batch, [submitter.uid], { title: recorded ? `${form.title}: recorded` : `We've received your ${form.title.toLowerCase()}`, body: `Reference ${reference}. You can follow it in My requests & forms.`, link: requestLink(caseId, restricted) });
-  if (!recorded && submitter.email && !submitter.uid) {
-    mail(db, batch, submitter.email, `We've received your message — ${reference}`, restricted
-      ? `Thank you for contacting Sekolah Rendah Sathya Sai.\n\nWe have received your submission. Your reference number is ${reference}. The responsible person will contact you.`
-      : `Dear ${submitter.name || "Parent / Guardian"},\n\nThank you for contacting Sekolah Rendah Sathya Sai. We have successfully received your ${form.title.toLowerCase()}.\n\nYour reference number: ${reference}\n\nThe right person at school will review it and contact you as soon as possible.\n\nWarm regards,\nSchool Administration`, { caseId, kind: "acknowledgement" });
+  if (!recorded && submitter.email) {
+    mail(db, batch, submitter.email, `We've received your submission — ${reference}`, restricted
+      ? `Thank you for contacting Sekolah Rendah Sathya Sai.\n\nWe have received your submission. Your reference number is ${reference}. The responsible person will contact you.${submitter.uid ? `\n\nTrack your request securely in the hub:\n${SITE}${requestLink(caseId, restricted)}` : ""}`
+      : `Dear ${submitter.name || "Parent / Guardian"},\n\nThank you for contacting Sekolah Rendah Sathya Sai. We have successfully received your ${form.title.toLowerCase()}.\n\nYour reference number: ${reference}\n\nThe right person at school will review it and contact you as soon as possible.${submitter.uid ? `\n\nTrack progress in the SRSS Digital Hub:\n${SITE}${requestLink(caseId, restricted)}` : ""}\n\nWarm regards,\nSchool Administration`, { caseId, kind: "acknowledgement" });
   }
   // Route to the PIC. Consent and operational records only reach the PIC when something needs attention.
   if (!recorded) {
@@ -205,7 +205,11 @@ export async function caseAction(db, request) {
   const batch = db.batch();
   const tellSubmitter = (title, detail) => {
     if (item.submitterUid) notify(db, batch, [item.submitterUid], { title: `${title} — ${item.reference}`, body: item.restricted ? "Open My requests & forms to see it." : detail, link: requestLink(snap.id, item.restricted) });
-    else if (item.submitterEmail) mail(db, batch, item.submitterEmail, `${title} — ${item.reference}`, item.restricted ? `There is an update on your submission ${item.reference}. Please contact the school office.` : `Dear ${item.submitterName || "Parent / Guardian"},\n\n${detail}\n\nReference: ${item.reference}`, { caseId: snap.id, kind: "response" });
+    if (item.submitterEmail) {
+      mail(db, batch, item.submitterEmail, `${title} — ${item.reference}`, item.restricted
+        ? `There is an update on your submission ${item.reference}.${item.submitterUid ? `\n\nSign in to view it securely:\n${SITE}${requestLink(snap.id, item.restricted)}` : " Please contact the school office."}`
+        : `Dear ${item.submitterName || "Parent / Guardian"},\n\n${detail}\n\nReference: ${item.reference}${item.submitterUid ? `\n\nView or reply in the SRSS Digital Hub:\n${SITE}${requestLink(snap.id, item.restricted)}` : ""}`, { caseId: snap.id, kind: "response" });
+    }
   };
   const needText = () => { if (!text) throw new HttpsError("invalid-argument", "Write the message first."); };
   const needHandler = () => { if (!handler) throw new HttpsError("permission-denied", "Only the person in charge of this case can do that."); };
@@ -281,6 +285,18 @@ export async function caseAction(db, request) {
   return { status: update.status || item.status };
 }
 
+// Helper: resolve the staff document linked to a user uid.
+async function findStaffDoc(db, staffUid) {
+  if (!staffUid) return null;
+  const profile = (await db.doc(`users/${staffUid}`).get()).data() || {};
+  if (profile.personType === "staff" && profile.personId) {
+    const snap = await db.doc(`staff/${profile.personId}`).get();
+    if (snap.exists) return snap;
+  }
+  const byUid = await db.collection("staff").where("uid", "==", staffUid).limit(1).get();
+  return byUid.empty ? null : byUid.docs[0];
+}
+
 // An approved change request updates the source record in the same batch, with an audit entry
 // (specification: "Approval of a change request must update the source record transactionally").
 async function applyOutcome(db, batch, item, status, uid) {
@@ -290,13 +306,92 @@ async function applyOutcome(db, batch, item, status, uid) {
   if (item.source?.collection === "staffLeave" && ["approved", "rejected", "cancelled"].includes(status)) batch.update(db.doc(`staffLeave/${item.source.id}`), { status, decidedBy: uid, decidedAt: now(), ...stamp });
   if (item.source?.collection === "contactMessages" && ["completed", "closed"].includes(status)) batch.update(db.doc(`contactMessages/${item.source.id}`), { status: "handled", handledBy: uid, handledAt: now() });
   if (item.source?.collection === "absenceReports" && status === "completed") batch.update(db.doc(`absenceReports/${item.source.id}`), { status: "acknowledged", ...stamp });
-  if (form?.apply === "guardianContact" && status === "approved") {
-    const answers = (await db.doc(`formSubmissions/${item.source.id}`).get()).data()?.answers || {};
+  if (status !== "approved" || !form?.apply || !item.source?.id) return;
+
+  const submission = item.source.collection === "formSubmissions" ? (await db.doc(`formSubmissions/${item.source.id}`).get()).data() || {} : {};
+  const answers = submission.answers || {};
+
+  if (form.apply === "guardianContact") {
     const guardianId = (await db.doc(`users/${item.submitterUid}`).get()).data()?.guardianId;
     if (!guardianId) throw new HttpsError("failed-precondition", "This account isn't linked to a guardian record yet. Link it in Admin › Parents & guardians, then approve again.");
-    const change = Object.fromEntries([["phone", answers.phone], ["address", answers.address]].filter(([, value]) => value));
-    batch.update(db.doc(`guardians/${guardianId}`), { ...change, ...stamp });
-    batch.set(db.collection("auditLogs").doc(), { type: "forms.recordUpdated", collection: "guardians", docId: guardianId, fields: Object.keys(change), reference: item.reference, actorUid: uid, at: now() });
+    const change = Object.fromEntries([["phone", answers.phone], ["address", answers.address], ["email", answers.contactEmail]].filter(([, value]) => value));
+    if (Object.keys(change).length) {
+      batch.update(db.doc(`guardians/${guardianId}`), { ...change, ...stamp });
+      batch.set(db.collection("auditLogs").doc(), { type: "forms.recordUpdated", collection: "guardians", docId: guardianId, fields: Object.keys(change), reference: item.reference, actorUid: uid, at: now() });
+    }
+  } else if (form.apply === "studentInfo") {
+    const studentId = item.studentId || submission.studentId;
+    if (!studentId) return;
+    const change = {};
+    const correction = String(answers.correction || "").trim();
+    if (answers.field === "Name or spelling" && correction && correction.length <= 120) change.name = correction;
+    else if (answers.field === "Date of birth" && /^\d{4}-\d{2}-\d{2}$/.test(correction)) change.dateOfBirth = correction;
+    else if (answers.field === "Address" && correction && correction.length <= 300) change.address = correction;
+    change.lastVerifiedUpdate = { field: answers.field || "Other", correction: correction.slice(0, 500), reference: item.reference, at: malaysiaDate() };
+    batch.update(db.doc(`students/${studentId}`), { ...change, ...stamp });
+    batch.set(db.collection("auditLogs").doc(), { type: "forms.recordUpdated", collection: "students", docId: studentId, fields: Object.keys(change), reference: item.reference, actorUid: uid, at: now() });
+  } else if (form.apply === "emergencyContact") {
+    const studentId = item.studentId || submission.studentId;
+    if (!studentId) return;
+    const studentSnap = await db.doc(`students/${studentId}`).get();
+    if (!studentSnap.exists) return;
+    const existing = Array.isArray(studentSnap.data().emergencyContacts) ? studentSnap.data().emergencyContacts : [];
+    const targetName = String(answers.contactName || "").trim();
+    const withoutTarget = existing.filter((c) => String(c.name || "").trim().toLowerCase() !== targetName.toLowerCase());
+    const nextList = answers.change === "Remove this contact"
+      ? withoutTarget
+      : [...withoutTarget, { name: targetName, relationship: answers.relationship || "", phone: answers.phone || "", canCollect: answers.canCollect === "Yes", updatedOn: malaysiaDate() }];
+    batch.update(studentSnap.ref, { emergencyContacts: nextList, ...stamp });
+    batch.set(db.collection("auditLogs").doc(), { type: "forms.recordUpdated", collection: "students", docId: studentId, fields: ["emergencyContacts"], reference: item.reference, actorUid: uid, at: now() });
+  } else if (form.apply === "meetingRequest") {
+    const studentId = item.studentId || submission.studentId;
+    const studentData = studentId ? (await db.doc(`students/${studentId}`).get()).data() || {} : {};
+    const classData = studentData.currentClassId ? (await db.doc(`classes/${studentData.currentClassId}`).get()).data() || {} : {};
+    const modeMap = { "In person at school": "inPerson", "Online (Google Meet)": "meet", "Phone call": "phone" };
+    const teacherUid = classData.classTeacherUid || uid;
+    const participantUids = [...new Set([item.submitterUid, teacherUid].filter(Boolean))];
+    if (participantUids.length) {
+      batch.set(db.collection("appointments").doc(), {
+        participantUids,
+        studentId: studentId || null,
+        classId: studentData.currentClassId || null,
+        guardianName: item.submitterName || "Parent / Guardian",
+        teacherUid,
+        withWhom: answers.withWhom || "Class teacher",
+        date: malaysiaDate(),
+        time: "",
+        availability: answers.availability || "",
+        mode: modeMap[answers.mode] || "inPerson",
+        locationOrLink: "",
+        agenda: answers.topic || "",
+        notes: `Scheduled from ${item.reference}`,
+        status: "scheduled",
+        sourceCaseId: item.source.id,
+        createdBy: uid,
+        createdAt: now(),
+        ...stamp,
+      });
+    }
+  } else if (form.apply === "teacherProfile") {
+    const staffSnap = await findStaffDoc(db, item.submitterUid);
+    if (!staffSnap) throw new HttpsError("failed-precondition", "This account isn't linked to a staff record yet. Link it in Admin › Staff & teachers, then approve again.");
+    const change = {
+      ...(answers.displayName ? { schoolName: answers.displayName } : {}),
+      ...(answers.position ? { roleTitle: answers.position } : {}),
+      ...(answers.bio ? { bio: answers.bio } : {}),
+      ...(answers.photoLink ? { photoLink: answers.photoLink } : {}),
+      publishProfile: answers.publish === "Hub directory and the public website",
+    };
+    batch.update(staffSnap.ref, { ...change, ...stamp });
+    batch.set(db.collection("auditLogs").doc(), { type: "forms.recordUpdated", collection: "staff", docId: staffSnap.id, fields: Object.keys(change), reference: item.reference, actorUid: uid, at: now() });
+  } else if (form.apply === "staffPersonal") {
+    const staffSnap = await findStaffDoc(db, item.submitterUid);
+    if (!staffSnap) throw new HttpsError("failed-precondition", "This account isn't linked to a staff record yet. Link it in Admin › Staff & teachers, then approve again.");
+    const change = Object.fromEntries([["phone", answers.phone], ["address", answers.address], ["emergencyContact", answers.emergencyContact]].filter(([, value]) => value));
+    if (Object.keys(change).length) {
+      batch.update(staffSnap.ref, { ...change, ...stamp });
+      batch.set(db.collection("auditLogs").doc(), { type: "forms.recordUpdated", collection: "staff", docId: staffSnap.id, fields: Object.keys(change), reference: item.reference, actorUid: uid, at: now() });
+    }
   }
 }
 

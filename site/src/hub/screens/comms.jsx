@@ -40,9 +40,28 @@ export function Calendar() {
 export function Profile() {
   const auth = useAuth();
   const scope = auth.scope || {};
+  const isParent = auth.roles.includes("parent");
+  const isTeacher = auth.roles.some((r) => ["teacher", "classTeacher", "specialistTeacher"].includes(r));
+  const isStaff = auth.roles.some((r) => !["parent", "student"].includes(r));
   return <>
-    <PageHeader kicker="Account" title="Profile">{auth.user.email}</PageHeader>
-    {auth.roles.includes("parent") && <FamilyPreferences />}
+    <PageHeader kicker="Account" title="Profile" actions={<Link className="hub-button hub-button-quiet" to="/hub/requests">My requests &amp; forms</Link>}>{auth.user.email}</PageHeader>
+    <Section title="Update your details &amp; common requests">
+      <div className="hub-form-actions">
+        {isParent && <>
+          <Link className="hub-button hub-button-small" to="/hub/requests/new/B01">Update parent contact details</Link>
+          <Link className="hub-button hub-button-quiet hub-button-small" to="/hub/requests/new/B02">Correct student information</Link>
+          <Link className="hub-button hub-button-quiet hub-button-small" to="/hub/requests/new/B03">Update emergency / pickup contacts</Link>
+          <Link className="hub-button hub-button-quiet hub-button-small" to="/hub/parent/meetings">Request parent–teacher meeting</Link>
+        </>}
+        {isTeacher && <Link className="hub-button hub-button-small" to="/hub/requests/new/D01">Update teacher profile</Link>}
+        {isStaff && <>
+          <Link className="hub-button hub-button-quiet hub-button-small" to="/hub/requests/new/E01">Update staff contact &amp; emergency info</Link>
+          <Link className="hub-button hub-button-quiet hub-button-small" to="/hub/requests/new/E02">Apply for leave</Link>
+          <Link className="hub-button hub-button-quiet hub-button-small" to="/hub/requests/new/E09">IT support request</Link>
+        </>}
+      </div>
+    </Section>
+    {isParent && <FamilyPreferences />}
     <Section title="Your roles"><div className="hub-badges">{auth.roles.map((role) => <StatusBadge key={role} status="info" label={ROLES[role]?.label || role} />)}</div><p className="hub-lede">Roles are assigned by the school office and reviewed each term.</p></Section>
     <Section title="What you can see"><dl className="hub-facts">
       {scope.childIds?.length > 0 && <div><dt>Linked children</dt><dd>{scope.childIds.length}</dd></div>}

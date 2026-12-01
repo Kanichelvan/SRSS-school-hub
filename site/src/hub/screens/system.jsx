@@ -228,6 +228,7 @@ export function CalendarAdmin() {
       { key: "description", label: "Details", type: "textarea", maxLength: 2000, wide: true },
       ...audienceFields({ classOptions: (lookups) => classOptions(lookups), userOptions }),
       { key: "publicListing", label: "Show on the public website calendar", type: "checkbox", wide: true },
+      { key: "schoolClosed", label: "School closed (public holiday / term break — pauses form SLA deadlines)", type: "checkbox", wide: true },
       { key: "status", label: "Status", type: "select", required: true, options: EVENT_STATUSES },
       { key: "attachmentsText", label: "Attachments (links)", type: "textarea", rows: 2, wide: true, placeholder: "Programme | https://drive.google.com/…" },
     ]}
@@ -240,7 +241,7 @@ export function CalendarAdmin() {
     })}
     prepare={(values) => {
       const { audienceType, audienceStandards, audienceClasses, audienceUsers, attachmentsText, ...rest } = values;
-      return { ...rest, allDay: Boolean(rest.allDay), publicListing: Boolean(rest.publicListing), startTime: rest.allDay ? null : rest.startTime, endTime: rest.allDay ? null : rest.endTime, audienceKeys: keysFromDraft({ audienceType, audienceStandards, audienceClasses, audienceUsers }), attachments: parseLinks(attachmentsText) };
+      return { ...rest, allDay: Boolean(rest.allDay), publicListing: Boolean(rest.publicListing), schoolClosed: Boolean(rest.schoolClosed), startTime: rest.allDay ? null : rest.startTime, endTime: rest.allDay ? null : rest.endTime, audienceKeys: keysFromDraft({ audienceType, audienceStandards, audienceClasses, audienceUsers }), attachments: parseLinks(attachmentsText) };
     }}
     columns={(lookups) => [
       { key: "date", label: "When", render: (row) => `${formatDate(row.date, { weekday: "short", day: "numeric", month: "short", year: "numeric" })}${row.endDate && row.endDate !== row.date ? ` – ${formatDate(row.endDate, { day: "numeric", month: "short" })}` : ""}${row.startTime ? ` · ${row.startTime}` : ""}` },

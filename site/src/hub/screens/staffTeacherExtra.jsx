@@ -10,7 +10,7 @@ import { addDoc, collection, doc, serverTimestamp, updateDoc, where } from "fire
 import { db } from "../../lib/firebase-firestore";
 import { useAuth } from "../../auth/AuthProvider";
 import { ROLES, can, canOpen } from "../../auth/permissions";
-import { announcementsFor, currentYearId, getMany, list, listIn, today, useLoad } from "../data";
+import { announcementsFor, currentYearId, eventsFor, getMany, list, listIn, today, useLoad } from "../data";
 import { HUMAN_VALUES } from "../logic/dashboard";
 import { OFFICE_CONTACT } from "../logic/signIn";
 import { RecordManager, saveErrorMessage } from "../manage";
@@ -767,18 +767,21 @@ export function HubSearch() {
   const keys = auth.scope?.audienceKeys || ["school"];
   const isStaff = auth.roles.some((r) => !["parent", "student"].includes(r));
   const wideStudents = can(auth.roles, "students", "V") === "all";
+  const isOffice = auth.roles.some((r) => ["schoolAdmin", "superAdmin", "leadership"].includes(r));
 
   const { data, loading, error } = useLoad(async () => {
-    const [students, staff, notices, docs] = await Promise.all([
+    const [students, staff, notices, docs, events, cases] = await Promise.all([
       wideStudents ? list("students", where("status", "==", "active")).catch(() => [])
         : auth.scope?.classIds?.length ? listIn("students", "currentClassId", auth.scope.classIds).catch(() => [])
         : auth.scope?.childIds?.length ? getMany("students", auth.scope.childIds).catch(() => []) : [],
       isStaff ? list("staff", where("status", "==", "active")).catch(() => []) : [],
       announcementsFor(keys, 25).catch(() => []),
       list("documents", where("classification", "==", "public")).catch(() => []),
+      eventsFor(keys, today()).catch(() => []),
+      isOffice ? list("formCases").catch(() => []) : list("formCases", where("submitterUid", "==", auth.user.uid)).catch(() => []),
     ]);
-    return { students, staff, notices, docs };
-  }, [auth.user.uid, keys.join("|"), wideStudents, isStaff]);
+    return { students, staff, notices, docs, events, cases };
+  }, [auth.user.uid, keys.join("|"), wideStudents, isStaff, isOffice]);
 
   const allowedRoutes = useMemo(
     () => hubRoutes.filter((r) => !r.hidden && !r.path.includes(":") && (r.hub === "shared" || auth.hubs.includes(r.hub)) && canOpen(auth.roles, r.module)),
@@ -793,13 +796,15 @@ export function HubSearch() {
   const staff = (data?.staff || []).filter((s) => match(s.name, s.roleTitle, s.email)).slice(0, 10);
   const notices = (data?.notices || []).filter((n) => match(n.title, n.summary, n.body)).slice(0, 8);
   const docs = (data?.docs || []).filter((d) => match(d.title, d.description)).slice(0, 8);
+  const events = (data?.events || []).filter((e) => match(e.title, e.location, e.description)).slice(0, 8);
+  const cases = (data?.cases || []).filter((c) => match(c.reference, c.formTitle, c.submitterName, c.studentName, c.summary)).slice(0, 10);
 
   return <>
-    <PageHeader kicker="My SRSS" title="Search the hub">Search pages, pupils in your scope, staff, announcements and school documents.</PageHeader>
+    <PageHeader kicker="My SRSS" title="Search the hub">Search pages, form cases &amp; references, pupils in your scope, staff, announcements, calendar events and documents.</PageHeader>
     <div className="hub-filterbar" role="search">
       <label className="hub-search">
         <span className="hub-visually-hidden">Search hub</span>
-        <input type="search" autoFocus placeholder="Type a name, tool, notice or document…" value={queryText} onChange={(e) => setQueryText(e.target.value)} />
+        <input type="search" autoFocus placeholder="Type a reference (SRSS-…), name, tool, event, notice or document…" value={queryText} onChange={(e) => setQueryText(e.target.value)} />
       </label>
     </div>
     <ErrorNote error={error} />
@@ -808,6 +813,11 @@ export function HubSearch() {
         <Section title={`Hub pages & tools (${tools.length})`}>
           {tools.length ? <ul className="hub-list hub-list-compact">{tools.map((r) => <li key={r.path}><Link to={r.path}><strong>{r.label}</strong></Link><small>{r.group || r.hub}</small></li>)}</ul> : <EmptyState title="No matching pages." />}
         </Section>
+        {cases.length > 0 && (
+          <Section title={`Forms & cases (${cases.length})`}>
+            <ul className="hub-list hub-list-compact">{cases.map((c) => <li key={c.id}><Link to={isOffice ? `/hub/admin/forms/case/${c.id}` : `/hub/requests/${c.id}`}><strong>{c.reference} · {c.formTitle}</strong></Link><small>{[c.submitterName, c.studentName, c.status].filter(Boolean).join(" · ")}</small></li>)}</ul>
+          </Section>
+        )}
         {students.length > 0 && (
           <Section title={`Pupils (${students.length})`}>
             <ul className="hub-list hub-list-compact">{students.map((s) => <li key={s.id}><Link to={`/hub/students/${s.id}`}><strong>{s.name}</strong></Link><small>{s.studentNumber || s.currentStandard || "Pupil"}</small></li>)}</ul>
@@ -821,6 +831,11 @@ export function HubSearch() {
         <Section title={`Announcements (${notices.length})`}>
           {notices.length ? <ul className="hub-list hub-list-compact">{notices.map((n) => <li key={n.id}><Link to={`/hub/announcements/${n.id}`}><strong>{n.title}</strong></Link><small>{formatDate(n.publishedAt)}</small></li>)}</ul> : <EmptyState title="No matching announcements." />}
         </Section>
+        {events.length > 0 && (
+          <Section title={`Upcoming events (${events.length})`}>
+            <ul className="hub-list hub-list-compact">{events.map((e) => <li key={e.id}><Link to="/hub/calendar"><strong>{e.title}</strong></Link><small>{formatDate(e.date)}{e.location ? ` · ${e.location}` : ""}</small></li>)}</ul>
+          </Section>
+        )}
         {docs.length > 0 && (
           <Section title={`Documents (${docs.length})`}>
             <ul className="hub-list hub-list-compact">{docs.map((d) => <li key={d.id}><a href={d.url} target="_blank" rel="noreferrer"><strong>{d.title}</strong></a><small>{d.description || "School document"}</small></li>)}</ul>

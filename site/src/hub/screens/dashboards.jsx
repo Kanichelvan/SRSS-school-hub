@@ -50,10 +50,13 @@ export function AdminDashboard() {
   const canModerate = Boolean(can(roles, "showcase", "A"));
   const canInbox = Boolean(can(roles, "inbox", "V"));
   const canSetup = can(roles, "settings", "U") === "all";
+  const canForms = Boolean(can(roles, "formsCentre", "U"));
+  const canAnnounce = Boolean(can(roles, "announcements", "A"));
+  const canCalendar = can(roles, "calendar", "U") === "all";
 
   const { data, loading, error } = useLoad(async () => {
     const yearId = await currentYearId();
-    const [students, staff, classes, sessions, records, enquiries, applications, consent, portfolio, candidates, messages, enrolments] = await Promise.all([
+    const [students, staff, classes, sessions, records, enquiries, applications, consent, portfolio, candidates, messages, enrolments, openCases] = await Promise.all([
       canStudents ? list("students", where("status", "==", "active")) : [],
       list("staff", where("status", "==", "active")),
       list("classes", where("academicYearId", "==", yearId || "")),
@@ -66,8 +69,9 @@ export function AdminDashboard() {
       canModerate ? list("portfolioEntries", where("visibility", "==", "showcaseCandidate")).catch(() => []) : [],
       canInbox ? list("contactMessages", where("status", "==", "new")).catch(() => []) : [],
       canStudents ? list("enrollments", where("academicYearId", "==", yearId || ""), where("status", "==", "active")).catch(() => []) : [],
+      canForms ? list("formCases", where("status", "in", ["new", "assigned", "inProgress", "awaitingApproval"])).catch(() => []) : [],
     ]);
-    return { yearId, students, staff, classes: classes.filter((cls) => (cls.status ?? "active") === "active"), sessions, records, enquiries, applications, consent, portfolio, candidates, messages, enrolments };
+    return { yearId, students, staff, classes: classes.filter((cls) => (cls.status ?? "active") === "active"), sessions, records, enquiries, applications, consent, portfolio, candidates, messages, enrolments, openCases };
   }, [roles.join("|")]);
 
   const view = useMemo(() => {
@@ -84,6 +88,7 @@ export function AdminDashboard() {
     const unenrolled = data.students.filter((student) => !data.enrolments.some((item) => item.studentId === student.id)).length;
     const notTaken = byClass.filter((row) => row.state !== "submitted").length;
     const pending = [
+      data.openCases?.length && canForms ? { to: "/hub/admin/forms", label: `${data.openCases.length} open ${data.openCases.length === 1 ? "form case" : "form cases"} in Forms & Response Centre` } : null,
       notTaken && canAttendance ? { to: "/hub/admin/attendance", label: `${notTaken} ${notTaken === 1 ? "class has" : "classes have"} not submitted attendance today` } : null,
       data.candidates.length ? { to: "/hub/admin/showcase", label: `${data.candidates.length} portfolio ${data.candidates.length === 1 ? "entry awaits" : "entries await"} moderation` } : null,
       data.enquiries.length + data.applications.length ? { to: "/hub/admin/admissions", label: `${data.enquiries.length + data.applications.length} admissions to follow up` } : null,
@@ -97,7 +102,7 @@ export function AdminDashboard() {
   }, [data]);
 
   return <>
-    <PageHeader kicker="Admin dashboard" title={`${greeting()}, ${firstName(auth)}.`} actions={canSetup && <Link className="hub-button hub-button-quiet" to="/hub/admin/operations">School setup & upkeep</Link>}>A concise picture of the school today.</PageHeader>
+    <PageHeader kicker="Admin dashboard" title={`${greeting()}, ${firstName(auth)}.`} actions={<>{canAnnounce && <Link className="hub-button" to="/hub/admin/communications/new">New announcement</Link>}{canCalendar && <Link className="hub-button hub-button-quiet" to="/hub/admin/calendar">Calendar</Link>}{canForms && <Link className="hub-button hub-button-quiet" to="/hub/admin/forms">Forms Centre</Link>}{canSetup && <Link className="hub-button hub-button-quiet" to="/hub/admin/operations">Setup &amp; upkeep</Link>}</>}>A concise picture of the school today.</PageHeader>
     <QuestDashboardCard staff />
     <ErrorNote error={error} />
     {loading || !view ? <Loading /> : <>
@@ -175,7 +180,16 @@ export function TeacherDashboard() {
         <UpcomingEvents keys={keys} />
       </div>
       <div className="hub-grid-2">
-        <Section title="Pending assessments & report comments"><EmptyState title="Phase 2 module.">The gradebook and report-card workflow arrive with SRSS Learn.</EmptyState></Section>
+        <Section title="My actions &amp; quick tools" action={<Link to="/hub/requests">All requests</Link>}>
+          <ul className="hub-list hub-list-compact hub-pending">
+            <li><Link to="/hub/teacher/announcements/new">Publish a class notice</Link><span aria-hidden="true">→</span></li>
+            <li><Link to="/hub/teacher/events">Add a class calendar event</Link><span aria-hidden="true">→</span></li>
+            <li><Link to="/hub/teacher/values">Record a Human Values observation</Link><span aria-hidden="true">→</span></li>
+            <li><Link to="/hub/teacher/parents">Parent–teacher meetings &amp; contacts</Link><span aria-hidden="true">→</span></li>
+            <li><Link to="/hub/requests/new/D01">Update my teacher profile (D01)</Link><span aria-hidden="true">→</span></li>
+            <li><Link to="/hub/requests/new/E02">Apply for staff leave (E02)</Link><span aria-hidden="true">→</span></li>
+          </ul>
+        </Section>
         <Announcements keys={keys} max={3} />
       </div>
     </>}

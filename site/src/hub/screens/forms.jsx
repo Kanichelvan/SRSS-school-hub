@@ -21,6 +21,15 @@ const OFFICE = ["schoolAdmin", "superAdmin", "leadership"];
 const TONE = { new: "new", assigned: "open", inProgress: "open", awaitingInformation: "pending", awaitingApproval: "review", approved: "approved", rejected: "declined", completed: "complete", closed: "completed", cancelled: "withdrawn" };
 const caseStatus = (status, submitter = false) => <StatusBadge status={TONE[status] || status} label={(submitter ? SUBMITTER_STATUS : STATUSES)[status] || status} />;
 const callCase = (payload) => httpsCallable(functions, "caseAction")(payload).then((result) => result.data);
+const runScheduleNow = () => httpsCallable(functions, "runFormsSchedule")({}).then((result) => result.data);
+const APPLY_HINTS = {
+  guardianContact: "Approving updates the guardian record (phone, address and email) automatically with an audit entry.",
+  studentInfo: "Approving updates the matched student record field automatically with an audit entry.",
+  emergencyContact: "Approving updates the child's emergency contact / authorised collection list automatically.",
+  meetingRequest: "Approving creates a scheduled parent–teacher meeting in Parents & Meetings automatically.",
+  teacherProfile: "Approving updates the teacher's staff profile (name, position, bio and website visibility) automatically.",
+  staffPersonal: "Approving updates the staff member's phone, address and emergency contact automatically.",
+};
 const dateOf = (value) => formatDate(value, { day: "numeric", month: "short", year: "numeric" });
 const isOverdue = (item, on = today()) => isOpen(item.status) && item.status !== "awaitingInformation" && item.dueAt && item.dueAt < on;
 const roleName = (role) => ROLE_LABELS[role] || role;
@@ -59,8 +68,22 @@ export function FormsCentre() {
   const tabs = TABS.filter(([id]) => (id !== "restricted" || restrictedRoles.length) && (id !== "rules" || canConfigure));
   const go = (view, extra = {}) => setParams({ view, ...extra });
 
+  const [scheduleMsg, setScheduleMsg] = useState("");
+  const [runningSchedule, setRunningSchedule] = useState(false);
+  const canRunDigest = auth.roles.some((role) => OFFICE.includes(role));
+  async function triggerDigest() {
+    setRunningSchedule(true); setScheduleMsg("");
+    try {
+      const res = await runScheduleNow();
+      setScheduleMsg(res?.skipped ? `Skipped (${res.skipped}).` : `Checked overdue cases: ${res?.reminders || 0} reminders and ${res?.digests || 0} daily action summaries sent.`);
+      cases.reload();
+    } catch (e) { setScheduleMsg(e.message || "Could not run the daily check."); }
+    finally { setRunningSchedule(false); }
+  }
+
   return <>
-    <PageHeader kicker="Forms & Response Centre" title="Forms & responses">Every submission has a reference, a person in charge, a response target and a recorded outcome. Each case opens in its own module when there is one.</PageHeader>
+    <PageHeader kicker="Forms & Response Centre" title="Forms & responses" actions={canRunDigest && <button type="button" className="hub-button hub-button-quiet hub-button-small" disabled={runningSchedule} onClick={triggerDigest}>{runningSchedule ? "Checking…" : "Run overdue & digest check"}</button>}>Every submission has a reference, a person in charge, a response target and a recorded outcome. Each case opens in its own module when there is one.</PageHeader>
+    {scheduleMsg && <p className="hub-status" role="status">{scheduleMsg}</p>}
     <div className="hub-tabs" role="tablist" aria-label="Forms & Response Centre">{tabs.map(([id, label]) => <button key={id} type="button" role="tab" aria-selected={tab === id} className={tab === id ? "active" : ""} onClick={() => go(id)}>{label}{id === "overdue" && cases.data?.filter(FILTERS.overdue).length ? ` (${cases.data.filter(FILTERS.overdue).length})` : ""}</button>)}</div>
     <div className="hub-tab-panel">
       <ErrorNote error={cases.error} />
@@ -238,15 +261,20 @@ function ResponsePanel({ item, caseId, restricted, people, auth, reload }) {
       <form className="hub-form hub-form-wide" onSubmit={(event) => { event.preventDefault(); run({ action: mode, body }, mode === "note" ? "Note saved." : ["call", "meeting"].includes(mode) ? "Recorded." : "Sent."); }}>
         {["reply", "requestInfo"].includes(mode) && <label className="hub-field"><span>Start from a template</span><select value="" onChange={(event) => { const template = templates.find((entry) => entry.id === event.target.value); if (template) setBody(fillTemplate(template.body, { reference: item.reference, name: item.submitterName || "" })); }}><option value="">Choose a template…</option>{templates.map((template) => <option key={template.id} value={template.id}>{template.title}</option>)}</select></label>}
         <label className="hub-field hub-field-wide"><span>{mode === "note" ? "Note (staff only)" : mode === "call" ? "What was discussed on the call" : mode === "meeting" ? "What was discussed" : "Message to the submitter"}</span><textarea rows={5} maxLength={5000} value={body} onChange={(event) => setBody(event.target.value)} required /></label>
-        {["reply", "requestInfo"].includes(mode) && <p className="hub-hint">{item.submitterUid ? "They'll see it in My requests & forms and get a notification." : `It will be emailed to ${item.submitterEmail}.`}{restricted ? " Restricted case: the notification won't include the message." : ""}</p>}
-        <div className="hub-form-actions"><button className="hub-button" disabled={busy || !body.trim()}>{busy ? "Saving…" : mode === "reply" ? "Send reply" : mode === "requestInfo" ? "Send request" : "Save"}</button></div>
+        {["reply", "requestInfo"].includes(mode) && <p className="hub-hint">{item.submitterUid ? "They'll see it in My requests & forms, receive a hub notification and an email copy." : `It will be emailed to ${item.submitterEmail}.`}{restricted ? " Restricted case: notification and email never include confidential details." : ""}</p>}
+        <div className="hub-form-actions">
+          <button className="hub-button" disabled={busy || !body.trim()}>{busy ? "Saving…" : mode === "reply" ? "Send reply" : mode === "requestInfo" ? "Send request" : "Save"}</button>
+          {["reply", "requestInfo"].includes(mode) && item.submitterEmail && !restricted && (
+            <a className="hub-button hub-button-quiet" href={`mailto:${encodeURIComponent(item.submitterEmail)}?subject=${encodeURIComponent(`Re: ${item.formTitle} — ${item.reference}`)}&body=${encodeURIComponent(body.trim() ? `${body.trim()}\n\nReference: ${item.reference}` : `Dear ${item.submitterName || "Parent / Guardian"},\n\nRegarding your ${item.formTitle.toLowerCase()} (${item.reference}):\n\n`)}`}>Open in Email app</a>
+          )}
+        </div>
       </form>
     </>}
     <form className="hub-form hub-form-wide" onSubmit={(event) => { event.preventDefault(); run({ action: "status", status: nextStatus, body: body.trim() }, `Status: ${STATUSES[nextStatus]}.`); }}>
       <div className="hub-form-row">
         <label className="hub-field"><span>{open ? "Update status" : "Reopen this case"}</span><select value={nextStatus} onChange={(event) => setNextStatus(event.target.value)} required><option value="">Choose…</option>{statuses.map((status) => <option key={status} value={status}>{open ? STATUSES[status] : "Reopen (keeps the history)"}</option>)}</select></label>
       </div>
-      {["approved", "rejected", "completed"].includes(nextStatus) && <p className="hub-hint">The submitter is told the outcome{body.trim() ? ", with your message above" : ""}.{form?.apply === "guardianContact" && nextStatus === "approved" ? " Approving updates the guardian record with the new phone number and address." : ""}{item.source?.collection === "staffLeave" && ["approved", "rejected"].includes(nextStatus) ? " The leave record is updated too." : ""}</p>}
+      {["approved", "rejected", "completed"].includes(nextStatus) && <p className="hub-hint">The submitter is told the outcome{body.trim() ? ", with your message above" : ""}.{APPLY_HINTS[form?.apply] && nextStatus === "approved" ? ` ${APPLY_HINTS[form.apply]}` : ""}{item.source?.collection === "staffLeave" && ["approved", "rejected"].includes(nextStatus) ? " The leave record is updated too." : ""}</p>}
       <div className="hub-form-actions"><button className="hub-button hub-button-quiet" disabled={busy || !nextStatus}>{open ? "Update status" : "Reopen"}</button></div>
     </form>
     {notice && <p className={notice.tone === "bad" ? "hub-error" : "hub-status"} role={notice.tone === "bad" ? "alert" : "status"}>{notice.text}</p>}
@@ -405,13 +433,36 @@ export function StartRequest() {
   const navigate = useNavigate();
   const form = FORM[formId];
   const needsChild = form?.fields.some((field) => field.type === "child");
-  const children = useLoad(() => (needsChild ? getMany("students", auth.scope?.childIds || []) : []), [formId, (auth.scope?.childIds || []).join()]);
+  const prefill = useLoad(async () => {
+    const [kids, guardian, staff] = await Promise.all([
+      needsChild ? getMany("students", auth.scope?.childIds || []) : [],
+      formId === "B01" && auth.scope?.guardianId ? one(`guardians/${auth.scope.guardianId}`).catch(() => null) : null,
+      ["D01", "E01"].includes(formId) ? list("staff", where("uid", "==", auth.user.uid)).then((rows) => rows[0] || null).catch(() => null) : null,
+    ]);
+    const initial = {};
+    if (formId === "B01" && guardian) {
+      if (guardian.phone) initial.phone = guardian.phone;
+      if (guardian.address) initial.address = guardian.address;
+      if (guardian.email) initial.contactEmail = guardian.email;
+    } else if (formId === "D01" && staff) {
+      if (staff.schoolName || staff.name) initial.displayName = staff.schoolName || staff.name;
+      if (staff.roleTitle) initial.position = staff.roleTitle;
+      if (staff.bio) initial.bio = staff.bio;
+      if (staff.photoLink) initial.photoLink = staff.photoLink;
+      initial.publish = staff.publishProfile ? "Hub directory and the public website" : "Hub staff directory only";
+    } else if (formId === "E01" && staff) {
+      if (staff.phone) initial.phone = staff.phone;
+      if (staff.address) initial.address = staff.address;
+      if (staff.emergencyContact) initial.emergencyContact = staff.emergencyContact;
+    }
+    return { kids, initial };
+  }, [formId, auth.user.uid, auth.scope?.guardianId, (auth.scope?.childIds || []).join()]);
   if (!form || !canStart(form, auth.roles) || form.availability !== "form") return <EmptyState title="This form isn't available to your account."><Link to="/hub/requests">Back to My requests & forms</Link></EmptyState>;
   return <>
     <PageHeader kicker={`${CATEGORIES[form.category].name} · ${form.id}`} title={form.title} actions={<Link className="hub-button hub-button-quiet" to="/hub/requests">Back</Link>}>{form.intro}</PageHeader>
-    <p className="hub-hint">You'll get a reference number straight away. {TARGETS[form.target].days ? `The school aims to act within ${TARGETS[form.target].label.toLowerCase()}.` : ""}</p>
-    {children.loading ? <Loading /> : needsChild && form.fields.some((field) => field.type === "child" && field.required) && !children.data.length ? <EmptyState title="No children are linked to your account yet.">Ask the school office to link your children, then try again.</EmptyState>
-      : <FormRunner form={form} childOptions={children.data || []} onSent={(result) => navigate(`/hub/requests/${result.caseId}${result.restricted ? "?restricted=1" : ""}`, { state: { sent: result.reference } })} />}
+    <p className="hub-hint">You'll get a reference number straight away. {TARGETS[form.target].days ? `The school aims to act within ${TARGETS[form.target].label.toLowerCase()}.` : ""}{Object.keys(prefill.data?.initial || {}).length > 0 ? " Your current details on file have been pre-filled below — only edit what changed." : ""}</p>
+    {prefill.loading ? <Loading /> : needsChild && form.fields.some((field) => field.type === "child" && field.required) && !prefill.data.kids.length ? <EmptyState title="No children are linked to your account yet.">Ask the school office to link your children, then try again.</EmptyState>
+      : <FormRunner key={`${form.id}-${Object.keys(prefill.data?.initial || {}).length}`} form={form} childOptions={prefill.data?.kids || []} initialValues={prefill.data?.initial || {}} onSent={(result) => navigate(`/hub/requests/${result.caseId}${result.restricted ? "?restricted=1" : ""}`, { state: { sent: result.reference } })} />}
   </>;
 }
 

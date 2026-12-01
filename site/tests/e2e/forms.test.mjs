@@ -52,11 +52,14 @@ before(async () => {
     people[key] = { uid: user.uid, email };
     await store().doc(`users/${user.uid}`).set({ email, displayName: `Forms ${key}`, roles, status: "active" });
   }
-  // A linked family: what functions/scope.js derives from the guardian link.
+  // A linked family and staff record: what functions/scope.js derives from the guardian/staff links.
+  await store().doc("classes/forms-class").set({ name: "Standard 4 Shanti", classTeacherUid: people.teacher.uid, status: "active" });
   await store().doc("students/forms-child").set({ name: "Forms Child", currentClassId: "forms-class", status: "active" });
   await store().doc("students/forms-other").set({ name: "Someone Else", currentClassId: "forms-class", status: "active" });
   await store().doc("guardians/forms-guardian").set({ name: "Forms Parent", phone: "012-000 0000", address: "Old address", uid: people.parent.uid, status: "active" });
+  await store().doc("staff/forms-teacher").set({ schoolName: "Forms Teacher", roleTitle: "Class Teacher", phone: "011-000 0000", uid: people.teacher.uid, status: "active" });
   await store().doc(`users/${people.parent.uid}`).set({ guardianId: "forms-guardian", childIds: ["forms-child"] }, { merge: true });
+  await store().doc(`users/${people.teacher.uid}`).set({ personType: "staff", personId: "forms-teacher" }, { merge: true });
   [office, tech, principal, superadmin, parent, teacher] = await Promise.all(["office", "tech", "principal", "superadmin", "parent", "teacher"].map((key) => signIn(people[key].email)));
 });
 after(async () => { for (const { app, db } of apps) { await terminate(db).catch(() => {}); await deleteApp(app).catch(() => {}); } });
@@ -89,20 +92,75 @@ describe("public forms", () => {
 });
 
 describe("a parent's contact update", () => {
-  test("the office approves it and the guardian record changes", async () => {
-    const { caseId, reference } = await parent.call("submitForm", { formId: "B01", answers: { phone: "012-345 6789", address: "6, Jalan Baru" } });
+  test("the office approves it and the guardian record changes, with in-app and email updates", async () => {
+    const { caseId, reference } = await parent.call("submitForm", { formId: "B01", answers: { phone: "012-345 6789", address: "6, Jalan Baru", contactEmail: "letters@e2e.test" } });
     const mine = await getDocs(query(collection(parent.db, "formCases"), where("submitterUid", "==", parent.uid)));
     assert.ok(mine.docs.some((d) => d.id === caseId));
     await denied(teacher.call("caseAction", { caseId, action: "reply", body: "Hello" }));
     await office.call("caseAction", { caseId, action: "take" });
     await office.call("caseAction", { caseId, action: "status", status: "approved", body: "Updated — thank you." });
     const guardian = (await store().doc("guardians/forms-guardian").get()).data();
-    assert.equal(guardian.phone, "012-345 6789"); assert.equal(guardian.address, "6, Jalan Baru");
+    assert.equal(guardian.phone, "012-345 6789"); assert.equal(guardian.address, "6, Jalan Baru"); assert.equal(guardian.email, "letters@e2e.test");
     const told = await store().collection("notificationRecords").where("recipientUid", "==", parent.uid).get();
     assert.ok(told.docs.some((d) => d.data().title.includes(reference) && /approved/i.test(d.data().title)));
+    const emails = await store().collection("mail").where("caseId", "==", caseId).get();
+    assert.ok(emails.docs.some((d) => d.data().to[0] === people.parent.email && d.data().kind === "acknowledgement"));
+    assert.ok(emails.docs.some((d) => d.data().to[0] === people.parent.email && d.data().kind === "response" && /Updated/.test(d.data().message.text)));
   });
   test("a parent can't send a form about a child who isn't theirs", async () => {
     await denied(parent.call("submitForm", { formId: "B02", answers: { studentId: "forms-other", field: "Other", correction: "x" } }));
+  });
+});
+
+describe("automated record updates and meeting scheduling on approval", () => {
+  test("B02 student info update and B03 emergency contact update apply transactionally to the student record", async () => {
+    const b02 = await parent.call("submitForm", { formId: "B02", answers: { studentId: "forms-child", field: "Name or spelling", correction: "Forms Child Corrected" } });
+    await office.call("caseAction", { caseId: b02.caseId, action: "status", status: "approved", body: "Corrected on the register." });
+    const afterB02 = (await store().doc("students/forms-child").get()).data();
+    assert.equal(afterB02.name, "Forms Child Corrected");
+    assert.equal(afterB02.lastVerifiedUpdate.reference, b02.reference);
+
+    const b03Add = await parent.call("submitForm", { formId: "B03", answers: { studentId: "forms-child", contactName: "Aunt Meena", relationship: "Aunt", phone: "013-222 3333", canCollect: "Yes", change: "New contact" } });
+    await office.call("caseAction", { caseId: b03Add.caseId, action: "status", status: "approved", body: "Added." });
+    const afterAdd = (await store().doc("students/forms-child").get()).data();
+    assert.ok(afterAdd.emergencyContacts.some((c) => c.name === "Aunt Meena" && c.canCollect === true));
+
+    const b03Remove = await parent.call("submitForm", { formId: "B03", answers: { studentId: "forms-child", contactName: "Aunt Meena", relationship: "Aunt", phone: "013-222 3333", canCollect: "No", change: "Remove this contact" } });
+    await office.call("caseAction", { caseId: b03Remove.caseId, action: "status", status: "approved", body: "Removed." });
+    const afterRemove = (await store().doc("students/forms-child").get()).data();
+    assert.ok(!afterRemove.emergencyContacts.some((c) => c.name === "Aunt Meena"));
+  });
+
+  test("B06 meeting request creates a scheduled appointment linking the parent and class teacher", async () => {
+    const b06 = await parent.call("submitForm", { formId: "B06", answers: { studentId: "forms-child", withWhom: "Class teacher", mode: "Online (Google Meet)", availability: "Thu 2 pm", topic: "Reading progress" } });
+    await office.call("caseAction", { caseId: b06.caseId, action: "status", status: "approved", body: "Confirmed for Thursday 2 pm." });
+    const appts = await store().collection("appointments").where("sourceCaseId", "==", b06.caseId).get();
+    assert.equal(appts.size, 1);
+    const appt = appts.docs[0].data();
+    assert.equal(appt.status, "scheduled");
+    assert.equal(appt.mode, "meet");
+    assert.ok(appt.participantUids.includes(parent.uid) && appt.participantUids.includes(teacher.uid));
+  });
+
+  test("D01 teacher profile and E01 staff personal updates apply transactionally to the staff record", async () => {
+    const d01 = await teacher.call("submitForm", { formId: "D01", answers: { displayName: "Ms Forms Teacher", position: "Class Teacher · English", bio: "Passionate about reading.", publish: "Hub directory and the public website" } });
+    await office.call("caseAction", { caseId: d01.caseId, action: "status", status: "approved", body: "Profile updated." });
+    const afterD01 = (await store().doc("staff/forms-teacher").get()).data();
+    assert.equal(afterD01.schoolName, "Ms Forms Teacher");
+    assert.equal(afterD01.roleTitle, "Class Teacher · English");
+    assert.equal(afterD01.bio, "Passionate about reading.");
+    assert.equal(afterD01.publishProfile, true);
+
+    const e01 = await teacher.call("submitForm", { formId: "E01", answers: { phone: "019-888 7777", address: "12, Jalan Damai", emergencyContact: "Mr Spouse 019-111 2222" } });
+    await office.call("caseAction", { caseId: e01.caseId, action: "status", status: "approved", body: "HR record updated." });
+    const afterE01 = (await store().doc("staff/forms-teacher").get()).data();
+    assert.equal(afterE01.phone, "019-888 7777");
+    assert.equal(afterE01.address, "12, Jalan Damai");
+    assert.equal(afterE01.emergencyContact, "Mr Spouse 019-111 2222");
+
+    const audits = await store().collection("auditLogs").where("type", "==", "forms.recordUpdated").get();
+    assert.ok(audits.docs.some((d) => d.data().collection === "students" && d.data().docId === "forms-child"));
+    assert.ok(audits.docs.some((d) => d.data().collection === "staff" && d.data().docId === "forms-teacher"));
   });
 });
 
