@@ -9,8 +9,9 @@ import { db } from "../../lib/firebase-firestore";
 import { functions } from "../../lib/firebase-functions";
 import { useAuth } from "../../auth/AuthProvider";
 import { ADDITIONAL_ROLES, PRIMARY_ROLES, ROLES, assignableRoles, can, isSuperAdmin } from "../../auth/permissions";
-import { forget, list, today, useLoad } from "../data";
+import { forget, list, one, today, useLoad } from "../data";
 import { COMPLETENESS_FIELDS, completeness } from "../logic/dashboard";
+import { EMPLOYMENT_DOC, EMPLOYMENT_FIELDS, splitStaffValues, staffGaps, toEmploymentDraft } from "../logic/staffRecords";
 import { GUARDIAN_FIELDS, STAFF_FIELDS, STUDENT_FIELDS, optionLabel, prepareGuardian, whatsappError } from "../logic/peopleFields";
 import { MOTHER_TONGUES, STAFF_TYPES } from "../../../functions/shared/fields.js";
 import { RecordManager, isActive } from "../manage";
@@ -124,24 +125,48 @@ export function Guardians() {
 }
 
 // ---------- Staff ----------
+// Shown above the staff list: how many records still lack details needed now.
+function staffGapsBanner(rows, gapsOf, lookups) {
+  if (!lookups) return null;
+  const urgent = rows.filter((row) => (row.status ?? "active") === "active" && gapsOf(row, lookups).urgent.length).length;
+  if (!urgent) return null;
+  return <p className="hub-hint" role="status"><strong>{urgent} staff {urgent === 1 ? "record needs" : "records need"} details urgently.</strong> Sort by Record to see who, and hover a badge to see what is missing. Download the list to share with the staff concerned.</p>;
+}
+
 export function StaffAdmin() {
   const auth = useAuth();
   const canEdit = can(auth.roles, "staff", "U") === "all";
   const invite = useInvite("staff", ["teacher"]);
+  // Private employment records are readable by the office and leadership only; others see the directory alone.
+  const seesEmployment = auth.roles.some((role) => ["schoolAdmin", "superAdmin", "leadership"].includes(role));
+  const gapsOf = (row, lookups) => staffGaps(row, lookups.employment?.[row.id] || {}, { hasAccount: Boolean(row.uid), assignmentCount: (lookups.assignments || []).filter((item) => item.teacherUid === row.uid && (item.status ?? "active") === "active").length });
   return <RecordManager kicker="People" title="Staff & teachers" noun="staff member" collection="staff" canEdit={canEdit}
-    intro="Staff records and the school directory. Give a teacher a hub account, then assign them to classes in Teacher assignments."
-    lookups={() => list("users").then((users) => ({ users })).catch(() => ({ users: [] }))}
-    fields={STAFF_FIELDS}
+    intro="Staff records and the school directory. Employment details (MyKad number, pay, contract, qualifications) are private: only the school office, school leadership and the staff member can see them. Give a teacher a hub account, then assign them to classes in Teacher assignments."
+    lookups={async () => {
+      const [users, staff, assignments] = await Promise.all([list("users").catch(() => []), list("staff"), list("teacherAssignments").catch(() => [])]);
+      const employment = seesEmployment ? Object.fromEntries((await Promise.all(staff.map((person) => one(`staff/${person.id}/private/${EMPLOYMENT_DOC}`).catch(() => null).then((hr) => [person.id, hr || {}]))))) : {};
+      return { users, employment, assignments };
+    }}
+    fields={seesEmployment && canEdit ? [...STAFF_FIELDS, ...EMPLOYMENT_FIELDS.map((field) => ({ ...field, key: `hr_${field.key}` }))] : STAFF_FIELDS}
     defaults={() => ({ directoryVisible: true })}
+    toDraft={(row, lookups) => (seesEmployment ? toEmploymentDraft(lookups?.employment?.[row.id]) : {})}
+    prepare={(values) => splitStaffValues(values).directory}
+    extraWrites={(batch, { ref, values, original, uid, stamp }) => {
+      if (!seesEmployment || !canEdit) return;
+      const { employment } = splitStaffValues(values);
+      batch.set(doc(db, `staff/${ref.id}/private/${EMPLOYMENT_DOC}`), { ...employment, staffUid: original?.uid || null, updatedAt: stamp, updatedBy: uid }, { merge: true });
+    }}
     afterSave={() => forget("staffNames")}
+    banner={(context) => <>{invite.banner?.(context)}{seesEmployment && staffGapsBanner(context.rows, gapsOf, context.lookups)}</>}
     columns={(lookups) => [
       { key: "name", label: "Name", render: (row) => <span className="hub-cell-strong">{row.name}</span> },
+      ...(seesEmployment ? [{ key: "record", label: "Record", sortValue: (row) => gapsOf(row, lookups).urgent.length * 100 + gapsOf(row, lookups).later.length, csv: (row) => { const gaps = gapsOf(row, lookups); return [...gaps.urgent.map((item) => `URGENT: ${item}`), ...gaps.later].join("; ") || "Complete"; }, render: (row) => { const gaps = gapsOf(row, lookups); return gaps.urgent.length ? <span title={`Urgent: ${gaps.urgent.join(", ")}${gaps.later.length ? `. Also: ${gaps.later.join(", ")}` : ""}`}><StatusBadge status="missing" label={`${gaps.urgent.length} urgent`} /></span> : gaps.later.length ? <span title={gaps.later.join(", ")}><StatusBadge status="scheduled" label={`${gaps.later.length} to add`} /></span> : <StatusBadge status="complete" label="Complete" />; } }] : []),
       { key: "position", label: "Position" },
       { key: "staffType", label: "Type", sortValue: (row) => optionLabel(STAFF_TYPES, row.staffType), csv: (row) => optionLabel(STAFF_TYPES, row.staffType), render: (row) => optionLabel(STAFF_TYPES, row.staffType) || <span className="hub-cell-muted">—</span> },
       { key: "email", label: "Email" },
       { key: "roles", label: "Hub roles", sortable: false, csv: (row) => (lookups.users.find((user) => user.id === row.uid)?.roles || []).join("; "), render: (row) => row.uid ? <span className="hub-badges">{(lookups.users.find((user) => user.id === row.uid)?.roles || []).map((role) => <StatusBadge key={role} status="info" label={roleLabel(role)} />)}</span> : <span className="hub-cell-muted">No account</span> },
     ]}
-    rowActions={(row) => invite.action(row)} banner={invite.banner}
+    rowActions={(row) => invite.action(row)}
     searchKeys={["name", "position", "email"]} exportName="srss-staff" initialSort={{ key: "name", dir: 1 }} />;
 }
 
