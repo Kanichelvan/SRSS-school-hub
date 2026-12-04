@@ -1,6 +1,6 @@
 import { ArrowRight } from '@phosphor-icons/react/dist/csr/ArrowRight';
 import { srssVoices } from '../data/voices.js';
-import { BOARD, OFFICE, SENIOR_TEAM, TEACHERS, VOLUNTEERS } from '../data/people.js';
+import { BOARD, OFFICE, SENIOR_ASSISTANT_PROFILES, SENIOR_TEAM, TEACHERS, VOLUNTEERS } from '../data/people.js';
 import { contact, safeguardingLead } from '../legal/registry.js';
 import { AboutJourneyNav } from './AboutNetwork.jsx';
 import { ContentBody } from './SitePages.jsx';
@@ -25,8 +25,8 @@ function DirectoryGrid({ people }) {
 
 // Visual Organisation Chart matching the School's governance and operational hierarchy:
 // SSIOM / Sekolah Rendah Sathya Berhad -> Board of Governors & Governance -> Sekolah Rendah Sathya Sai Administration
-// (Principal -> (1) Senior Academic Assistant, (2) Senior Student Affairs Assistant -> Teachers / Our Educators,
-//  with peripheral outbranch -> (1) Support Staff, (2) Volunteers, (3) PTA).
+// (Principal -> (1) Senior Assistant of Academic, (2) Senior Assistant of Student Affairs, (3) Senior Assistant of Co-Curriculum
+//  -> parallel 04 · Our Educators & 05 · Our Support Team [Support Staff, Volunteers, PTA]).
 function SchoolOrgChart() {
   return (
     <div className="srss-org-tree" aria-label="Sekolah Rendah Sathya Sai organisation chart">
@@ -50,47 +50,49 @@ function SchoolOrgChart() {
 
       <div className="org-stem" aria-hidden="true" />
 
-      <div className="org-admin-layout">
-        <div className="org-admin-core">
-          <div className="org-admin-banner">
-            <span className="org-step">03 · Sekolah Rendah Sathya Sai Administration</span>
-            <strong>SMIPS Code WDA0001</strong>
-          </div>
+      <div className="org-admin-core">
+        <div className="org-admin-banner">
+          <span className="org-step">03 · Sekolah Rendah Sathya Sai Administration</span>
+          <strong>SMIPS Code WDA0001</strong>
+        </div>
 
-          <a href="#leadership" className="org-box org-box-principal">
-            <span className="org-step">School Leader</span>
-            <strong>Principal</strong>
-            <small>Uma Devi Jenes Nayagam</small>
+        <a href="#leadership" className="org-box org-box-principal">
+          <span className="org-step">School Leader</span>
+          <strong>Principal</strong>
+          <small>Uma Devi Jenes Nayagam</small>
+        </a>
+
+        <div className="org-branch-lines org-branch-lines-3" aria-hidden="true" />
+
+        <div className="org-assistants-row">
+          <a href="#leadership" className="org-box">
+            <span className="org-step">1 · Academic Leadership</span>
+            <strong>Senior Assistant of Academic</strong>
+            <small>Ravi Balan · Curriculum, teaching &amp; learning</small>
           </a>
+          <a href="#leadership" className="org-box">
+            <span className="org-step">2 · Student Affairs</span>
+            <strong>Senior Assistant of Student Affairs</strong>
+            <small>Vasanthi Devi Subramaniam · Welfare, discipline &amp; student affairs</small>
+          </a>
+          <a href="#leadership" className="org-box">
+            <span className="org-step">3 · Co-Curriculum</span>
+            <strong>Senior Assistant of Co-Curriculum</strong>
+            <small>Pei Phing Elaine Ong · Sports, clubs, societies &amp; uniformed units</small>
+          </a>
+        </div>
 
-          <div className="org-branch-lines" aria-hidden="true" />
+        <div className="org-branch-lines org-branch-lines-2" aria-hidden="true" />
 
-          <div className="org-assistants-row">
-            <a href="#leadership" className="org-box">
-              <span className="org-step">1 · Academic Leadership</span>
-              <strong>Senior Academic Assistant</strong>
-              <small>Ravi Balan · Curriculum, teaching &amp; learning</small>
-            </a>
-            <a href="#leadership" className="org-box">
-              <span className="org-step">2 · Student Affairs</span>
-              <strong>Senior Student Affairs Assistant</strong>
-              <small>Vasanthi Devi Subramaniam · Welfare &amp; student affairs</small>
-            </a>
-          </div>
-
-          <div className="org-stem" aria-hidden="true" />
-
+        <div className="org-teams-row">
           <a href="#educators" className="org-box org-box-educators">
             <span className="org-step">04 · Our Educators</span>
             <strong>Teachers</strong>
             <small>{TEACHERS.length} classroom &amp; specialist educators — mentors and living examples of human values</small>
           </a>
-        </div>
 
-        <aside className="org-peripheral" aria-label="Supporting school community branches">
-          <div className="org-peripheral-connector" aria-hidden="true" />
-          <div className="org-peripheral-panel">
-            <p className="org-step">Peripheral Support &amp; Partnership</p>
+          <div className="org-support-box" aria-label="Our Support Team">
+            <p className="org-step">05 · Our Support Team</p>
             <ul>
               <li>
                 <a href="#community-team">
@@ -105,34 +107,65 @@ function SchoolOrgChart() {
                 </a>
               </li>
               <li>
-                <a href="#community-team">
+                <a href="#pta">
                   <strong>3 · PTA</strong>
                   <span>Parent–Teacher Association &amp; family partnership</span>
                 </a>
               </li>
             </ul>
           </div>
-        </aside>
+        </div>
       </div>
     </div>
   );
 }
 
 export default function OurPeople({ extra, onVisit }) {
-  const leaders = srssVoices.filter((person) => ['principal', 'academics'].includes(person.id));
+  const principal = srssVoices.find((person) => person.id === 'principal');
+  const academics = srssVoices.find((person) => person.id === 'academics');
+  const seniorAssistants = [
+    ...(academics
+      ? [{
+          id: academics.id,
+          name: academics.name,
+          role: academics.role,
+          image: academics.image,
+          alt: academics.alt,
+          summary: academics.excerpt,
+          href: '/about/voices#academics',
+          linkLabel: 'Read his reflection',
+        }]
+      : []),
+    ...SENIOR_TEAM.map((person) => ({
+      id: person.name,
+      name: person.name,
+      role: person.role,
+      ...(SENIOR_ASSISTANT_PROFILES[person.name] || {}),
+    })),
+  ];
   return (
     <main id="main" className="site-page people-page">
       <AboutJourneyNav page="people" />
 
-      <section className="landing-hero landing-hero-plain" id="top">
-        <div className="page-inner landing-hero-grid">
-          <div>
+      <section className="landing-hero people-hero" id="top">
+        <div className="page-inner landing-hero-grid people-hero-grid">
+          <div className="people-hero-copy">
             <p className="eyebrow">04 · Leadership, Educators &amp; Governance</p>
             <h1>A community<br /><em>in service of every child.</em></h1>
             <div className="landing-hero-copy">
               <p>How Sekolah Rendah Sathya Sai is governed and led, and the educators, support staff, volunteers and parents who bring Human Excellence to life every day.</p>
             </div>
           </div>
+        </div>
+        <div className="people-hero-backdrop" aria-hidden="true">
+          <img
+            src="/assets/heritage/srss-dharma-institute-sunset.jpg"
+            alt=""
+            width="1024"
+            height="576"
+            fetchPriority="high"
+            decoding="async"
+          />
         </div>
       </section>
 
@@ -198,23 +231,41 @@ export default function OurPeople({ extra, onVisit }) {
           <h2 id="leadership-title">Principal &amp; School Leadership</h2>
           <p>Leadership through service and example: caring for every child’s wellbeing, supporting educators and safeguarding the school’s educational mission.</p>
         </header>
-        <div className="people-leadership">
-          {leaders.map((person) => (
-            <article className="people-leader" key={person.id}>
-              <img src={person.image} alt={person.alt} loading="lazy" />
-              <div>
+        {principal && (
+          <article className="people-principal-card">
+            <img src={principal.image} alt={principal.alt} width="819" height="1024" loading="lazy" />
+            <div className="people-leader-body">
+              <p className="eyebrow">{principal.role}</p>
+              <h3>{principal.name}</h3>
+              <p>{principal.excerpt}</p>
+              <a className="text-link" href="/about/voices#principal-welcome">
+                Read the Principal’s welcome →
+              </a>
+            </div>
+          </article>
+        )}
+        <h3 className="people-group-title">Senior Assistants</h3>
+        <div className="people-senior-assistants">
+          {seniorAssistants.map((person) => (
+            <article className="people-senior-card" key={person.id}>
+              {person.image && (
+                <div className="people-senior-portrait">
+                  <img src={person.image} alt={person.alt || `Portrait of ${person.name}, ${person.role}`} width="819" height="1024" loading="lazy" />
+                </div>
+              )}
+              <div className="people-leader-body">
                 <p className="eyebrow">{person.role}</p>
                 <h3>{person.name}</h3>
-                <p>{person.excerpt}</p>
-                <a className="text-link" href={person.id === 'principal' ? '/about/voices#principal-welcome' : '/about/voices#academics'}>
-                  {person.id === 'principal' ? 'Read the Principal’s welcome' : 'Read his reflection'} →
-                </a>
+                {person.summary && <p>{person.summary}</p>}
+                {person.href && (
+                  <a className="text-link" href={person.href}>
+                    {person.linkLabel} →
+                  </a>
+                )}
               </div>
             </article>
           ))}
         </div>
-        <h3 className="people-group-title">{SENIOR_TEAM.length === 1 ? 'Senior Assistant' : 'Senior Assistants'}</h3>
-        <DirectoryGrid people={SENIOR_TEAM} />
       </section>
 
       <section className="people-team-band" id="educators" aria-labelledby="educators-title">
@@ -243,7 +294,7 @@ export default function OurPeople({ extra, onVisit }) {
 
       <section className="people-section page-inner" id="community-team" aria-labelledby="community-team-title">
         <header>
-          <p className="eyebrow">04 · Peripheral Support &amp; Partnership</p>
+          <p className="eyebrow">04 · Our Support Team</p>
           <h2 id="community-team-title">Support Staff, Volunteers &amp; PTA</h2>
           <p>Administration, daily care, specialist volunteers and our Parent–Teacher Association work alongside our teachers to sustain a safe, caring school community.</p>
         </header>
